@@ -1,23 +1,24 @@
-# JARED / VOGLER — dual-view anamorphic nameplate
+# JARED / VOGLER — slim monochrome anamorphic desk nameplate
 
-Build a single static, physical, desktop nameplate that reads **JARED** from the front and **VOGLER** from the right, approximately 90 degrees apart. In between, it should look like an intriguing three-dimensional typographic sculpture. Five letters in JARED; six in VOGLER. No mirrors, electronics, lenticular sheets, printed labels, separate signs, software product, or moving parts. The same shared three-dimensional letter geometry must generate both readings.
+## Current design (supersedes original deep-volume concept)
+Build one premium static desk nameplate, approximately 8 inches long, using **only black PLA or black PLA+**. It reads **VOGLER** straight ahead and **JARED** from roughly 45 degrees to the right. The nameplate must be shallow, not a square block. Target depth 24–30 mm, stretch maximum 38.1 mm; target height 38–50 mm. Nominal overall length 203.2 mm (8 inches), with VOGLER spanning nearly the full usable length. Prefer one piece and no hardware, paint, second filament, labels, electronics or special lighting. Use geometric apertures, directional channels, occlusion, and natural background contrast.
 
-Use Python and CadQuery as the authoritative solid-modeling workflow. Print in ordinary PLA or PLA+ using a conventional FDM printer; default to a 0.4 mm nozzle. Retain the prior 8-inch envelope as a conservative project constraint: maximum 203.2 mm per axis, target 195 mm or less including base and print margins, and verify actual printer bed and Z. Prefer a compact, stable, one-piece nameplate; modular construction is a fallback only if necessary for manufacturing and must look integrated.
+This is a challenging inverse visibility design. The prior colored facet animation is aesthetic inspiration only; it does not establish monochrome feasibility. Do not simply recolor the two-tone model black. Build and test a real geometric solution with both names recognizable from their intended views. Light/neutral background contrast is allowed; no custom light source or hidden backdrop is required or supplied. Black-on-black environments will naturally reduce contrast.
 
-## Agent execution
+## Agent start
+Read [slim_black_prompts/00_MASTER.md](slim_black_prompts/00_MASTER.md), then execute stages 01–08 in order as actual implementation tasks. Use [START_AGENT.txt](slim_black_prompts/START_AGENT.txt) to launch Claude Code or another coding agent.
 
-Start with [START_AGENT.txt](prompt_series/START_AGENT.txt), then read [00_MASTER.md](prompt_series/00_MASTER.md) and execute 01–07 in sequence. The agent is expected to implement, run, render, test and revise actual CAD, not just explain how to do it.
-
-| Stage | Objective |
+| Stage | Goal |
 |---|---|
-| 01 | Typography and viewing geometry |
-| 02 | Exact shared-volume construction and candidate optimization |
-| 03 | Structural connectivity, printability and base |
-| 04 | Optical verification and visual refinement |
-| 05 | PLA production package |
-| 06 | Physical validation and targeted iteration |
-| 07 | Independent review and final handoff |
+| 01 | Optical geometry, typography, feasibility bounds |
+| 02 | Compare manufacturable directional aperture architectures |
+| 03 | CAD-derived optical coupon and numerical optimization |
+| 04 | Full-length parametric CadQuery model and stability |
+| 05 | Monochrome optical verification and actual turntable renders |
+| 06 | STL/STEP and PLA print-release package |
+| 07 | Physical coupon/full-print testing and corrections |
+| 08 | Independent review and release |
 
-Final outputs: editable CadQuery source, STEP and STL, validated orthographic and perspective renders, angle-sweep visualization, comparison against reference masks, geometry/connectivity checks, print instructions, and a physical test plan. Clearly distinguish simulated from physically verified results. A visual mockup alone is not a finished CAD model.
+The [original prompt_series](prompt_series/) is preserved as historical reference only (deep, orthogonal visual-hull sculpture with opposite word ordering). Do not execute that series for the current design. The new series controls all requirements, including orientation, footprint and material.
 
-No user-specific data beyond the requested names is needed. Do not add personal information or branding.
+Final deliverable is a physical black nameplate, not a software product. CAD source, STL/STEP, real geometry renders, print guide and validation evidence accompany it. Do not claim physical validation before the owner has printed and tested.
