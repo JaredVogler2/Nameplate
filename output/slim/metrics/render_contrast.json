@@ -1,0 +1,133 @@
+{
+ "method": "mean linear luminance (inverse of the fixed tone curve) inside the word's openings and on the black face of the letter band; masks = outlines projected through the render camera",
+ "rows": [
+  {
+   "file": "output/slim/renders/background_off_white_az00.png",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "surroundings": "off_white",
+   "wall_reflectance": 0.82,
+   "desk_reflectance": 0.7,
+   "letters_luminance": 1.6315618787030752,
+   "face_luminance": 0.0538213834660749,
+   "ratio": 30.31438015210987,
+   "michelson": 0.9361315794761069,
+   "pixels": [
+    49321,
+    27779
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_light_gray_az00.png",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "surroundings": "light_gray",
+   "wall_reflectance": 0.62,
+   "desk_reflectance": 0.55,
+   "letters_luminance": 1.2086058854673576,
+   "face_luminance": 0.04443017849507672,
+   "ratio": 27.20236394281608,
+   "michelson": 0.9290839589172293,
+   "pixels": [
+    49321,
+    27779
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_mid_gray_az00.png",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "surroundings": "mid_gray",
+   "wall_reflectance": 0.3,
+   "desk_reflectance": 0.28,
+   "letters_luminance": 0.5648933166557951,
+   "face_luminance": 0.029128377558294713,
+   "ratio": 19.393229695861788,
+   "michelson": 0.9019282364869435,
+   "pixels": [
+    49321,
+    27779
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_dark_az00.png",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "surroundings": "dark",
+   "wall_reflectance": 0.05,
+   "desk_reflectance": 0.06,
+   "letters_luminance": 0.11422409128683096,
+   "face_luminance": 0.017705362600476622,
+   "ratio": 6.451383903527403,
+   "michelson": 0.7315934830504139,
+   "pixels": [
+    49321,
+    27779
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_off_white_az45.png",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "surroundings": "off_white",
+   "wall_reflectance": 0.82,
+   "desk_reflectance": 0.7,
+   "letters_luminance": 1.631246042258972,
+   "face_luminance": 0.062191774638909285,
+   "ratio": 26.229289190252647,
+   "michelson": 0.9265496801614657,
+   "pixels": [
+    34507,
+    18626
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_light_gray_az45.png",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "surroundings": "light_gray",
+   "wall_reflectance": 0.62,
+   "desk_reflectance": 0.55,
+   "letters_luminance": 1.2095363204784426,
+   "face_luminance": 0.04922662628043284,
+   "ratio": 24.570774230758587,
+   "michelson": 0.9217857080919263,
+   "pixels": [
+    34507,
+    18626
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_mid_gray_az45.png",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "surroundings": "mid_gray",
+   "wall_reflectance": 0.3,
+   "desk_reflectance": 0.28,
+   "letters_luminance": 0.5661433291740339,
+   "face_luminance": 0.028881226366315686,
+   "ratio": 19.602468468386427,
+   "michelson": 0.9029242538063381,
+   "pixels": [
+    34507,
+    18626
+   ]
+  },
+  {
+   "file": "output/slim/renders/background_dark_az45.png",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "surroundings": "dark",
+   "wall_reflectance": 0.05,
+   "desk_reflectance": 0.06,
+   "letters_luminance": 0.11458567371182445,
+   "face_luminance": 0.014167977786967816,
+   "ratio": 8.087651987796326,
+   "michelson": 0.7799211498541351,
+   "pixels": [
+    34507,
+    18626
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "brep": {
+  "valid": true,
+  "n_solids_before_drop": 7,
+  "loose_solids_mm3": [
+   0.144,
+   0.074,
+   0.01,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "n_faces": 4533,
+  "bbox": {
+   "xmin": -101.6,
+   "xmax": 101.6,
+   "ymin": -15.6,
+   "ymax": 10.400000100049018,
+   "zmin": -1.8318679906315083e-15,
+   "zmax": 47.00000000000001,
+   "length": 203.2,
+   "depth": 26.000000100049018,
+   "height": 47.00000000000001
+  },
+  "volume_mm3": 62971.1337137547,
+  "centre_of_mass_mm": [
+   -3.8888069379990027,
+   2.592110795246948,
+   18.38502317076111
+  ],
+  "support_polygon_y_mm": [
+   -15.6,
+   10.4
+  ],
+  "tip_angle_forward_deg": 44.697817700552584,
+  "tip_angle_backward_deg": 23.01032381187267,
+  "mass_solid_g": 78.08420580505583
+ },
+ "mesh": {
+  "triangles": 22442,
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "degenerate_triangles": 0,
+  "volume_mm3": 62971.02846075999,
+  "extents_mm": [
+   203.1999969482422,
+   47.0,
+   26.0
+  ]
+ },
+ "voxel_model": {
+  "pitch_mm": [
+   0.1,
+   0.24761904761904763
+  ],
+  "volume_mm3": 62393.98304045238,
+  "loose_fragments": [
+   {
+    "volume_mm3": 0.11885714285714327,
+    "bbox": [
+     -45.999999999999986,
+     -45.599999999999994,
+     10.152380952380952,
+     10.4,
+     10.600000000000001,
+     12.7
+    ]
+   },
+   {
+    "volume_mm3": 0.07676190476190495,
+    "bbox": [
+     -6.599999999999994,
+     -5.999999999999986,
+     10.152380952380952,
+     10.4,
+     17.5,
+     18.400000000000002
+    ]
+   }
+  ],
+  "loose_fragments_if_necks_under_0.4mm_break": [],
+  "thin_feature_volume_under_0.8mm_mm3": 888.3754285714289
+ },
+ "section_area_along_length_mm2": {
+  "min": 183.88331604003906,
+  "at_x_mm": 41.95000000000002,
+  "mean": 308.614990234375,
+  "solid_bar_reference": 551.2
+ },
+ "continuous_members": {
+  "top_rail_mm": [
+   5.0,
+   10.4
+  ],
+  "bottom_rail_front_mm": 11.0,
+  "foot_mm": [
+   15.6,
+   2.0,
+   6.0
+  ],
+  "end_posts_front_mm": 3.6,
+  "least_solid_at_back_face_edges_mm": 1.6
+ },
+ "designed_minimum_features_mm": {
+  "front_blades": 1.0,
+  "side_blades_normal_thickness": 0.9,
+  "side_blades_in_print_layer": [
+   1.15,
+   1.41
+  ],
+  "clearance_kept_from_other_word_sight_lines": 0.8,
+  "wall_between_reliefs": 1.2
+ },
+ "printability": {
+  "back_down": {
+   "unsupported_island_volume_mm3": 0.212952380952381,
+   "n_unsupported_islands": 3,
+   "largest_island_mm2": 0.32000000000000006,
+   "overhang_volume_mm3": 10.719428571428573,
+   "longest_bridge_mm": 8.786004638671875,
+   "worst_bridges": [
+    {
+     "y": 7.180952380952381,
+     "x": 79.00000000000003,
+     "z": 11.2,
+     "span_mm": 8.786004638671875
+    },
+    {
+     "y": 4.9523809523809526,
+     "x": 61.60000000000002,
+     "z": 25.1,
+     "span_mm": 7.722862243652344
+    },
+    {
+     "y": 8.666666666666668,
+     "x": 24.600000000000023,
+     "z": 10.8,
+     "span_mm": 7.258001708984375
+    },
+    {
+     "y": 3.219047619047619,
+     "x": -7.699999999999989,
+     "z": 37.900000000000006,
+     "span_mm": 7.0670013427734375
+    },
+    {
+     "y": 4.20952380952381,
+     "x": 1.4000000000000057,
+     "z": 22.700000000000003,
+     "span_mm": 6.8760009765625005
+    }
+   ]
+  },
+  "front_down": {
+   "unsupported_island_volume_mm3": 1.614476190476191,
+   "n_unsupported_islands": 5,
+   "largest_island_mm2": 4.320000000000001,
+   "overhang_volume_mm3": 4.142666666666667,
+   "longest_bridge_mm": 6.767860412597656,
+   "worst_bridges": [
+    {
+     "y": 7.180952380952381,
+     "x": 89.50000000000003,
+     "z": 21.400000000000002,
+     "span_mm": 6.767860412597656
+    },
+    {
+     "y": 4.9523809523809526,
+     "x": 55.70000000000002,
+     "z": 38.7,
+     "span_mm": 5.538999938964844
+    },
+    {
+     "y": 4.20952380952381,
+     "x": 47.70000000000002,
+     "z": 38.800000000000004,
+     "span_mm": 5.347999954223633
+    },
+    {
+     "y": 3.7142857142857144,
+     "x": 71.80000000000001,
+     "z": 38.900000000000006,
+     "span_mm": 5.156999969482422
+    },
+    {
+     "y": 5.2,
+     "x": 55.80000000000001,
+     "z": 10.8,
+     "span_mm": 5.156999969482422
+    }
+   ]
+  }
+ },
+ "print_orientation": "flat on the back face (design -Y is up); footprint 203.2 x 47.0 mm, height 26.0 mm",
+ "bed_fit": {
+  "180 x 180 (e.g. Prusa MINI)": {
+   "fits_axis_aligned_with_5mm_margin": false,
+   "best_rotation_deg": 45.0,
+   "margin_at_best_rotation_mm": 1.5409416735629122,
+   "fits_rotated_with_5mm_margin": false
+  },
+  "220 x 220 (e.g. Ender 3)": {
+   "fits_axis_aligned_with_5mm_margin": true,
+   "best_rotation_deg": 45.0,
+   "margin_at_best_rotation_mm": 21.540941673562912,
+   "fits_rotated_with_5mm_margin": true
+  },
+  "235 x 235": {
+   "fits_axis_aligned_with_5mm_margin": true,
+   "best_rotation_deg": 45.0,
+   "margin_at_best_rotation_mm": 29.040941673562912,
+   "fits_rotated_with_5mm_margin": true
+  },
+  "250 x 210 (e.g. Prusa MK3/MK4)": {
+   "fits_axis_aligned_with_5mm_margin": true,
+   "best_rotation_deg": 34.5,
+   "margin_at_best_rotation_mm": 27.958232668269645,
+   "fits_rotated_with_5mm_margin": true
+  },
+  "256 x 256 (e.g. Bambu X1/P1)": {
+   "fits_axis_aligned_with_5mm_margin": true,
+   "best_rotation_deg": 45.0,
+   "margin_at_best_rotation_mm": 39.54094167356291,
+   "fits_rotated_with_5mm_margin": true
+  },
+  "300 x 300": {
+   "fits_axis_aligned_with_5mm_margin": true,
+   "best_rotation_deg": 45.0,
+   "margin_at_best_rotation_mm": 61.54094167356291,
+   "fits_rotated_with_5mm_margin": true
+  }
+ },
+ "overhang_angles_deg": {
+  "side_channel_walls_from_vertical_in_print": [
+   38.2202944317805,
+   50.48624669056082
+  ],
+  "front_channel_walls": [
+   8.545499036619148,
+   8.545499036619148
+  ]
+ }
+}

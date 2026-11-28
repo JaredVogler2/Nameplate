@@ -1,0 +1,58 @@
+[
+ {
+  "channels": "aimed at the eye at 700 mm (selected)",
+  "blades": [
+   22,
+   19
+  ],
+  "loose_mm3": 0.0,
+  "front_eye_700mm": {
+   "precision": 0.9980710875741704,
+   "recall": 0.9476091033541184,
+   "iou": 0.9458768362823754
+  },
+  "front_eye_at_infinity": {
+   "precision": 0.9914130664370319,
+   "recall": 0.8957797343570508,
+   "iou": 0.888883223774059
+  },
+  "side_eye_700mm": {
+   "precision": 0.998654628838327,
+   "recall": 0.945913562684085,
+   "iou": 0.9447097009161021
+  },
+  "side_eye_at_infinity": {
+   "precision": 0.9707455643478335,
+   "recall": 0.913394377767537,
+   "iou": 0.8889257216844634
+  }
+ },
+ {
+  "channels": "collimated (parallel channels)",
+  "blades": [
+   22,
+   19
+  ],
+  "loose_mm3": 95.44723809523812,
+  "front_eye_700mm": {
+   "precision": 0.9894787814756119,
+   "recall": 0.9074250103680759,
+   "iou": 0.8987531806615776
+  },
+  "front_eye_at_infinity": {
+   "precision": 0.9973283072753725,
+   "recall": 0.9535436798778586,
+   "iou": 0.9511141536129913
+  },
+  "side_eye_700mm": {
+   "precision": 0.9802944930423684,
+   "recall": 0.8705525518646798,
+   "iou": 0.8555803103579441
+  },
+  "side_eye_at_infinity": {
+   "precision": 0.9940097139773341,
+   "recall": 0.9456571105854104,
+   "iou": 0.9402984488513646
+  }
+ }
+]
