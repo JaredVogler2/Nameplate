@@ -25,6 +25,7 @@ python scripts/study_overhang.py                      # overhang fall-back: less
 python scripts/study_overhang.py --exact              # ... and its exact overhang profile from a CAD build of the variant
 python scripts/render_release.py stills               # path-traced stills
 python scripts/render_contrast.py                     # letter / face luminance in the background renders
+python scripts/material_study.py                      # the same views in black PLA / black PETG / white PLA+ (owner's spools)
 python scripts/render_release.py turntable            # GIF + MP4
 python scripts/ocr_check.py                           # machine reading of the renders (skipped with a note if no tesseract)
 python scripts/make_manifest.py                       # hashes, dimensions, quantities, print package

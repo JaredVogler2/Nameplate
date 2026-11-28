@@ -1,0 +1,182 @@
+{
+ "method": "path-traced renders of the release STL with three material stand-ins, design eyes, off-white surroundings, fixed exposure; mean linear luminance in projected masks (letters / other word's openings / face)",
+ "materials": {
+  "pla_black": "matte black PLA / PLA+ (release)",
+  "petg_black": "glossy black PETG (assumed: smoother, higher-index surface)",
+  "pla_white": "white PLA+ (opaque stand-in, translucency not modelled)"
+ },
+ "caveat": "PETG and white PLA+ are assumed stand-ins (surface gloss / index; no translucency for white), not measured filament data",
+ "rows": [
+  {
+   "material": "pla_black",
+   "label": "matte black PLA / PLA+ (release)",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "light": "room",
+   "letters_luminance": 1.631756067276001,
+   "ghost_luminance": 0.0268053337931633,
+   "face_luminance": 0.05376822128891945,
+   "letters_over_face": 30.347964432520165,
+   "ghost_over_face": 0.49853488083838365,
+   "michelson_letters_vs_face": 0.9362000041723534,
+   "michelson_ghost_vs_face": -0.33463693476461637,
+   "pixels": [
+    49321,
+    17525,
+    27779
+   ]
+  },
+  {
+   "material": "petg_black",
+   "label": "glossy black PETG (assumed: smoother, higher-index surface)",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "light": "room",
+   "letters_luminance": 1.6329371929168701,
+   "ghost_luminance": 0.025103691965341568,
+   "face_luminance": 0.08921056240797043,
+   "letters_over_face": 18.304303311633163,
+   "ghost_over_face": 0.2813982031694792,
+   "michelson_letters_vs_face": 0.8963961574933005,
+   "michelson_ghost_vs_face": -0.5607950713939605,
+   "pixels": [
+    49321,
+    17525,
+    27779
+   ]
+  },
+  {
+   "material": "pla_white",
+   "label": "white PLA+ (opaque stand-in, translucency not modelled)",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "light": "room",
+   "letters_luminance": 1.6492524147033691,
+   "ghost_luminance": 0.4069364070892334,
+   "face_luminance": 0.7129829525947571,
+   "letters_over_face": 2.3131722977404285,
+   "ghost_over_face": 0.5707519452018744,
+   "michelson_letters_vs_face": 0.39634893079240313,
+   "michelson_ghost_vs_face": -0.27327552011591383,
+   "pixels": [
+    49321,
+    17525,
+    27779
+   ]
+  },
+  {
+   "material": "pla_black",
+   "label": "matte black PLA / PLA+ (release)",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "light": "room",
+   "letters_luminance": 1.6304023265838623,
+   "ghost_luminance": 0.05461040884256363,
+   "face_luminance": 0.06208280846476555,
+   "letters_over_face": 26.261736008756436,
+   "ghost_over_face": 0.8796381831462602,
+   "michelson_letters_vs_face": 0.9266371004635361,
+   "michelson_ghost_vs_face": -0.06403456682938331,
+   "pixels": [
+    34507,
+    14004,
+    18626
+   ]
+  },
+  {
+   "material": "petg_black",
+   "label": "glossy black PETG (assumed: smoother, higher-index surface)",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "light": "room",
+   "letters_luminance": 1.6317938566207886,
+   "ghost_luminance": 0.10746505111455917,
+   "face_luminance": 0.10755989700555801,
+   "letters_over_face": 15.171024722499203,
+   "ghost_over_face": 0.9991182039622636,
+   "michelson_letters_vs_face": 0.8763219997297176,
+   "michelson_ghost_vs_face": -0.0004410924956756997,
+   "pixels": [
+    34507,
+    14004,
+    18626
+   ]
+  },
+  {
+   "material": "pla_white",
+   "label": "white PLA+ (opaque stand-in, translucency not modelled)",
+   "word": "JARED",
+   "azimuth_deg": 45.0,
+   "light": "room",
+   "letters_luminance": 1.6595412492752075,
+   "ghost_luminance": 0.399228572845459,
+   "face_luminance": 0.6352965235710144,
+   "letters_over_face": 2.6122309625541362,
+   "ghost_over_face": 0.6284129662813,
+   "michelson_letters_vs_face": 0.4463255476372308,
+   "michelson_ghost_vs_face": -0.22818968002156662,
+   "pixels": [
+    34507,
+    14004,
+    18626
+   ]
+  },
+  {
+   "material": "pla_black",
+   "label": "matte black PLA / PLA+ (release)",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "light": "room+window",
+   "letters_luminance": 1.724569320678711,
+   "ghost_luminance": 0.03353352099657059,
+   "face_luminance": 0.07881768047809601,
+   "letters_over_face": 21.880488111521892,
+   "ghost_over_face": 0.4254568365011679,
+   "michelson_letters_vs_face": 0.9125892773680443,
+   "michelson_ghost_vs_face": -0.4030589694382243,
+   "pixels": [
+    49321,
+    17525,
+    27779
+   ]
+  },
+  {
+   "material": "petg_black",
+   "label": "glossy black PETG (assumed: smoother, higher-index surface)",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "light": "room+window",
+   "letters_luminance": 1.7263691425323486,
+   "ghost_luminance": 0.02984939143061638,
+   "face_luminance": 0.10633457452058792,
+   "letters_over_face": 16.235256973714588,
+   "ghost_over_face": 0.28071200327074336,
+   "michelson_letters_vs_face": 0.8839587942871876,
+   "michelson_ghost_vs_face": -0.5616313385775293,
+   "pixels": [
+    49321,
+    17525,
+    27779
+   ]
+  },
+  {
+   "material": "pla_white",
+   "label": "white PLA+ (opaque stand-in, translucency not modelled)",
+   "word": "VOGLER",
+   "azimuth_deg": 0.0,
+   "light": "room+window",
+   "letters_luminance": 1.7442150115966797,
+   "ghost_luminance": 0.5793948173522949,
+   "face_luminance": 0.9947905540466309,
+   "letters_over_face": 1.7533489883890871,
+   "ghost_over_face": 0.5824289494863215,
+   "michelson_letters_vs_face": 0.27361187832198924,
+   "michelson_ghost_vs_face": -0.26387980999034927,
+   "pixels": [
+    49321,
+    17525,
+    27779
+   ]
+  }
+ ]
+}

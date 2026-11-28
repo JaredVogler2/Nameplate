@@ -483,6 +483,15 @@ def main():
         w(f"Turntable: {tl['path']}; {tl['unique_renders']} rendered frames ({tl['step_deg']} deg steps), {tl['frames']} frames at {tl['fps']} fps, "
           f"{tl['size'][0]} x {tl['size'][1]} px, {tl['spp']} samples per pixel. Files: `output/slim/renders/turntable.mp4` and `turntable.gif`"
           + (f" (compact preview: every second frame, {tl['gif']['size'][0]} px wide, {tl['gif']['grey_levels']} grey levels)" if "gif" in tl else "") + ".\n")
+    ms = load("material_study.json")
+    if ms:
+        w("### 10.1 Filament comparison (path-traced, same geometry)\n")
+        w(f"{ms['method']}. {ms['caveat']}.\n")
+        w("| material | view | light | letters / face | wrong word / face | Michelson, letters vs face |")
+        w("|---|---|---|---:|---:|---:|")
+        for r in ms["rows"]:
+            w(f"| {r['label']} | {r['word']} ({r['azimuth_deg']:g} deg) | {r['light']} | {r['letters_over_face']:.1f} | {r['ghost_over_face']:.2f} | {r['michelson_letters_vs_face']:.3f} |")
+        w("\nFigure: `figures/materials_comparison.png`; pictures: `output/slim/renders/materials/`.\n")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(L) + "\n")
     print("wrote", OUT, len(L), "lines")

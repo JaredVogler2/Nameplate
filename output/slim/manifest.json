@@ -451,6 +451,51 @@
    "sha256": "55e7f42832330c60c85c0213367167be65b9cfe61cf0f57e8fe8bca2015d9a98"
   },
   {
+   "path": "output/slim/renders/materials/petg_black_az00.png",
+   "bytes": 787259,
+   "sha256": "896a0b1b028252e0466c61827aa297022dc710460478320b2eae56ca23176d59"
+  },
+  {
+   "path": "output/slim/renders/materials/petg_black_az00_window.png",
+   "bytes": 831247,
+   "sha256": "f52ec43266e6ab157014c1f4a3b085456b098aed04d8ac8c1edfdbbd17ef07a4"
+  },
+  {
+   "path": "output/slim/renders/materials/petg_black_az45.png",
+   "bytes": 809699,
+   "sha256": "f80d610208fb9a8acb5cbc247e2b53f205ecabc3ece415dce3f18e019c3a177c"
+  },
+  {
+   "path": "output/slim/renders/materials/pla_black_az00.png",
+   "bytes": 781124,
+   "sha256": "8646f4ebb54354f24b4d8f92fd669e2d36d686b457c20c9e9f0a9ae7e0f2e56a"
+  },
+  {
+   "path": "output/slim/renders/materials/pla_black_az00_window.png",
+   "bytes": 827867,
+   "sha256": "b385449c5dd17ea8b0aa24c96e6485d4518fb1a4e5a0aed30528c9c47b239281"
+  },
+  {
+   "path": "output/slim/renders/materials/pla_black_az45.png",
+   "bytes": 811284,
+   "sha256": "8d4857a830304297adc4fb8328dc0fc9e5efd902c51b8a207043f870f5048a80"
+  },
+  {
+   "path": "output/slim/renders/materials/pla_white_az00.png",
+   "bytes": 808979,
+   "sha256": "b479f9c376932220e03923e18dd73489db6b11f39f8734bcab9132376d096d88"
+  },
+  {
+   "path": "output/slim/renders/materials/pla_white_az00_window.png",
+   "bytes": 849605,
+   "sha256": "dd374918f1f10ca34a19655cb77ab0b866261e9e9f5702fc802f6c01e127f24c"
+  },
+  {
+   "path": "output/slim/renders/materials/pla_white_az45.png",
+   "bytes": 829086,
+   "sha256": "2cb9b4b04c5b70c200309cf994e0b9045eaf65c3c76c917d181def7af83bafdc"
+  },
+  {
    "path": "output/slim/renders/stage02/A_two_mask_az00.0.png",
    "bytes": 397087,
    "sha256": "73cbfcbd40c3c1462a64e13f451298e01aec602360d44935e615ad519db1675c"
@@ -566,6 +611,11 @@
    "sha256": "05b44d0c492ddfd6cbfcc39e73924b1de67ddf7b4b4adee67b66971db38f111f"
   },
   {
+   "path": "output/slim/metrics/material_study.json",
+   "bytes": 5438,
+   "sha256": "e33a72fd58ddef03149c75f6a8a18a4cf9d86fb56a933540186a4b6c43b8025f"
+  },
+  {
    "path": "output/slim/metrics/ocr.json",
    "bytes": 15908,
    "sha256": "fb376ed3102513875bc65e473a5c2eff8405dc280ed84efc4e545f91a80bc631"
@@ -672,8 +722,8 @@
   },
   {
    "path": "calibration/slim/README.md",
-   "bytes": 1996,
-   "sha256": "09e0ec46a0621019800dfe426b42ed885b2b02e81ac3ed50a23f6bab04d6547b"
+   "bytes": 2160,
+   "sha256": "787ddf7f218bb14317277713edc79ccd1e0937866a4c837c26c9580887ea4245"
   },
   {
    "path": "calibration/slim/coupon_C2_drawing.png",

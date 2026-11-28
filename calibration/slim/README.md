@@ -7,11 +7,11 @@ expected (simulated) behaviour.
 |---|---|
 | File | `output/slim/stl/coupon_C2_print.stl` (already in bed orientation — do not rotate, do not scale) |
 | Size on the bed × height | 62 × 47 mm × 26 mm |
-| Material | the same black PLA / PLA+ as the nameplate |
+| Material | the same black PLA / PLA+ as the nameplate (a white PLA+ coupon is a print test only: [PHYSICAL_TEST §0](../../docs/slim/PHYSICAL_TEST.md)) |
 | Nozzle / layers | 0.4 mm / 0.20 mm |
 | Walls / infill | 3 walls, thin-wall handling on (Arachne), 15 % infill |
 | Supports / brim | **off** / none — supports inside the slots could never be removed |
-| Generic-profile slicer figures | 1 h 56 min, 19 g (your printer will differ) |
+| Generic-profile slicer figures | 1 h 56 min, 19 g (a deliberately slow generic profile; ElegooSlicer reports its own figures for your printer) |
 
 Then:
 

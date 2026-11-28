@@ -10,10 +10,17 @@ the owner has printed the coupon and the nameplate and confirmed both views
 
 ## Start here (owner)
 
+**Filament first.** The nameplate needs opaque black PLA or PLA+, matte if
+possible. Your spools, white PLA+ and black Rapid PETG, are not that: white
+washes the letters out, and black PETG is glossier and outside the brief.
+Buy a black PLA+ spool; until then a white coupon is a useful print test, but
+not an optical one. Details: [PRINT_GUIDE.md](PRINT_GUIDE.md) §1a.
+
 1. **Print the coupon first** — `output/slim/stl/coupon_C2_print.stl`
    (62 × 47 mm on the bed, 26 mm tall; about 2 h and 19 g with a generic
    profile). Black PLA or PLA+, 0.4 mm nozzle, 0.2 mm layers, **supports off**,
-   no brim, do not rotate or scale. Settings: [PRINT_GUIDE.md](PRINT_GUIDE.md).
+   no brim, do not rotate or scale. ElegooSlicer settings for your Centauri
+   Carbon 2: [PRINT_GUIDE.md](PRINT_GUIDE.md) §4.
 2. Look through it as described in [PHYSICAL_TEST.md](PHYSICAL_TEST.md) §1:
    straight ahead it should read **R**, from 45° to the right **A**.
 3. If the coupon is good, print `output/slim/stl/nameplate_JV-S1_print.stl`
@@ -158,6 +165,12 @@ Method, tables, heat maps, references and cross-checks:
   desk as black as the part there is almost nothing to read. Compare
   `output/slim/renders/background_*`. No backdrop is part of the design; a
   sheet of light paper under and behind it is the simplest remedy.
+- **Material.** The optics assume opaque black PLA / PLA+, ideally matte. In
+  the simulation, glossy black PETG still reads, but its letters stand out
+  about 40 % less (18× instead of 30× brighter than the face), and the face
+  mirrors the room. White PLA+ brings that down to about 2×. Real white PLA
+  also lets light through thin walls, which the simulation leaves out
+  (RESULTS §10.1).
 - **Two zones, not two signs.** Each word reads from its zone; in between both
   are partly lit. This cannot be removed in a 10 mm deep one-material part.
 - **JARED is the more delicate word**: narrower zone, more sensitive to eye
@@ -179,7 +192,9 @@ Method, tables, heat maps, references and cross-checks:
 Opaque black PLA or PLA+, one extruder, 0.4 mm nozzle, 0.20 mm layers (0.16 mm
 also fine), 3 walls, thin-wall handling on (Arachne), 15 % infill, supports
 off, no brim, back face on the bed, 100 % scale. Full table and reasons:
-[PRINT_GUIDE.md](PRINT_GUIDE.md). No printer-specific G-code is shipped.
+[PRINT_GUIDE.md](PRINT_GUIDE.md). No printer-specific G-code is shipped. For
+the owner's ELEGOO Centauri Carbon 2, PRINT_GUIDE §4 gives the ElegooSlicer
+settings and §1a what the white PLA+ and black PETG on hand would do.
 
 ## 7. Files
 
@@ -246,7 +261,7 @@ Its findings and what was done about them:
 | G1 analytical feasibility and candidate ray tests | passed (digital) |
 | G2 coupon: CAD, rays, slicer | passed (digital); **physical coupon pending (owner)** |
 | G3 full CAD, connectivity, two-view readability | passed (digital) |
-| G4 print release | passed for a generic slicer profile; printer-specific check pending (printer unknown) |
+| G4 print release | passed for a generic slicer profile; printer known (ELEGOO Centauri Carbon 2): fits, ElegooSlicer settings written; owner's slice pending |
 | G5 physical print and owner confirmation | **not started** |
 
 Open items and revision history: [STATUS.md](STATUS.md).

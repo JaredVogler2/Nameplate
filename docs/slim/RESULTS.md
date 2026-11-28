@@ -681,3 +681,21 @@ The black material in the renders has a diffuse reflectance of 0.022; surroundin
 
 Turntable: 0 -> 90 -> 0 deg, pauses at 0 and 45 deg; 61 rendered frames (1.5 deg steps), 182 frames at 20 fps, 960 x 480 px, 72 samples per pixel. Files: `output/slim/renders/turntable.mp4` and `turntable.gif` (compact preview: every second frame, 720 px wide, 64 grey levels).
 
+### 10.1 Filament comparison (path-traced, same geometry)
+
+path-traced renders of the release STL with three material stand-ins, design eyes, off-white surroundings, fixed exposure; mean linear luminance in projected masks (letters / other word's openings / face). PETG and white PLA+ are assumed stand-ins (surface gloss / index; no translucency for white), not measured filament data.
+
+| material | view | light | letters / face | wrong word / face | Michelson, letters vs face |
+|---|---|---|---:|---:|---:|
+| matte black PLA / PLA+ (release) | VOGLER (0 deg) | room | 30.3 | 0.50 | 0.936 |
+| glossy black PETG (assumed: smoother, higher-index surface) | VOGLER (0 deg) | room | 18.3 | 0.28 | 0.896 |
+| white PLA+ (opaque stand-in, translucency not modelled) | VOGLER (0 deg) | room | 2.3 | 0.57 | 0.396 |
+| matte black PLA / PLA+ (release) | JARED (45 deg) | room | 26.3 | 0.88 | 0.927 |
+| glossy black PETG (assumed: smoother, higher-index surface) | JARED (45 deg) | room | 15.2 | 1.00 | 0.876 |
+| white PLA+ (opaque stand-in, translucency not modelled) | JARED (45 deg) | room | 2.6 | 0.63 | 0.446 |
+| matte black PLA / PLA+ (release) | VOGLER (0 deg) | room+window | 21.9 | 0.43 | 0.913 |
+| glossy black PETG (assumed: smoother, higher-index surface) | VOGLER (0 deg) | room+window | 16.2 | 0.28 | 0.884 |
+| white PLA+ (opaque stand-in, translucency not modelled) | VOGLER (0 deg) | room+window | 1.8 | 0.58 | 0.274 |
+
+Figure: `figures/materials_comparison.png`; pictures: `output/slim/renders/materials/`.
+

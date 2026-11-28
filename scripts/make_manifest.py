@@ -91,7 +91,7 @@ def versions() -> dict:
 def main():
     files = []
     for pat in ("step/*.step", "stl/*_print.stl", "stl/*_design.stl", "stl/candidates/*.stl", "renders/*.png", "renders/turntable.*",
-                "renders/turntable/*.png", "renders/verification/*.png", "renders/stage02/*.png", "renders/slicer/*.png", "metrics/*.json", "metrics/*.csv"):
+                "renders/turntable/*.png", "renders/verification/*.png", "renders/materials/*.png", "renders/stage02/*.png", "renders/slicer/*.png", "metrics/*.json", "metrics/*.csv"):
         files += sorted(OUT.glob(pat))
     files += sorted((ROOT / "calibration" / "slim").glob("*"))
     font = ROOT / "assets" / "fonts" / "Archivo-VF.ttf"
@@ -134,7 +134,11 @@ def package():
     readme = f"""JARED / VOGLER nameplate, revision JV-S1 - print package
 Status: PRINT-READY PROVISIONAL. Digitally verified; nothing has been printed yet.
 
-Material: black PLA or PLA+ only, one extruder. 0.4 mm nozzle, 0.20 mm layers.
+Material: opaque black PLA or PLA+ only, one extruder. 0.4 mm nozzle, 0.20 mm
+layers. White PLA+ is fine for a print test of the coupon, not for the optics;
+black PETG is outside the brief (PRINT_GUIDE.md section 1a).
+Printer: settings for the ELEGOO Centauri Carbon 2 in ElegooSlicer are in
+PRINT_GUIDE.md section 4; any printer with a 220 x 220 mm bed works.
 No supports, no brim. Do not rotate and do not scale the STL files: they already
 lie the way they must be printed (back face on the bed).
 

@@ -171,6 +171,7 @@ caption strip lies below the scene, never over the part.
 | `hero_desk_front.png`, `hero_desk_right.png` | desk-scale views |
 | `background_{off_white,light_gray,mid_gray,dark}_az{00,45}.png` | the same two views against four surroundings — **the dark one is the limitation demonstration** |
 | `elevation_{00,05,10,25,30}_az{00,45}.png` | eye heights other than 15° |
+| `materials/{pla_black,petg_black,pla_white}_az{00,45}.png`, `..._az00_window.png` | the two views in three filaments (RESULTS §10.1) |
 | `turntable.mp4`, `turntable.gif`, `turntable/frame_az*.png` | 0° → 90° → 0° with pauses at 0° and 45° |
 | `verification/*.png` | the binary ray-cast pictures the scores were taken from |
 
@@ -195,6 +196,16 @@ surroundings; on a desk as black as the part the ratio tends to 1 and the
 words disappear. This is a property of every aperture design in one black
 material and is not worked around.
 
+Filament (RESULTS §10.1, `scripts/material_study.py`): the same release STL
+rendered with three material stand-ins from both design eyes in the off-white
+surroundings, and once more with a window-sized light behind the viewer
+falling on the front face. Letters against the face, VOGLER / JARED: matte
+black PLA 30× / 26× (22× for VOGLER with the window light); glossy black PETG
+18× / 15× (16×); white PLA+ 2.3× / 2.6× (1.8×). The PETG and white materials
+are assumed (gloss and refractive index; no translucency for white, which
+would make it worse), so this shows the trend, not those spools. Figure:
+[figures/materials_comparison.png](figures/materials_comparison.png).
+
 ## 6. Geometry, mesh and manufacturing checks
 
 | Check | Result |
@@ -218,9 +229,11 @@ material and is not worked around.
   the openings, surface finish of the leaning walls, elephant foot on the back
   openings, warping along 203 mm and the real look against a real desk are all
   unknown. The coupon exists to answer the first five in two hours of printing.
-- The owner's printer, bed size and filament are unknown; the slicer check used
-  a generic profile.
+- The owner's printer is known (ELEGOO Centauri Carbon 2), but ElegooSlicer
+  could not be run here; the slicer check used PrusaSlicer with a generic
+  profile. The black filament the owner will use is not known yet.
 - Human legibility was judged by the author on the renders and by OCR as a
   sanity check; no unprimed reader has seen the object.
-- Lighting other than the one ordinary room set-up in the renders (for example
-  a strong lamp behind the plate, or direct sun on the front) was not simulated.
+- Lighting other than the ordinary room set-up in the renders and the window
+  behind the viewer in the filament comparison (for example a strong lamp
+  behind the plate, or direct sun on the front) was not simulated.
