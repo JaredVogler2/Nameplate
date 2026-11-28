@@ -18,25 +18,39 @@ Editable geometry: `output/slim/step/nameplate_JV-S1.step`, `coupon_C2.step`
 (design frame: X length, Y depth with the front face at y = 0, Z up).
 Source: `src/nameplate_slim/`, rebuild with `scripts/build_release.py`.
 
-## 1a. Filament — what you have and what to use
+## 1a. Filament — ELEGOO Matte PLA, Matte Black
 
-The design needs **opaque black PLA or PLA+**, ideally with a matte finish.
-The letters are holes; they are only as clear as the face around them is dark.
-Your spools (as you listed them, 2026-11-28) and what each would do, shown on
-the real geometry ([RESULTS.md](RESULTS.md) §10.1,
-[figure](figures/materials_comparison.png)):
+You bought **ELEGOO Matte PLA, Matte Black** (1.75 mm, 1 kg; 2026-11-28).
+That is the design material: opaque, black and matte. The letters are holes,
+so they read only as clearly as the face around them is dark, and a matte face
+reflects the room less than a glossy one. Print the coupon and the nameplate in
+it: about 19 g + 53 g of the spool (generic slicer figures).
+
+Settings for it (the full ElegooSlicer recipe is in §4):
+
+- Nozzle about 210 °C, bed 55–60 °C. Third-party listings of ELEGOO's data give
+  190–230 °C and a bed of 50–66 °C for this filament.
+- Matte PLA contains matting additives, and users report that its layers bond
+  less well than plain PLA's (forum reports, not tested here). This part asks
+  little of its layer bonds: it carries only its own weight, and the blades
+  span their openings within each layer. Still, let it cool on the plate before
+  taking it off, and clean strings out of the openings gently.
+- The coupon tunes the temperature (PHYSICAL_TEST §2): if the overhang rung
+  droops, print 5 °C cooler; if the print splits along a layer line, print
+  5–10 °C hotter and a little slower.
+- Keep the spool dry (sealed bag with desiccant between prints): damp filament
+  strings more and bonds worse.
+- The cardboard spool probably has no RFID tag, so set the type and colour of
+  its CANVAS slot by hand.
+
+For reference, the other spools you have, simulated on the same geometry
+([RESULTS.md](RESULTS.md) §10.1, [figure](figures/materials_comparison.png)):
 
 | Spool | Letters vs face, VOGLER / JARED (room light) | Verdict |
 |---|---|---|
-| black PLA / PLA+, matte (the design material — **not on your list yet**) | 30× / 26× brighter; still 22× with a window lighting the face | **use this for the nameplate**; about 53 g of the spool |
-| ELEGOO Rapid PETG, black | 18× / 15× (simulated with an assumed glossy surface) | works optically, but glossier (the face and foot mirror the room), strings more in small openings and overhangs droop more because PETG wants less fan; it is also outside the brief's "black PLA/PLA+ only" rule. Only if you accept those trade-offs — print the coupon in it first |
-| ELEGOO PLA+, white | 2.3× / 2.6×, and 1.8× with light on the face (translucency not even simulated) | **not for the nameplate**: the letters wash out and thin white walls let light through. Fine for a first print-quality test of the coupon (slots, blades, overhang rung, size) |
-
-Recommended: buy one spool of black PLA+ (matte if you can find it) — any
-opaque brand works (ELEGOO spools with an RFID tag are recognised by the
-CANVAS unit; any other spool just needs its type set by hand). Meanwhile you can print coupon C2 in the white PLA+ to check how your
-printer handles the slots, blades and the 50° / 55° / 60° overhangs; repeat the
-optical test (PHYSICAL_TEST §1.2) once you have black.
+| matte black PLA (your ELEGOO Matte PLA: the design material) | 30× / 26× brighter; still 22× with a window lighting the face | **use this** |
+| ELEGOO Rapid PETG, black | 18× / 15× (simulated with an assumed glossy surface) | not needed: glossier (the face and foot mirror the room), strings and droops more, and outside the brief's "black PLA / PLA+ only" rule |
+| ELEGOO PLA+, white | 2.3× / 2.6×, and 1.8× with light on the face (translucency not even simulated) | not for the nameplate: the letters wash out and thin white walls let light through |
 
 ## 2. Orientation — do not rotate the STL
 
@@ -111,10 +125,10 @@ face lies on it and is not seen; the smooth side gives a flatter back).
 
 Slicing in ElegooSlicer (it is based on OrcaSlicer; names below are Orca's):
 
-1. Printer: Centauri Carbon 2, 0.4 mm nozzle. Filament: ELEGOO PLA+ (or
-   generic PLA) profile on your black spool — nozzle 210–220 °C, bed 55–60 °C
-   (ELEGOO's range for PLA+ is 200–230 °C / 35–65 °C). Process: 0.20 mm
-   standard.
+1. Printer: Centauri Carbon 2, 0.4 mm nozzle. Filament: your ELEGOO Matte
+   PLA. Pick ElegooSlicer's ELEGOO PLA Matte profile if your version lists one,
+   otherwise ELEGOO PLA, and set the nozzle to about 210 °C and the bed to
+   55–60 °C (§1a). Process: 0.20 mm standard.
 2. Import `output/slim/stl/nameplate_JV-S1_print.stl` (or the coupon) as it is.
    Do **not** auto-orient, do not scale.
 3. Change from the defaults:
@@ -149,12 +163,6 @@ time and about the same weight. Trust ElegooSlicer's figures.
 This printer-specific slice has not been run here — ElegooSlicer is not
 available in this environment — so your slice preview is the check: look at
 the layers around 5–10 mm for strings or extrusion inside the openings.
-
-If you print the black PETG instead (see §1a): nozzle about 240 °C, bed
-70–80 °C (third-party ranges for ELEGOO Rapid PETG are about 230–260 °C and
-70–85 °C), part fan around 50 % (more than usual for PETG, for the overhangs),
-dry the spool first, use the textured side of the plate or glue stick as a
-release layer, and expect to tune retraction against stringing.
 
 Other printers: the part needs a bed of at least 220 × 220 mm (8.4 mm margin
 at each end); it does **not** fit 180 × 180 mm, except diagonally with about

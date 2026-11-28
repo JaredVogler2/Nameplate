@@ -33,8 +33,8 @@ in the reports.
 
 ### Start here
 
-**Filament:** opaque black PLA or PLA+, matte if possible. White PLA+ and black
-PETG are not the design material; see
+**Filament:** opaque black PLA or PLA+, matte if possible. The owner's ELEGOO
+Matte PLA, Matte Black, is exactly that; settings in
 [PRINT_GUIDE §1a](docs/slim/PRINT_GUIDE.md).
 
 1. **[docs/slim/FINAL_REPORT.md](docs/slim/FINAL_REPORT.md)** — what it is, dimensions, performance, limits.

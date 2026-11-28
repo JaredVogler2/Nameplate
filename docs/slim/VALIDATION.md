@@ -231,7 +231,9 @@ would make it worse), so this shows the trend, not those spools. Figure:
   unknown. The coupon exists to answer the first five in two hours of printing.
 - The owner's printer is known (ELEGOO Centauri Carbon 2), but ElegooSlicer
   could not be run here; the slicer check used PrusaSlicer with a generic
-  profile. The black filament the owner will use is not known yet.
+  profile. The owner's filament (ELEGOO Matte PLA, Matte Black) has not been
+  printed or measured; its layer bonding, reported weaker than plain PLA's,
+  is untested.
 - Human legibility was judged by the author on the renders and by OCR as a
   sanity check; no unprimed reader has seen the object.
 - Lighting other than the ordinary room set-up in the renders and the window
