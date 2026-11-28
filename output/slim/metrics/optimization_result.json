@@ -1,0 +1,50 @@
+{
+ "variables": {
+  "side_shift_x": -3.0,
+  "side_fill": 0.94,
+  "kern_side[0]": 0.0,
+  "kern_side[1]": 0.0,
+  "kern_side[2]": -0.3,
+  "kern_side[3]": 0.6,
+  "kern_side[4]": -0.075,
+  "kern_front[0]": -0.075,
+  "kern_front[1]": 0.0,
+  "kern_front[2]": 0.0,
+  "kern_front[3]": -0.3,
+  "kern_front[4]": 0.0,
+  "kern_front[5]": 0.0
+ },
+ "score": {
+  "J": 0.37444960315486836,
+  "loss": 0.1886164602977255,
+  "loss_front": 0.1419252922908841,
+  "loss_side": 0.23530762830456692,
+  "loose_mm3": 0.0,
+  "thin_mm3": 901.9276190476191,
+  "unsupported_mm3": 0.10895238095238097,
+  "max_bridge": 9.614602661132814,
+  "nominal": {
+   "front": {
+    "precision": 0.9980710875741704,
+    "recall": 0.9476091033541184,
+    "iou": 0.9458768362823754,
+    "recall_stencil": 0.9950314030851881,
+    "iou_stencil": 0.9860101932878161
+   },
+   "side": {
+    "precision": 0.998654628838327,
+    "recall": 0.945913562684085,
+    "iou": 0.9447097009161021,
+    "recall_stencil": 0.9955225148683092,
+    "iou_stencil": 0.9870524808356499
+   }
+  },
+  "n_fins": [
+   22,
+   19
+  ],
+  "volume_cm3": 62.32343390267525
+ },
+ "iterations": 9,
+ "seconds": 302.1
+}

@@ -1,0 +1,101 @@
+# Physical validation protocol (Stage 07) — owner gate G5
+
+**Status: NOT STARTED. Nothing in this repository has been printed.**
+Only the owner prints. This file says what to print first, what to look at,
+what to send back, and what each kind of failure means for the design.
+
+## 0. What I need to know (only if you can tell me)
+
+- printer model and usable bed (X × Y), nozzle diameter
+- the black PLA / PLA+ you use and the nozzle / bed temperatures that work for it
+- slicer and version
+
+None of this is required to start: the coupon is small enough for any bed.
+
+## 1. Print the coupon first
+
+File: `output/slim/stl/coupon_C1_print.stl` (62 × 47 mm on the bed, 26 mm tall,
+about 1 h 50 min and 18 g with the generic profile — slicer figures, not a
+promise for your machine). Settings: [PRINT_GUIDE.md](PRINT_GUIDE.md), section 3. Same
+filament, same settings and same orientation you will use for the nameplate.
+
+Drawing: `calibration/slim/coupon_C1_drawing.png`. Expected appearance:
+`calibration/slim/coupon_C1_render_front_0deg.png`, `..._right_45deg.png`.
+
+### 1.1 Before looking through it — inspect the print
+
+| Check | Pass | If it fails |
+|---|---|---|
+| All openings clear, no strings or blobs inside | light passes every slot of rows 1–3 | note which slot widths are blocked (row 1: 1.0 / 1.5 / 2.0 / 3.0 mm, row 2: 1.0 / 1.5 / 2.5 mm as seen) |
+| Blades intact | the two blades in row 3 (0.6 and 0.8 mm) and the 1.0 mm blades in the R are complete, not wavy, not missing | note the thinnest blade that survived |
+| Walls between slots intact | row 1 walls 1.6 / 1.2 / 0.8 mm all present | note the thinnest wall that survived |
+| Leaning walls of the oblique cuts | smooth enough, no drooping threads hanging into the opening | photo of the inside of the A |
+| Back face (on the bed) | flat, no elephant foot closing the openings | measure one row-1 slot on the back with callipers |
+| Size | 62.0 × 26.0 × 47.0 mm within ±0.3 mm; plate 10.4 mm thick | report the numbers |
+| Stands | upright on a flat desk, does not rock | — |
+
+### 1.2 Optical test
+
+Put the coupon on the desk with a **light, plain surface behind and under it**
+(white paper on the desk is fine for the test; note separately what your real
+desk and wall look like). Ordinary room light. No lamp aimed at it.
+
+1. Stand or sit so your eye is about **700 mm** from the coupon and about
+   **15° above it** (eye roughly 180 mm higher than the coupon at that distance).
+2. **Straight ahead (0°):** you should read **R**; rows 1 and 3 of the ladder are open, row 2 is closed.
+3. **45° to the right** (move to your right, keep distance and height): you should read **A**; row 2 opens, rows 1 and 3 close.
+4. Repeat at about 450 mm and 1000 mm.
+5. Move ±5° and ±10° sideways around each position; raise and lower your eye.
+6. Repeat once with the coupon on your **real** desk in front of your real wall.
+
+Photos (phone is fine): normal lens (1× — not the ultra-wide one), camera at the
+positions of steps 2 and 3, same distance for both, no editing, no overlays.
+Say for each photo: distance, angle, what is behind the coupon.
+
+If possible ask someone who has not seen the design what the two views say.
+
+### 1.3 What to send back
+
+- the photos of 1.2, the inspection table of 1.1, the three measured sizes
+- printer, filament, temperatures, layer height, anything you changed
+- print time and filament weight if the printer or slicer reports them
+
+## 2. What each outcome means
+
+| Observation | Likely cause | Design response (I regenerate CAD + metrics; you reprint only the coupon) |
+|---|---|---|
+| Both letters read, ladder behaves | — | print the nameplate |
+| Letters read but thin blades missing / broken | wall too thin for this printer | blades 1.0 → 1.2 mm (`fin_t_front`, `fin_t_side`); costs about 1 % of the letter area (estimate: 41 blades × 0.2 mm) |
+| Narrow slots closed (≤ 1.5 mm) but letters fine | over-extrusion / elephant foot | no design change; lower flow or add elephant-foot compensation. Smallest opening in the letters is ≥ 2.5 mm |
+| Strings across openings | retraction / temperature | tune retraction; brief hot-air pass. No design change |
+| Leaning walls of the oblique cuts droop | overhang near 50° | more cooling, slower outer wall; if still bad: reduce side-word azimuth relief (`box_az_side`) so walls stay ≤ 48° |
+| The other letter shows as bright patches at the correct angle | walls thinner than CAD (under-extrusion), or viewed from much higher/lower | measure slot widths; if the print is true to size: lower `kappa_*` from 0.95 to 0.85 (more blades, less leak) |
+| Letters only read from a very narrow spot | expected to a degree (see FINAL_REPORT §4, view zones); worse than the model if walls are rough or openings are narrowed by over-extrusion | check walls and flow; the plate is already at the thin end of the usable range (below about 9.5 mm the other word starts to leak) |
+| Letters read on white paper but not on the real desk | dark or cluttered surface behind/below | not a geometry fault — see "Known limits" in the final report |
+| Letter reads best from a different height than expected | design elevation does not match your desk | change `el_nom` (currently 15°) to your real viewing elevation and rebuild |
+
+## 3. Then the nameplate
+
+Print `output/slim/stl/nameplate_JV-S1_print.stl` exactly like the coupon.
+
+Check: length 203.2 ± 0.5 mm, overall depth 26.0 ± 0.3 mm, height 47.0 ± 0.3 mm,
+plate thickness 10.4 ± 0.2 mm; base flat (no warp along the 203 mm), stands
+without rocking, all openings clear, blades intact, underside mark `JV-S1`
+present.
+
+Photograph at 0° and at +45° from the same measured distance (about 700 mm) and
+the same eye height (about 15° above the plate); repeat at 450 mm and 900 mm
+and at ±5° / ±10°; repeat under a different ordinary room light. Same rules as
+for the coupon: 1× lens, no editing, no overlays. Compare with
+`output/slim/renders/front_0deg.png` and `right_45deg.png`.
+
+## 4. Record
+
+| Date | Part / revision | Printer / filament | Result | Photos | Decision |
+|---|---|---|---|---|---|
+| — | coupon C1 | — | not printed | — | — |
+| — | nameplate JV-S1 | — | not printed | — | — |
+
+G5 is passed only when the owner confirms a successful print and both words
+readable from their views. Until then every statement about the physical
+object in this repository is a prediction.

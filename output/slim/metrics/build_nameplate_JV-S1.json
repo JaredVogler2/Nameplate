@@ -1,0 +1,335 @@
+{
+ "seconds": 171.7,
+ "valid": true,
+ "n_solids_before_drop": 7,
+ "loose_solids_mm3": [
+  0.144,
+  0.074,
+  0.01,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "n_faces": 4533,
+ "bbox": {
+  "xmin": -101.6,
+  "xmax": 101.6,
+  "ymin": -15.6,
+  "ymax": 10.400000100049018,
+  "zmin": -1.8318679906315083e-15,
+  "zmax": 47.00000000000001,
+  "length": 203.2,
+  "depth": 26.000000100049018,
+  "height": 47.00000000000001
+ },
+ "volume_mm3": 62971.1337137547,
+ "steps": [
+  {
+   "step": "body",
+   "volume": 111873.01442735053,
+   "valid": true
+  },
+  {
+   "step": "cut",
+   "group": "('front', 0, 'V')",
+   "n_cutters": 2,
+   "volume": 106653.11161417376,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 106653.11161417376,
+    "mesh_volume": 106650.95872974885
+   },
+   "retries": [],
+   "seconds": 1.37
+  },
+  {
+   "step": "cut",
+   "group": "('front', 1, 'O')",
+   "n_cutters": 4,
+   "volume": 100791.24364164125,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 100791.24364164125,
+    "mesh_volume": 100788.67735515708
+   },
+   "retries": [],
+   "seconds": 3.12
+  },
+  {
+   "step": "cut",
+   "group": "('front', 2, 'G')",
+   "n_cutters": 6,
+   "volume": 94440.3818118239,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 94440.3818118239,
+    "mesh_volume": 94433.44697191137
+   },
+   "retries": [],
+   "seconds": 5.76
+  },
+  {
+   "step": "cut",
+   "group": "('front', 3, 'L')",
+   "n_cutters": 3,
+   "volume": 90873.31357004322,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 90873.31357004322,
+    "mesh_volume": 90865.83043348293
+   },
+   "retries": [],
+   "seconds": 4.47
+  },
+  {
+   "step": "cut",
+   "group": "('front', 4, 'E')",
+   "n_cutters": 7,
+   "volume": 84738.33055279228,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 84738.33055279228,
+    "mesh_volume": 84729.97821849021
+   },
+   "retries": [],
+   "seconds": 8.14
+  },
+  {
+   "step": "cut",
+   "group": "('front', 5, 'R')",
+   "n_cutters": 4,
+   "volume": 78559.07117762705,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 78559.07117762705,
+    "mesh_volume": 78550.80280536234
+   },
+   "retries": [],
+   "seconds": 8.88
+  },
+  {
+   "step": "cut",
+   "group": "('side', 0, 'J')",
+   "n_cutters": 3,
+   "volume": 76232.60258744586,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 76232.60258744586,
+    "mesh_volume": 76221.22507650878
+   },
+   "retries": [],
+   "seconds": 18.75
+  },
+  {
+   "step": "cut",
+   "group": "('side', 1, 'A')",
+   "n_cutters": 3,
+   "volume": 73413.43393327619,
+   "valid": true,
+   "n_solids": 1,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 73413.43393327619,
+    "mesh_volume": 73402.05866944215
+   },
+   "retries": [],
+   "seconds": 22.56
+  },
+  {
+   "step": "cut",
+   "group": "('side', 2, 'R')",
+   "n_cutters": 4,
+   "volume": 70387.2704511174,
+   "valid": true,
+   "n_solids": 7,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 70387.2704511174,
+    "mesh_volume": 70373.56396804635
+   },
+   "retries": [],
+   "seconds": 26.67
+  },
+  {
+   "step": "cut",
+   "group": "('side', 3, 'E')",
+   "n_cutters": 7,
+   "volume": 66883.13939006513,
+   "valid": true,
+   "n_solids": 7,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 66883.13939006513,
+    "mesh_volume": 66869.18335212678
+   },
+   "retries": [],
+   "seconds": 32.38
+  },
+  {
+   "step": "cut",
+   "group": "('side', 4, 'D')",
+   "n_cutters": 4,
+   "volume": 62987.57064340573,
+   "valid": true,
+   "n_solids": 7,
+   "mesh_check": {
+    "ok": true,
+    "non_manifold_edges": 0,
+    "brep_volume": 62987.57064340573,
+    "mesh_volume": 62972.49151854056
+   },
+   "retries": [],
+   "seconds": 31.4
+  },
+  {
+   "step": "final",
+   "volume": 62987.57064340573,
+   "valid": true,
+   "n_solids": 7,
+   "n_faces": 4428,
+   "bbox": {
+    "xmin": -101.6,
+    "xmax": 101.6,
+    "ymin": -15.6,
+    "ymax": 10.400000100049018,
+    "zmin": -1.8318679906315083e-15,
+    "zmax": 47.00000000000001,
+    "length": 203.2,
+    "depth": 26.000000100049018,
+    "height": 47.00000000000001
+   }
+  }
+ ],
+ "boolean_retries": [],
+ "final_manifold_check": {
+  "ok": true,
+  "non_manifold_edges": 0,
+  "brep_volume": 62971.1337137547,
+  "mesh_volume": 62956.05453987807
+ },
+ "centre_of_mass_mm": [
+  -3.8888069379990027,
+  2.592110795246948,
+  18.38502317076111
+ ],
+ "support_polygon_y_mm": [
+  -15.6,
+  10.4
+ ],
+ "tip_angle_forward_deg": 44.697817700552584,
+ "tip_angle_backward_deg": 23.01032381187267,
+ "mass_solid_g": 78.08420580505583,
+ "model_agreement": {
+  "points": 800,
+  "solid_points": 374,
+  "disagreements": 0,
+  "examples": [],
+  "note": "model says solid/free (>= 0.45 mm from any boundary) vs BRep solid classifier"
+ },
+ "files": {
+  "tessellation": {
+   "linear_mm": 0.02,
+   "angular_rad": 0.2
+  },
+  "step": {
+   "path": "/home/user/Nameplate/output/slim/step/nameplate_JV-S1.step",
+   "sha256": "ef6b63ca46221e91169956aa54268df92dd372ff152427a4c964b5d73b90ec87",
+   "bytes": 21805504
+  },
+  "stl_print": {
+   "path": "/home/user/Nameplate/output/slim/stl/nameplate_JV-S1_print.stl",
+   "sha256": "2f2d884c37a1a1cad5e268209c8705509d83e88640914b0baf459b1cd23a780d",
+   "bytes": 1122184,
+   "triangles": 22442,
+   "watertight": true,
+   "winding_consistent": true,
+   "euler_number": -58,
+   "bodies": 1,
+   "degenerate_triangles": 0,
+   "volume_mm3": 62971.02846075999,
+   "bounds_mm": [
+    [
+     -101.5999984741211,
+     0.0,
+     3.8146972691777137e-07
+    ],
+    [
+     101.5999984741211,
+     47.0,
+     26.000000381469725
+    ]
+   ],
+   "extents_mm": [
+    203.1999969482422,
+    47.0,
+    26.0
+   ]
+  },
+  "stl_design": {
+   "path": "/home/user/Nameplate/output/slim/stl/nameplate_JV-S1_design.stl",
+   "sha256": "264507985830c7b9b39334de83b7ae0cc003f6f46a6327d2a4f51608926742c2",
+   "bytes": 1122184,
+   "triangles": 22442,
+   "watertight": true,
+   "winding_consistent": true,
+   "euler_number": -58,
+   "bodies": 1,
+   "degenerate_triangles": 0,
+   "volume_mm3": 62971.02846075999,
+   "bounds_mm": [
+    [
+     -101.5999984741211,
+     -15.600000381469727,
+     0.0
+    ],
+    [
+     101.5999984741211,
+     10.399999618530273,
+     47.0
+    ]
+   ],
+   "extents_mm": [
+    203.1999969482422,
+    26.0,
+    47.0
+   ]
+  },
+  "volume_brep_vs_mesh": {
+   "brep_mm3": 62971.1337137547,
+   "mesh_mm3": 62971.02846075999,
+   "rel_diff": 1.6714483050338987e-06
+  }
+ },
+ "name": "nameplate_JV-S1",
+ "pieces": 47,
+ "blades": {
+  "front": 22,
+  "side": 19
+ },
+ "total_seconds": 292.8,
+ "info": {}
+}

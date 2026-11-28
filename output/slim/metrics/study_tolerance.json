@@ -1,0 +1,364 @@
+[
+ {
+  "design": "release",
+  "depth_mm": 10.4,
+  "blades": [
+   22,
+   19
+  ],
+  "eye_points_per_word": 18,
+  "cases": [
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9980710875741704,
+     "nominal_recall": 0.9476091033541184,
+     "recall_az_5": 0.894774122750678,
+     "recall_az_10": 0.8208543294515747,
+     "recall_el_8": 0.9238451064516957,
+     "recall_450mm": 0.9329323120625681,
+     "recall_1200mm": 0.9295888369771462,
+     "mean_recall": 0.8762559440576551,
+     "mean_precision": 0.974008742615344,
+     "min_precision": 0.9380044415717861
+    },
+    "side": {
+     "nominal_precision": 0.998654628838327,
+     "nominal_recall": 0.945913562684085,
+     "recall_az_5": 0.8320703680698871,
+     "recall_az_10": 0.6597727864713779,
+     "recall_el_8": 0.8838005169408323,
+     "recall_450mm": 0.9046504638441965,
+     "recall_1200mm": 0.9354785709992186,
+     "mean_recall": 0.7877935620607283,
+     "mean_precision": 0.9459727617597203,
+     "min_precision": 0.8674566009404132
+    }
+   },
+   {
+    "openings_grown_mm": 0.1,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9707160680305352,
+     "nominal_recall": 0.9623189256838343,
+     "recall_az_5": 0.912904492588202,
+     "recall_az_10": 0.842322669201493,
+     "recall_el_8": 0.9392779415057015,
+     "recall_450mm": 0.9476531447383392,
+     "recall_1200mm": 0.9469191216679941,
+     "mean_recall": 0.8948573120319838,
+     "mean_precision": 0.9491466860126003,
+     "min_precision": 0.9155722770402972
+    },
+    "side": {
+     "nominal_precision": 0.9723424752752948,
+     "nominal_recall": 0.9585645875493398,
+     "recall_az_5": 0.8502795087058447,
+     "recall_az_10": 0.6810434991684866,
+     "recall_el_8": 0.8995832414995291,
+     "recall_450mm": 0.9207798192710733,
+     "recall_1200mm": 0.9478731290949528,
+     "mean_recall": 0.8058760277037542,
+     "mean_precision": 0.921436607599666,
+     "min_precision": 0.8429410346568657
+    }
+   },
+   {
+    "openings_grown_mm": 0.2,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9401819207796402,
+     "nominal_recall": 0.9722722785177138,
+     "recall_az_5": 0.9296659093995324,
+     "recall_az_10": 0.8634717089158113,
+     "recall_el_8": 0.9521563762749063,
+     "recall_450mm": 0.9611371485405786,
+     "recall_1200mm": 0.9614234175380132,
+     "mean_recall": 0.9120707647174684,
+     "mean_precision": 0.9237283502646149,
+     "min_precision": 0.892044963738315
+    },
+    "side": {
+     "nominal_precision": 0.9406450757295035,
+     "nominal_recall": 0.9663828167264421,
+     "recall_az_5": 0.8684345508826063,
+     "recall_az_10": 0.7078542948165661,
+     "recall_el_8": 0.9132721553226872,
+     "recall_450mm": 0.9351459656574966,
+     "recall_1200mm": 0.9579234206255385,
+     "mean_recall": 0.8251025755764381,
+     "mean_precision": 0.8927515609511407,
+     "min_precision": 0.818393871578585
+    }
+   },
+   {
+    "openings_grown_mm": -0.1,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9998464609243052,
+     "nominal_recall": 0.9081920644765865,
+     "recall_az_5": 0.8599263774860444,
+     "recall_az_10": 0.7857882123235134,
+     "recall_el_8": 0.886778776456944,
+     "recall_450mm": 0.8980111644908999,
+     "recall_1200mm": 0.8917352672394493,
+     "mean_recall": 0.840673360141487,
+     "mean_precision": 0.9791845113341915,
+     "min_precision": 0.9447221520695992
+    },
+    "side": {
+     "nominal_precision": 0.9998942363201291,
+     "nominal_recall": 0.9092428219359234,
+     "recall_az_5": 0.8017511871606323,
+     "recall_az_10": 0.6304033340680038,
+     "recall_el_8": 0.8509887996152998,
+     "recall_450mm": 0.8697749904826785,
+     "recall_1200mm": 0.9037087499248633,
+     "mean_recall": 0.7569821519610135,
+     "mean_precision": 0.953248923645919,
+     "min_precision": 0.8810682704314365
+    }
+   },
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": 0.5,
+    "removed_volume_mm3": 72.5177142857143,
+    "front": {
+     "nominal_precision": 0.99742089921044,
+     "nominal_recall": 0.9481265896187118,
+     "recall_az_5": 0.8968293873476443,
+     "recall_az_10": 0.8249336626650176,
+     "recall_el_8": 0.9247883260970893,
+     "recall_450mm": 0.93429759497341,
+     "recall_1200mm": 0.9303522209703051,
+     "mean_recall": 0.8785880984683793,
+     "mean_precision": 0.9724933694851621,
+     "min_precision": 0.9375018087556175
+    },
+    "side": {
+     "nominal_precision": 0.9980178268789437,
+     "nominal_recall": 0.9462822336652708,
+     "recall_az_5": 0.8352601735157987,
+     "recall_az_10": 0.6657296279228195,
+     "recall_el_8": 0.8847201907471598,
+     "recall_450mm": 0.905303652647819,
+     "recall_1200mm": 0.9361077160431986,
+     "mean_recall": 0.791188852600622,
+     "mean_precision": 0.9433847427182201,
+     "min_precision": 0.8665979084716492
+    }
+   },
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": 0.7,
+    "removed_volume_mm3": 121.30361904761907,
+    "front": {
+     "nominal_precision": 0.9971214804696694,
+     "nominal_recall": 0.9484128586161463,
+     "recall_az_5": 0.8977340707818446,
+     "recall_az_10": 0.8264916266318251,
+     "recall_el_8": 0.9251773583243721,
+     "recall_450mm": 0.9350646490819207,
+     "recall_1200mm": 0.9309247589651742,
+     "mean_recall": 0.8795843308910755,
+     "mean_precision": 0.9721305180147074,
+     "min_precision": 0.9371740719178506
+    },
+    "side": {
+     "nominal_precision": 0.996415513656893,
+     "nominal_recall": 0.9468552766034182,
+     "recall_az_5": 0.8368510689454808,
+     "recall_az_10": 0.6682301789256446,
+     "recall_el_8": 0.8855396822216434,
+     "recall_450mm": 0.9063936364182813,
+     "recall_1200mm": 0.9368290288324751,
+     "mean_recall": 0.7928541055832726,
+     "mean_precision": 0.9410224328799084,
+     "min_precision": 0.8658747858380313
+    }
+   }
+  ]
+ },
+ {
+  "design": "12 mm plate",
+  "depth_mm": 12.0,
+  "blades": [
+   21,
+   19
+  ],
+  "eye_points_per_word": 18,
+  "cases": [
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9976922067597502,
+     "nominal_recall": 0.9477936971154551,
+     "recall_az_5": 0.8873623352055257,
+     "recall_az_10": 0.8031430100746433,
+     "recall_el_8": 0.9209188162660762,
+     "recall_450mm": 0.9310172896716575,
+     "recall_1200mm": 0.928326318722412,
+     "mean_recall": 0.8664244141048265,
+     "mean_precision": 0.9727223885265849,
+     "min_precision": 0.9311714374480448
+    },
+    "side": {
+     "nominal_precision": 0.9984565021965162,
+     "nominal_recall": 0.9429762557918807,
+     "recall_az_5": 0.8116902880622179,
+     "recall_az_10": 0.6156834319171175,
+     "recall_el_8": 0.8661189493117825,
+     "recall_450mm": 0.8971297901907466,
+     "recall_1200mm": 0.9331525852713023,
+     "mean_recall": 0.7602449487769248,
+     "mean_precision": 0.9407516394895238,
+     "min_precision": 0.8668341580500334
+    }
+   },
+   {
+    "openings_grown_mm": 0.1,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9709841725129554,
+     "nominal_recall": 0.9630743059934596,
+     "recall_az_5": 0.905348579724597,
+     "recall_az_10": 0.8247349356953264,
+     "recall_el_8": 0.9368226745464945,
+     "recall_450mm": 0.9464702086785646,
+     "recall_1200mm": 0.9449927409775484,
+     "mean_recall": 0.8851846284700327,
+     "mean_precision": 0.9481008699393837,
+     "min_precision": 0.9097963491568519
+    },
+    "side": {
+     "nominal_precision": 0.9741610697251967,
+     "nominal_recall": 0.9578459209540935,
+     "recall_az_5": 0.830066118548836,
+     "recall_az_10": 0.6382322198772141,
+     "recall_el_8": 0.8831792169096887,
+     "recall_450mm": 0.9147106762834247,
+     "recall_1200mm": 0.9458516717860819,
+     "mean_recall": 0.7789358201988407,
+     "mean_precision": 0.9175494441711651,
+     "min_precision": 0.8460599098359864
+    }
+   },
+   {
+    "openings_grown_mm": 0.2,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9405950072151096,
+     "nominal_recall": 0.9726063556774355,
+     "recall_az_5": 0.9211937792377294,
+     "recall_az_10": 0.8442646390286108,
+     "recall_el_8": 0.9491978413573638,
+     "recall_450mm": 0.9590965083368773,
+     "recall_1200mm": 0.9591734979689401,
+     "mean_recall": 0.9015312789729502,
+     "mean_precision": 0.9229923958977684,
+     "min_precision": 0.8890890081124602
+    },
+    "side": {
+     "nominal_precision": 0.9433016496127183,
+     "nominal_recall": 0.96617181211279,
+     "recall_az_5": 0.8484599704448885,
+     "recall_az_10": 0.6659351309355515,
+     "recall_el_8": 0.8970216617341402,
+     "recall_450mm": 0.9295442986267686,
+     "recall_1200mm": 0.9565643985054244,
+     "mean_recall": 0.7985475633942012,
+     "mean_precision": 0.8906940269373208,
+     "min_precision": 0.8245156687338785
+    }
+   },
+   {
+    "openings_grown_mm": -0.1,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9996051539496692,
+     "nominal_recall": 0.9095775102286225,
+     "recall_az_5": 0.8526766728747195,
+     "recall_az_10": 0.7684023551495065,
+     "recall_el_8": 0.8844623923978238,
+     "recall_450mm": 0.8961886465955918,
+     "recall_1200mm": 0.8902201170242408,
+     "mean_recall": 0.8312654081102263,
+     "mean_precision": 0.977871217568327,
+     "min_precision": 0.9371657282050377
+    },
+    "side": {
+     "nominal_precision": 0.9996643109540636,
+     "nominal_recall": 0.9063727708517719,
+     "recall_az_5": 0.7814003035606301,
+     "recall_az_10": 0.5867370436078061,
+     "recall_el_8": 0.8340969071256652,
+     "recall_450mm": 0.8624285651353808,
+     "recall_1200mm": 0.9011265383275331,
+     "mean_recall": 0.7299947893653216,
+     "mean_precision": 0.9475870295421198,
+     "min_precision": 0.8760204713137912
+    }
+   },
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": 0.5,
+    "removed_volume_mm3": 71.34500000000001,
+    "front": {
+     "nominal_precision": 0.9973433174215142,
+     "nominal_recall": 0.94828129811852,
+     "recall_az_5": 0.8892632458828877,
+     "recall_az_10": 0.806220762270681,
+     "recall_el_8": 0.9217602029593348,
+     "recall_450mm": 0.9323077825519497,
+     "recall_1200mm": 0.9288395829361646,
+     "mean_recall": 0.8684332732080969,
+     "mean_precision": 0.9711324248175196,
+     "min_precision": 0.9300906255886477
+    },
+    "side": {
+     "nominal_precision": 0.9978402368116813,
+     "nominal_recall": 0.9436290312891715,
+     "recall_az_5": 0.8147839633484579,
+     "recall_az_10": 0.6214222496325634,
+     "recall_el_8": 0.8672362766967157,
+     "recall_450mm": 0.8985554839148909,
+     "recall_1200mm": 0.9340576605006748,
+     "mean_recall": 0.7635023741538282,
+     "mean_precision": 0.9379623006875311,
+     "min_precision": 0.865546218487395
+    }
+   },
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": 0.7,
+    "removed_volume_mm3": 137.095,
+    "front": {
+     "nominal_precision": 0.9966681303781768,
+     "nominal_recall": 0.9486185860304146,
+     "recall_az_5": 0.8903337683858574,
+     "recall_az_10": 0.8083581411036647,
+     "recall_el_8": 0.9221524834655599,
+     "recall_450mm": 0.9331766655423737,
+     "recall_1200mm": 0.9294151720901586,
+     "mean_recall": 0.8696791609840986,
+     "mean_precision": 0.9704252658395518,
+     "min_precision": 0.9296692456560539
+    },
+    "side": {
+     "nominal_precision": 0.99621895423456,
+     "nominal_recall": 0.9443699114548083,
+     "recall_az_5": 0.8173730391705346,
+     "recall_az_10": 0.6248202865003625,
+     "recall_el_8": 0.8682875255803895,
+     "recall_450mm": 0.8997889492717348,
+     "recall_1200mm": 0.9354553209212545,
+     "mean_recall": 0.7657681770387665,
+     "mean_precision": 0.9352843958213553,
+     "min_precision": 0.8646741386467414
+    }
+   }
+  ]
+ }
+]

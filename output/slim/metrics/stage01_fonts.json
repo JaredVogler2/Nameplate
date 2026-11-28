@@ -1,0 +1,258 @@
+[
+ {
+  "fonts": "Archivo 700/92 + 600/75 (selected)",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 178.13702623906704,
+  "side_natural_width": 118.12536443148687,
+  "side_width_target": 123.68605975723013,
+  "front_stem_mm": 6.6000000000000005,
+  "side_stem_mm_as_seen": 5.300000000000001,
+  "front_longest_bar_mm": 26.200000000000003,
+  "side_longest_bar_mm_as_seen": 20.650000000000002,
+  "J_descends_below_baseline_mm": 0.5422740524781346,
+  "blades_front": 22,
+  "blades_side": 19,
+  "nominal_front": {
+   "precision": 0.9976301027213225,
+   "recall": 0.9460485987886964,
+   "iou": 0.943927250646543,
+   "recall_stencil": 0.9939204069605136,
+   "iou_stencil": 0.9850708414511834
+  },
+  "nominal_side": {
+   "precision": 0.9983578040284591,
+   "recall": 0.9442680832496007,
+   "iou": 0.9428036979747473,
+   "recall_stencil": 0.9947634869914662,
+   "iou_stencil": 0.9870149008644101
+  },
+  "loss": 0.18907964055698412,
+  "loose_mm3": 0.0,
+  "best_side_shift": -3.0
+ },
+ {
+  "fonts": "Archivo 700/100 + 600/80",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 191.46793002915453,
+  "side_natural_width": 124.54227405247813,
+  "side_width_target": 123.68605975723013,
+  "front_stem_mm": 6.75,
+  "side_stem_mm_as_seen": 5.4,
+  "front_longest_bar_mm": 28.3,
+  "side_longest_bar_mm_as_seen": 21.700000000000003,
+  "J_descends_below_baseline_mm": 0.5422740524781346,
+  "blades_front": 22,
+  "blades_side": 22,
+  "nominal_front": {
+   "precision": 0.9965962321420754,
+   "recall": 0.9482674831122127,
+   "iou": 0.9452062378248579,
+   "recall_stencil": 0.9952147504311118,
+   "iou_stencil": 0.9869614944719787
+  },
+  "nominal_side": {
+   "precision": 0.9979775290212152,
+   "recall": 0.934699406887557,
+   "iou": 0.932932215472353,
+   "recall_stencil": 0.9948087386233174,
+   "iou_stencil": 0.9860598589081253
+  },
+  "loss": 0.20257639025141347,
+  "loose_mm3": 11.801523809523813,
+  "best_side_shift": -3.0
+ },
+ {
+  "fonts": "Inter Bold + Inter Bold",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 170.9577181208054,
+  "side_natural_width": 137.14899328859062,
+  "side_width_target": 123.68605975723011,
+  "front_stem_mm": 6.4,
+  "side_stem_mm_as_seen": 5.75,
+  "front_longest_bar_mm": 23.1,
+  "side_longest_bar_mm_as_seen": 22.400000000000002,
+  "J_descends_below_baseline_mm": 0.41610738255033475,
+  "blades_front": 26,
+  "blades_side": 22,
+  "nominal_front": {
+   "precision": 0.9956207869999455,
+   "recall": 0.9328012135788787,
+   "iou": 0.9289896594102498,
+   "recall_stencil": 0.9967216308827453,
+   "iou_stencil": 0.9838861409941758
+  },
+  "nominal_side": {
+   "precision": 0.9988718465711337,
+   "recall": 0.9332934624154301,
+   "iou": 0.9323107254342599,
+   "recall_stencil": 0.9964802738636227,
+   "iou_stencil": 0.9886980649173583
+  },
+  "loss": 0.20509890171173054,
+  "loose_mm3": 0.7180952380952382,
+  "best_side_shift": 0.0
+ },
+ {
+  "fonts": "Barlow Bold + Barlow SemiCondensed Bold",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 156.32857142857142,
+  "side_natural_width": 116.11714285714284,
+  "side_width_target": 123.68605975723013,
+  "front_stem_mm": 6.25,
+  "side_stem_mm_as_seen": 6.1000000000000005,
+  "front_longest_bar_mm": 21.950000000000003,
+  "side_longest_bar_mm_as_seen": 21.35,
+  "J_descends_below_baseline_mm": 0.3542857142857141,
+  "blades_front": 21,
+  "blades_side": 18,
+  "nominal_front": {
+   "precision": 0.9791162732951164,
+   "recall": 0.9426149103139013,
+   "iou": 0.9240369774789698,
+   "recall_stencil": 0.9946816892530728,
+   "iou_stencil": 0.967831375588814
+  },
+  "nominal_side": {
+   "precision": 0.9988485872902646,
+   "recall": 0.942894993979894,
+   "iou": 0.9418712620819747,
+   "recall_stencil": 0.9969991008979344,
+   "iou_stencil": 0.99009334595984
+  },
+  "loss": 0.20913871637086745,
+  "loose_mm3": 0.0,
+  "best_side_shift": -6.0
+ },
+ {
+  "fonts": "Montserrat 700 + Montserrat 700",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 191.53571428571428,
+  "side_natural_width": 155.04428571428568,
+  "side_width_target": 123.68605975723015,
+  "front_stem_mm": 7.2,
+  "side_stem_mm_as_seen": 5.6000000000000005,
+  "front_longest_bar_mm": 27.150000000000002,
+  "side_longest_bar_mm_as_seen": 23.1,
+  "J_descends_below_baseline_mm": 0.531428571428572,
+  "blades_front": 23,
+  "blades_side": 24,
+  "nominal_front": {
+   "precision": 0.9978561719777366,
+   "recall": 0.9437403324925795,
+   "iou": 0.9418307107146086,
+   "recall_stencil": 0.996034669796476,
+   "iou_stencil": 0.9870554911428445
+  },
+  "nominal_side": {
+   "precision": 0.9985294117647059,
+   "recall": 0.9275688099919047,
+   "iou": 0.9263034047682636,
+   "recall_stencil": 0.9957342988180371,
+   "iou_stencil": 0.9865920792155921
+  },
+  "loss": 0.20619317611330834,
+  "loose_mm3": 3.8876190476190486,
+  "best_side_shift": -1.5
+ },
+ {
+  "fonts": "Saira 700/100 + Saira 700/100",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 170.68023255813952,
+  "side_natural_width": 133.9578488372093,
+  "side_width_target": 123.68605975723011,
+  "front_stem_mm": 7.75,
+  "side_stem_mm_as_seen": 7.1000000000000005,
+  "front_longest_bar_mm": 25.5,
+  "side_longest_bar_mm_as_seen": 24.55,
+  "J_descends_below_baseline_mm": 0.0,
+  "blades_front": 21,
+  "blades_side": 9,
+  "nominal_front": {
+   "precision": 0.8747526160849022,
+   "recall": 0.9549048069133135,
+   "iou": 0.8400501272483764,
+   "recall_stencil": 0.9956312738079542,
+   "iou_stencil": 0.8607405810048981
+  },
+  "nominal_side": {
+   "precision": 0.9850304803392146,
+   "recall": 0.9747666054484236,
+   "iou": 0.9605376431924293,
+   "recall_stencil": 0.9955077691091334,
+   "iou_stencil": 0.9774490840093797
+  },
+  "loss": 0.30178732336155617,
+  "loose_mm3": 148.5565714285715,
+  "best_side_shift": -6.0
+ },
+ {
+  "fonts": "Mona Sans 700/100 + Mona Sans 700/100",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 180.59945130315498,
+  "side_natural_width": 136.11934156378598,
+  "side_width_target": 123.68605975723014,
+  "front_stem_mm": 6.65,
+  "side_stem_mm_as_seen": 6.0,
+  "front_longest_bar_mm": 28.150000000000002,
+  "side_longest_bar_mm_as_seen": 23.5,
+  "J_descends_below_baseline_mm": 0.0,
+  "blades_front": 22,
+  "blades_side": 24,
+  "nominal_front": {
+   "precision": 0.9894996101247601,
+   "recall": 0.9497680912234492,
+   "iou": 0.9402911168742341,
+   "recall_stencil": 0.9950711439954468,
+   "iou_stencil": 0.9783623265721821
+  },
+  "nominal_side": {
+   "precision": 0.9974614192560822,
+   "recall": 0.9320646497548195,
+   "iou": 0.9298588912632676,
+   "recall_stencil": 0.9948401591744255,
+   "iou_stencil": 0.9848010796058534
+  },
+  "loss": 0.20610178892584752,
+  "loose_mm3": 7.176000000000002,
+  "best_side_shift": -4.5
+ },
+ {
+  "fonts": "Liberation Sans Bold + same",
+  "license_front": "SIL OFL 1.1",
+  "license_side": "SIL OFL 1.1",
+  "front_natural_width": 189.0361958836054,
+  "side_natural_width": 150.15968772178852,
+  "side_width_target": 123.68605975723013,
+  "front_stem_mm": 6.050000000000001,
+  "side_stem_mm_as_seen": 4.95,
+  "front_longest_bar_mm": 26.8,
+  "side_longest_bar_mm_as_seen": 21.6,
+  "J_descends_below_baseline_mm": 0.44002838892831875,
+  "blades_front": 24,
+  "blades_side": 24,
+  "nominal_front": {
+   "precision": 0.9957611646477956,
+   "recall": 0.9428760410089895,
+   "iou": 0.9391067391336897,
+   "recall_stencil": 0.9946705871542774,
+   "iou_stencil": 0.982964191243239
+  },
+  "nominal_side": {
+   "precision": 0.9988007380073801,
+   "recall": 0.9291677069030083,
+   "iou": 0.9281322329506932,
+   "recall_stencil": 0.9956218378187416,
+   "iou_stencil": 0.988347577039174
+  },
+  "loss": 0.19790169470489302,
+  "loose_mm3": 0.5200000000000001,
+  "best_side_shift": 0.0
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "frames": 182,
+ "unique_renders": 61,
+ "fps": 20,
+ "step_deg": 1.5,
+ "pause_frames": 14,
+ "path": "0 -> 90 -> 0 deg, pauses at 0 and 45 deg",
+ "spp": 72,
+ "size": [
+  960,
+  480
+ ],
+ "gif": {
+  "frames": 91,
+  "size": [
+   720,
+   360
+  ],
+  "grey_levels": 64,
+  "note": "compact preview of the MP4 frames"
+ },
+ "rendered_this_run": 61,
+ "seconds": 328.7
+}
