@@ -348,7 +348,7 @@ Ladder (clear fraction of each slot):
 
 ## 8. Optical verification of the exported nameplate (Stage 05, ray-cast)
 
-Embree any-hit ray casting, 2x2 rays per 0.125 mm pixel, pin-hole eye; uniform background, no light model; 255 eye points; mesh `output/slim/stl/nameplate_JV-S1_design.stl` (22442 triangles). Design eye: 700 mm from the plate centre, 15 deg above the horizontal.
+Embree any-hit ray casting, 2x2 rays per 0.125 mm pixel, pin-hole eye; uniform background, no light model; 267 eye points; mesh `output/slim/stl/nameplate_JV-S1_design.stl` (22442 triangles). Design eye: 700 mm from the plate centre, 15 deg above the horizontal.
 
 | view | precision | recall | IoU | IoU vs stencil reference | whole-face IoU | min glyph recall | contrast | leak in dark | other-word leak |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -374,6 +374,23 @@ Viewing zones from the azimuth sweep at 700 mm and the design elevation (contigu
 |---|---|---|---|
 | VOGLER (nominal 0 deg) | -6 ... 8 deg | -13 ... 17.5 deg | -22.5 ... 18 deg |
 | JARED (nominal 45 deg) | 41 ... 48 deg | 34 ... 52 deg | 33 ... 55 deg |
+
+Far viewers (the channels are aimed at an eye 700 mm away):
+
+| word | distance mm | elevation deg | precision | recall | IoU | min glyph recall | other-word leak |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| VOGLER | 2000 | 10 | 0.993 | 0.893 | 0.887 | 0.854 | 0.018 |
+| VOGLER | 2000 | 15 | 0.996 | 0.903 | 0.899 | 0.857 | 0.012 |
+| VOGLER | 2000 | 20 | 0.991 | 0.892 | 0.885 | 0.845 | 0.022 |
+| VOGLER | 3000 | 10 | 0.992 | 0.885 | 0.879 | 0.839 | 0.020 |
+| VOGLER | 3000 | 15 | 0.995 | 0.895 | 0.892 | 0.840 | 0.014 |
+| VOGLER | 3000 | 20 | 0.991 | 0.886 | 0.879 | 0.831 | 0.023 |
+| JARED | 2000 | 10 | 0.979 | 0.888 | 0.871 | 0.843 | 0.046 |
+| JARED | 2000 | 15 | 0.985 | 0.913 | 0.901 | 0.897 | 0.037 |
+| JARED | 2000 | 20 | 0.976 | 0.882 | 0.863 | 0.838 | 0.049 |
+| JARED | 3000 | 10 | 0.977 | 0.884 | 0.866 | 0.838 | 0.049 |
+| JARED | 3000 | 15 | 0.982 | 0.908 | 0.893 | 0.888 | 0.041 |
+| JARED | 3000 | 20 | 0.974 | 0.878 | 0.858 | 0.835 | 0.053 |
 
 | azimuth deg | VOGLER recall | VOGLER precision | JARED-only area lit | JARED recall | JARED precision | VOGLER-only area lit |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -576,5 +593,5 @@ Luminance of the letters against the black face in the renders, by surroundings 
 
 The black material in the renders has a diffuse reflectance of 0.022; surroundings as dark as the part itself would bring the ratio towards 1.
 
-Turntable: 0 -> 90 -> 0 deg, pauses at 0 and 45 deg; 61 rendered frames (1.5 deg steps), 182 frames at 20 fps, 960 x 480 px, 72 samples per pixel. Files: `output/slim/renders/turntable.mp4` and `turntable.gif`.
+Turntable: 0 -> 90 -> 0 deg, pauses at 0 and 45 deg; 61 rendered frames (1.5 deg steps), 182 frames at 20 fps, 960 x 480 px, 72 samples per pixel. Files: `output/slim/renders/turntable.mp4` and `turntable.gif` (compact preview: every second frame, 720 px wide, 64 grey levels).
 

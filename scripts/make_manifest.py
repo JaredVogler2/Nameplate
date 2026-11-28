@@ -123,8 +123,38 @@ def package():
         (OUT / "renders" / "right_45deg.png", "expected_right_45deg.png"),
         (OUT / "manifest.json", "manifest.json"),
     ]
+    readme = """JARED / VOGLER nameplate, revision JV-S1 - print package
+Status: PRINT-READY PROVISIONAL. Digitally verified; nothing has been printed yet.
+
+Material: black PLA or PLA+ only, one extruder. 0.4 mm nozzle, 0.20 mm layers.
+No supports, no brim. Do not rotate and do not scale the STL files: they already
+lie the way they must be printed (back face on the bed).
+
+1_print_this_first_coupon_C1_print.stl   62 x 47 mm on the bed, 26 mm tall
+    The test coupon (about 2 hours). Straight ahead it should read R,
+    from 45 degrees to the right A. See PHYSICAL_TEST.md section 1.
+    (In the repository: output/slim/stl/coupon_C1_print.stl)
+
+2_nameplate_JV-S1_print.stl              203.2 x 47 mm on the bed, 26 mm tall
+    The nameplate (about 5 hours). Print it only after the coupon worked.
+    Needs a bed of at least 220 x 220 mm.
+    (In the repository: output/slim/stl/nameplate_JV-S1_print.stl)
+
+PRINT_GUIDE.md        slicer settings and orientation
+PHYSICAL_TEST.md      what to check, photograph and report
+coupon_C1_drawing.png dimensions of the coupon
+expected_*.png        what the nameplate should look like (simulated)
+manifest.json         sizes, hashes and tool versions of the released files
+
+Links inside the two guides point to other documents of the repository
+(docs/slim/), which are not part of this package.
+"""
     dst = OUT / "print_package_JV-S1.zip"
     with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        info = zipfile.ZipInfo("READ_ME_FIRST.txt", date_time=(2026, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        z.writestr(info, readme.encode("utf-8"))
         for src, name in items:
             if not src.exists():
                 print("package: missing", src)

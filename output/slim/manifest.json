@@ -1,0 +1,703 @@
+{
+ "project": "JARED / VOGLER slim monochrome dual-view nameplate",
+ "revision": "JV-S1",
+ "coupon_revision": "C1",
+ "status": "PRINT-READY PROVISIONAL (digitally verified; no physical print has been made or tested)",
+ "units": "mm",
+ "parts": [
+  {
+   "name": "nameplate_JV-S1",
+   "title": "Nameplate, one piece",
+   "quantity": 1,
+   "material": "opaque black PLA or PLA+ (single material, single extruder)",
+   "design_frame_size_mm": {
+    "length_x": 203.2,
+    "depth_y": 26.0,
+    "height_z": 47.0
+   },
+   "print_frame_size_mm": {
+    "x": 203.2,
+    "y": 47.0,
+    "z_build": 26.0
+   },
+   "volume_cm3": 62.97,
+   "mass_if_100pct_solid_g": 78.1,
+   "mass_method": "BRep volume x 1.24 g/cm3 (upper bound: the real print has sparse infill)",
+   "centre_of_mass_mm": [
+    -3.89,
+    2.59,
+    18.39
+   ],
+   "tip_angle_deg": {
+    "forward": 44.7,
+    "backward": 23.0
+   },
+   "brep_valid": true,
+   "loose_solids_dropped_mm3": [
+    0.144,
+    0.074,
+    0.01,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesh": {
+    "triangles": 22442,
+    "watertight": true,
+    "winding_consistent": true,
+    "bodies": 1,
+    "degenerate_triangles": 0
+   },
+   "tessellation": {
+    "linear_mm": 0.02,
+    "angular_rad": 0.2
+   },
+   "blades": {
+    "front": 22,
+    "side": 19
+   },
+   "cutter_pieces": 47,
+   "print": {
+    "orientation": "back face on the bed (use the *_print.stl as exported, no rotation)",
+    "supports": "none",
+    "brim": "none needed (large flat first layer)",
+    "colour_changes": "none"
+   },
+   "slicer_check": {
+    "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+    "profile": "GENERIC 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, PLA - not the owner's printer profile",
+    "layers": 130,
+    "support_material_used": false,
+    "slicer_reported_filament_g": "53.49",
+    "slicer_reported_time": "5h 14m 31s",
+    "worst_dropped_thin_feature_mm2_per_layer": 2.4700000000000006,
+    "worst_plastic_in_an_opening_mm2_per_layer": 0.0,
+    "min_outline_covered_fraction": 0.9957349265483555
+   }
+  },
+  {
+   "name": "coupon_C1",
+   "title": "Full-scale optical / print coupon (print this first)",
+   "quantity": 1,
+   "material": "opaque black PLA or PLA+ (single material, single extruder)",
+   "design_frame_size_mm": {
+    "length_x": 62.0,
+    "depth_y": 26.0,
+    "height_z": 47.0
+   },
+   "print_frame_size_mm": {
+    "x": 62.0,
+    "y": 47.0,
+    "z_build": 26.0
+   },
+   "volume_cm3": 22.74,
+   "mass_if_100pct_solid_g": 28.2,
+   "mass_method": "BRep volume x 1.24 g/cm3 (upper bound: the real print has sparse infill)",
+   "centre_of_mass_mm": [
+    2.89,
+    3.07,
+    19.54
+   ],
+   "tip_angle_deg": {
+    "forward": 43.7,
+    "backward": 20.6
+   },
+   "brep_valid": true,
+   "loose_solids_dropped_mm3": [
+    0.689,
+    0.013
+   ],
+   "mesh": {
+    "triangles": 5936,
+    "watertight": true,
+    "winding_consistent": true,
+    "bodies": 1,
+    "degenerate_triangles": 0
+   },
+   "tessellation": {
+    "linear_mm": 0.02,
+    "angular_rad": 0.2
+   },
+   "blades": {
+    "front": 4,
+    "side": 3
+   },
+   "cutter_pieces": 17,
+   "print": {
+    "orientation": "back face on the bed (use the *_print.stl as exported, no rotation)",
+    "supports": "none",
+    "brim": "none needed (large flat first layer)",
+    "colour_changes": "none"
+   },
+   "slicer_check": {
+    "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+    "profile": "GENERIC 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, PLA - not the owner's printer profile",
+    "layers": 130,
+    "support_material_used": false,
+    "slicer_reported_filament_g": "17.98",
+    "slicer_reported_time": "1h 47m 15s",
+    "worst_dropped_thin_feature_mm2_per_layer": 0.8625,
+    "worst_plastic_in_an_opening_mm2_per_layer": 0.0,
+    "min_outline_covered_fraction": 0.9960345283387547
+   }
+  }
+ ],
+ "bill_of_materials": [
+  {
+   "item": "black PLA or PLA+ filament, 1.75 mm",
+   "colour": "black",
+   "note": "the only material; no paint, inserts, hardware or adhesive"
+  }
+ ],
+ "font": {
+  "family": "Archivo (variable)",
+  "license": "SIL Open Font License 1.1",
+  "file": {
+   "path": "assets/fonts/Archivo-VF.ttf",
+   "bytes": 658596,
+   "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+  },
+  "license_text": "assets/fonts/archivo/OFL.txt",
+  "source": "https://github.com/google/fonts/tree/main/ofl/archivo"
+ },
+ "tools": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cadquery": "2.8.0",
+  "cadquery-ocp": "7.9.3.1.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "shapely": "2.2.0",
+  "trimesh": "5.2.2",
+  "embreex": "4.4.0.post1",
+  "opencv-python-headless": "5.1.0.95",
+  "fonttools": "4.69.1",
+  "uharfbuzz": "0.57.0",
+  "mitsuba": "3.9.1",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0",
+  "prusa-slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)"
+ },
+ "files": [
+  {
+   "path": "output/slim/step/coupon_C1.step",
+   "bytes": 6053741,
+   "sha256": "c0fd7ed187badc83da58e012d0468fe5963fa2c7f772b312455d686490ac8558"
+  },
+  {
+   "path": "output/slim/step/nameplate_JV-S1.step",
+   "bytes": 21805504,
+   "sha256": "ef6b63ca46221e91169956aa54268df92dd372ff152427a4c964b5d73b90ec87"
+  },
+  {
+   "path": "output/slim/stl/coupon_C1_print.stl",
+   "bytes": 296884,
+   "sha256": "7e6ec2744430e56c913e54291fef8f8712ecf38b118a0b83ae41ca0830d02205"
+  },
+  {
+   "path": "output/slim/stl/nameplate_JV-S1_print.stl",
+   "bytes": 1122184,
+   "sha256": "2f2d884c37a1a1cad5e268209c8705509d83e88640914b0baf459b1cd23a780d"
+  },
+  {
+   "path": "output/slim/stl/coupon_C1_design.stl",
+   "bytes": 296884,
+   "sha256": "ed136164056da475abdbbd878455f26cf9df29aa6a8ca4b12995109ab689d2ef"
+  },
+  {
+   "path": "output/slim/stl/nameplate_JV-S1_design.stl",
+   "bytes": 1122184,
+   "sha256": "264507985830c7b9b39334de83b7ae0cc003f6f46a6327d2a4f51608926742c2"
+  },
+  {
+   "path": "output/slim/stl/candidates/A_two_mask.stl",
+   "bytes": 859184,
+   "sha256": "566000bbb2b0c14297cf045fd4ce3ce80cc8cfdcb5df1a5210922c834a8b41c9"
+  },
+  {
+   "path": "output/slim/stl/candidates/B_interleaved.stl",
+   "bytes": 1301984,
+   "sha256": "8dc160dd033e9223d4b6bc4194e6883021f0d4a423da7fe0edf4c16c96bec7c4"
+  },
+  {
+   "path": "output/slim/stl/candidates/C0_plain.stl",
+   "bytes": 369984,
+   "sha256": "36212d43b1320b4a78422e61dd0a3e4ef698e505e1e91be0d57594d211d847ee"
+  },
+  {
+   "path": "output/slim/stl/candidates/C0_plain_28.stl",
+   "bytes": 574684,
+   "sha256": "cd03dcb010fdd52c3e7074b2ba136255d0b2f217ddbb74a6a6ea14dcd7b2efde"
+  },
+  {
+   "path": "output/slim/stl/candidates/C_hull.stl",
+   "bytes": 906884,
+   "sha256": "76b6744c6ec261d4a83ef79ebae690761331215069322fdfae6f799cebc021f5"
+  },
+  {
+   "path": "output/slim/stl/candidates/D_relief.stl",
+   "bytes": 71284,
+   "sha256": "e7aac6b8ec2f7cd357374393917b96755907ee0e96364f85526703570cc3b0dc"
+  },
+  {
+   "path": "output/slim/renders/background_dark_az00.png",
+   "bytes": 550339,
+   "sha256": "cb7c6e64fc2cbdecb89236f43740fa07a6ecf00e744197adc36fec88de705df7"
+  },
+  {
+   "path": "output/slim/renders/background_dark_az45.png",
+   "bytes": 577018,
+   "sha256": "aa6aa6bd30aa88af268a25ac7be9ec4cd76910a20aa603f154636b6f486fcc33"
+  },
+  {
+   "path": "output/slim/renders/background_light_gray_az00.png",
+   "bytes": 801909,
+   "sha256": "7b125e9d0793d49dd07e684d21a2b8345659e118a1301e63b4f8df0d16d1aca2"
+  },
+  {
+   "path": "output/slim/renders/background_light_gray_az45.png",
+   "bytes": 832417,
+   "sha256": "bb1293ba88f6ee4744355cdff4c7b06ae68b74d852ab30644abdedb50f53a441"
+  },
+  {
+   "path": "output/slim/renders/background_mid_gray_az00.png",
+   "bytes": 715725,
+   "sha256": "3d76f87b14a28483cb3bb6a40f5b6112eb26fd4339de2342b402739e61e25f44"
+  },
+  {
+   "path": "output/slim/renders/background_mid_gray_az45.png",
+   "bytes": 749155,
+   "sha256": "01d04c45b69fa0013923c38a01ca32baaf2c70910bf787fab875a43b1e72b57c"
+  },
+  {
+   "path": "output/slim/renders/background_off_white_az00.png",
+   "bytes": 801108,
+   "sha256": "5f4afed87d7341f0f685216d1c999cf3ea3453422fac5140de9fe35e022988db"
+  },
+  {
+   "path": "output/slim/renders/background_off_white_az45.png",
+   "bytes": 831356,
+   "sha256": "c33fc490eab4e8b6c26eff6fd6e9e0a2b6932d5a191261c759c47e1f90f8e556"
+  },
+  {
+   "path": "output/slim/renders/closeup_baffles.png",
+   "bytes": 1269866,
+   "sha256": "d8421811f148fe94543e4f221515526de166ce7d4d6d24bada1bdd175a426e0a"
+  },
+  {
+   "path": "output/slim/renders/elevation_00_az00.png",
+   "bytes": 809743,
+   "sha256": "350028366e0dead28b61c7d563cece2f2e7fc491276c0096d3f7891e72798ea4"
+  },
+  {
+   "path": "output/slim/renders/elevation_00_az45.png",
+   "bytes": 818358,
+   "sha256": "fc812ab8038ea53e35d9b30c48ce95ac5b40f730a5d2f947bd063007af15d27f"
+  },
+  {
+   "path": "output/slim/renders/elevation_05_az00.png",
+   "bytes": 815290,
+   "sha256": "1c6cac269360cbbcd9a41ad5575c87f8757e0103fd6dfe4249823c666253706f"
+  },
+  {
+   "path": "output/slim/renders/elevation_05_az45.png",
+   "bytes": 830808,
+   "sha256": "84d76220f77dd7bb05d7507dd6431a1179ac26869d48d69d600a9665cb530429"
+  },
+  {
+   "path": "output/slim/renders/elevation_10_az00.png",
+   "bytes": 825709,
+   "sha256": "e23d51f53166954a60ee0ab2d5fe542e97eafc2022108b4bc4cdbe0612c3117f"
+  },
+  {
+   "path": "output/slim/renders/elevation_10_az45.png",
+   "bytes": 846800,
+   "sha256": "bdffdaf63b158c32e9471eb5c7604a1e30618292fe9fbf80cc94cdcb304eeefb"
+  },
+  {
+   "path": "output/slim/renders/elevation_25_az00.png",
+   "bytes": 831937,
+   "sha256": "e7f984d49e0b4fdbc1c62ef519b44447ba2f4bd10f234ebd856611837079e4b5"
+  },
+  {
+   "path": "output/slim/renders/elevation_25_az45.png",
+   "bytes": 866929,
+   "sha256": "7ffc1ce12968823d05fc0c36c5eda2fe5c0a1fa97e3382b7ceb1e3031e95d54e"
+  },
+  {
+   "path": "output/slim/renders/elevation_30_az00.png",
+   "bytes": 834245,
+   "sha256": "a421c216281e5dcb2d0295387c81d30803fb46cde47424f7da524513154273d1"
+  },
+  {
+   "path": "output/slim/renders/elevation_30_az45.png",
+   "bytes": 870963,
+   "sha256": "d4d0265ca4780c7f09309207a4fb7428fbd60e0fffc512a90bdc3298a2c1e133"
+  },
+  {
+   "path": "output/slim/renders/front_0deg.png",
+   "bytes": 1328086,
+   "sha256": "a9c37723627ea4c079bc2b0965eb8dbad3a4110d8366f7a75db416fe58d8a6ed"
+  },
+  {
+   "path": "output/slim/renders/hero_desk_front.png",
+   "bytes": 2081791,
+   "sha256": "1838e4191dbed3045ffd5cd9ef3780e33082bc7ceea2547e81274e9183ed6fac"
+  },
+  {
+   "path": "output/slim/renders/hero_desk_right.png",
+   "bytes": 2119790,
+   "sha256": "659957fd1b0f7d4c8d74bc406f29b92d4da2b0971cc0a844e4dd5b0f588dcd49"
+  },
+  {
+   "path": "output/slim/renders/right_45deg.png",
+   "bytes": 1372750,
+   "sha256": "a46f6428cc4620bcdc4396a5bc8b866af952de3eb174a960c76be081e7fdefd9"
+  },
+  {
+   "path": "output/slim/renders/side_90deg.png",
+   "bytes": 1338524,
+   "sha256": "533c2f5155b3fc8846d111903e49c601a78f9062f9c36375e77d1010f2a0a0fd"
+  },
+  {
+   "path": "output/slim/renders/top.png",
+   "bytes": 1334328,
+   "sha256": "f53c6ae13f2debaf6ad70758f1aba0aa4aadabc35ead375f149b7849ba0ed37a"
+  },
+  {
+   "path": "output/slim/renders/transition_22.5deg.png",
+   "bytes": 1365745,
+   "sha256": "6ce964285bfa289724798140c072817d87b69d74cc2d489148f401b776001337"
+  },
+  {
+   "path": "output/slim/renders/turntable.gif",
+   "bytes": 2657767,
+   "sha256": "1e12b443a435c382cb9806fab4f9ebbcc8699676816cc5723b65fbc94ce97ad7"
+  },
+  {
+   "path": "output/slim/renders/turntable.mp4",
+   "bytes": 3351326,
+   "sha256": "59d43734fc2d6707f723b5a2dd3a8560cf121814a35c4a6f64df43df2673a24b"
+  },
+  {
+   "path": "output/slim/renders/turntable/frame_az00.0.png",
+   "bytes": 564244,
+   "sha256": "1f8fceee97b0ce6c707dba1169d459f72a96c081c62d8270a7796e288980949f"
+  },
+  {
+   "path": "output/slim/renders/turntable/frame_az22.5.png",
+   "bytes": 577083,
+   "sha256": "1238d0c6e4175a4b696b28b93e0ee71c1baf7169a937f2f6d977709bb8ab3c69"
+  },
+  {
+   "path": "output/slim/renders/turntable/frame_az45.0.png",
+   "bytes": 578995,
+   "sha256": "02d46485d56029047cdd2e9e34ff26795e9f83ec22f24249daf1768b17ea9060"
+  },
+  {
+   "path": "output/slim/renders/turntable/frame_az67.5.png",
+   "bytes": 573207,
+   "sha256": "e4af9df8972e7822c3744914d1526722bc8f2f8c02c7924a436b196e76324497"
+  },
+  {
+   "path": "output/slim/renders/turntable/frame_az90.0.png",
+   "bytes": 565458,
+   "sha256": "b962a8caac57c0f0cc3298ce6d11eb2484bfb0abf3b6407d71bfc52428267dd4"
+  },
+  {
+   "path": "output/slim/renders/verification/az22.5_design_elevation_700mm.png",
+   "bytes": 15752,
+   "sha256": "16470db6b315100a6e0a2b08dabc723e184e53d48bbc3e5c8882cca31f66aa0b"
+  },
+  {
+   "path": "output/slim/renders/verification/az90.0_design_elevation_700mm.png",
+   "bytes": 3289,
+   "sha256": "05802771ee5777452b55e9aa6727b21e01bd49fa02ed391fed9b8a0abfc5da94"
+  },
+  {
+   "path": "output/slim/renders/verification/front_design_eye.png",
+   "bytes": 10997,
+   "sha256": "6749a29e73ee963503b2d4a0868ac4e4a73f55460bd2505bfa0b5c900062650e"
+  },
+  {
+   "path": "output/slim/renders/verification/front_orthographic_design_elevation.png",
+   "bytes": 10939,
+   "sha256": "e5d9c73215645aac7a2bccecc3572a7fbbaffb2e0eee49832207736c1f43d19d"
+  },
+  {
+   "path": "output/slim/renders/verification/front_orthographic_el0.png",
+   "bytes": 11153,
+   "sha256": "208cfbefb1130f229b6427b3b3d8a8c5700924a4ca818e5960a0fbbe3323eba6"
+  },
+  {
+   "path": "output/slim/renders/verification/side_design_eye.png",
+   "bytes": 13045,
+   "sha256": "6143ae1bcf5ef0fd3aa38f6af9c3780bb1633161ff9f2f5bf54e52854edd151b"
+  },
+  {
+   "path": "output/slim/renders/verification/side_orthographic_design_elevation.png",
+   "bytes": 22824,
+   "sha256": "ad30c810ad105fa74482c30aff5503b5721bcf8a8371fb2ea2d44b6979d8fdee"
+  },
+  {
+   "path": "output/slim/renders/verification/side_orthographic_el0.png",
+   "bytes": 11800,
+   "sha256": "db6053675b0023ef2ba2642ae2da4dbbe0c6fdc080fc7cf8776e88e0e2e9517c"
+  },
+  {
+   "path": "output/slim/renders/stage02/A_two_mask_az00.0.png",
+   "bytes": 397087,
+   "sha256": "73cbfcbd40c3c1462a64e13f451298e01aec602360d44935e615ad519db1675c"
+  },
+  {
+   "path": "output/slim/renders/stage02/A_two_mask_az22.5.png",
+   "bytes": 409310,
+   "sha256": "3dac8081e2451e3c48ee239edf38c5635863bf82723aae940247eaf853afb6a0"
+  },
+  {
+   "path": "output/slim/renders/stage02/A_two_mask_az45.0.png",
+   "bytes": 411876,
+   "sha256": "95c450beddf7a2f5f812951e141dc736e602602740840e0d17516595d361dc64"
+  },
+  {
+   "path": "output/slim/renders/stage02/B_interleaved_az00.0.png",
+   "bytes": 386191,
+   "sha256": "db42eb9272db9f079a6bf9953773730a34732248c3991bbc19213498e5870008"
+  },
+  {
+   "path": "output/slim/renders/stage02/B_interleaved_az22.5.png",
+   "bytes": 389001,
+   "sha256": "8fa0849f354db89a34acd8717d7e480aa3152701b3b65ec272e5c080ad10d786"
+  },
+  {
+   "path": "output/slim/renders/stage02/B_interleaved_az45.0.png",
+   "bytes": 403412,
+   "sha256": "2b7b6a3a62c702a22b1380b9b0fdcf5aa7c0783c803ac5b6b897b43ffdef642f"
+  },
+  {
+   "path": "output/slim/renders/stage02/C0_plain_28_az00.0.png",
+   "bytes": 394158,
+   "sha256": "51c89e73532c7b52840855e68d95e58435e594a544cd1e63dea1fb14884b7810"
+  },
+  {
+   "path": "output/slim/renders/stage02/C0_plain_28_az22.5.png",
+   "bytes": 401671,
+   "sha256": "dd5ada4714bcf1bcd6713018c8a66f1c8d63dc3b6368c09ab4a676b80f650b71"
+  },
+  {
+   "path": "output/slim/renders/stage02/C0_plain_28_az45.0.png",
+   "bytes": 406592,
+   "sha256": "b6db7b7b6cd893977a54e6223171cf5c2d7ac8393a5cfb424477dd7b300a614c"
+  },
+  {
+   "path": "output/slim/renders/stage02/C0_plain_az00.0.png",
+   "bytes": 395358,
+   "sha256": "7a2f8890e4323af210997defec3a6dd0ee8f6895f4d9cd6b5027a9d690aa875a"
+  },
+  {
+   "path": "output/slim/renders/stage02/C0_plain_az22.5.png",
+   "bytes": 404031,
+   "sha256": "dd5edc566e144fba741f842afced3b95e8c4678757d5504c7238b697227b8b74"
+  },
+  {
+   "path": "output/slim/renders/stage02/C0_plain_az45.0.png",
+   "bytes": 408888,
+   "sha256": "55a66ce6ab5d20a7661ce50972ac84f9cce42a1f8781f37a25abaad783c44cf9"
+  },
+  {
+   "path": "output/slim/renders/stage02/C_hull_az00.0.png",
+   "bytes": 395750,
+   "sha256": "d92b58bc52bd313c83223d713508f3ba7703cb473ec88086640b85d649c813c6"
+  },
+  {
+   "path": "output/slim/renders/stage02/C_hull_az22.5.png",
+   "bytes": 406496,
+   "sha256": "ce09ad033678ef77adf5e51491e7213b92c57125794ab7bbde0e8813fbba5edd"
+  },
+  {
+   "path": "output/slim/renders/stage02/C_hull_az45.0.png",
+   "bytes": 408713,
+   "sha256": "1e36067ac57e1c927e42165a1bc945ef4512985af881e5a43bf5cfcd0def6b6c"
+  },
+  {
+   "path": "output/slim/renders/stage02/D_relief_az00.0.png",
+   "bytes": 373938,
+   "sha256": "d2d49a959be24fcd3a89ea3d9923593857cab2ab30b6d9834adbcbde2c9e2567"
+  },
+  {
+   "path": "output/slim/renders/stage02/D_relief_az22.5.png",
+   "bytes": 382641,
+   "sha256": "1fb0e517792056b8e2ae74a0764e227cf9b7f92385f688e5fbe0cd25d1216783"
+  },
+  {
+   "path": "output/slim/renders/stage02/D_relief_az45.0.png",
+   "bytes": 393654,
+   "sha256": "b6d8c261040919174ecb44d58c4b992a88c976af9c1fcfa84cd2f66e040c4e89"
+  },
+  {
+   "path": "output/slim/renders/slicer/coupon_C1_toolpath_audit.png",
+   "bytes": 411252,
+   "sha256": "61712e90841bd02a825ddb74a05782246471c51acd7fb6612664b7d60430d79d"
+  },
+  {
+   "path": "output/slim/renders/slicer/nameplate_JV-S1_toolpath_audit.png",
+   "bytes": 971052,
+   "sha256": "10248f03dbdf0291cb80c63d87187938dbec6783a5c852bef61969c69f9eb911"
+  },
+  {
+   "path": "output/slim/metrics/build_coupon_C1.json",
+   "bytes": 8032,
+   "sha256": "08835db638f2b98449e0a90182d2af2115883651ea0da145b3fc51eb1b27a7d8"
+  },
+  {
+   "path": "output/slim/metrics/build_nameplate_JV-S1.json",
+   "bytes": 6931,
+   "sha256": "d956a4b4537961fc0958713116c7dfc02900afe5f9bbd79f5bd13b4816f266ac"
+  },
+  {
+   "path": "output/slim/metrics/coupon_C1.json",
+   "bytes": 10895,
+   "sha256": "81cb66a300112da3e7dd08551778c4ec96dac658ce43f29949e926c0bc617214"
+  },
+  {
+   "path": "output/slim/metrics/ocr.json",
+   "bytes": 15908,
+   "sha256": "fb376ed3102513875bc65e473a5c2eff8405dc280ed84efc4e545f91a80bc631"
+  },
+  {
+   "path": "output/slim/metrics/optimization_history.json",
+   "bytes": 12498,
+   "sha256": "b799ad6dda0a0b59011c16c8c1f8ec4b9bf90158195d823bc2fed60c0e72473f"
+  },
+  {
+   "path": "output/slim/metrics/optimization_result.json",
+   "bytes": 1132,
+   "sha256": "a5ae13e116dc05dce3a9a409f378506499f155c50bd486ce2d4b4abb732dba5d"
+  },
+  {
+   "path": "output/slim/metrics/render_contrast.json",
+   "bytes": 3401,
+   "sha256": "2698916838e5acb430463cfd87e540162e28c59367db69559028275a5b51de44"
+  },
+  {
+   "path": "output/slim/metrics/render_log.json",
+   "bytes": 4725,
+   "sha256": "01cd205e8e6978b5e17918e95b58a39bf3145c49e7fcd0cbd0d652b89eebf869"
+  },
+  {
+   "path": "output/slim/metrics/slicer_coupon_C1.json",
+   "bytes": 6690,
+   "sha256": "0fdcd397c8c5da902dac39fc758a4ebedf5a5ed76a47a619b7562d6287a5670a"
+  },
+  {
+   "path": "output/slim/metrics/slicer_nameplate_JV-S1.json",
+   "bytes": 6926,
+   "sha256": "ba514d3d757a9b6c426b10c7e6d8278768c7e424b6108cdb7993cb2a1fbfc602"
+  },
+  {
+   "path": "output/slim/metrics/stage01_acceptance.json",
+   "bytes": 18436,
+   "sha256": "4fb709de66f0605db3d616a094b811ffeebf453e42efef6e37122bf6fcb63e39"
+  },
+  {
+   "path": "output/slim/metrics/stage01_budget.json",
+   "bytes": 1339,
+   "sha256": "24dd464ac7d626cff80e2f0b58f897100119a6a41cb9ce2a990d9743314ef64d"
+  },
+  {
+   "path": "output/slim/metrics/stage01_collimated.json",
+   "bytes": 1259,
+   "sha256": "86b97031e9dd9a2c6b9e55e2eb85f9f320dc9c5943425357b870cb0063c3235a"
+  },
+  {
+   "path": "output/slim/metrics/stage01_fonts.json",
+   "bytes": 7891,
+   "sha256": "b5363e49c36fd7f5aab14fce4726227c1f58ec0227acf315fb3fe8453be1fa81"
+  },
+  {
+   "path": "output/slim/metrics/stage01_hull_vs_depth.json",
+   "bytes": 9018,
+   "sha256": "404bf7428441ba18f4b92060e92f03567848ee0166eaec92a5597f304c69d32c"
+  },
+  {
+   "path": "output/slim/metrics/stage02_candidates.json",
+   "bytes": 27449,
+   "sha256": "000ca1c90d0c067963c37474f1b6efd0f4ec3424c269c7d1d2257a69b9c09419"
+  },
+  {
+   "path": "output/slim/metrics/structure.json",
+   "bytes": 5578,
+   "sha256": "dac4630fe9d10e3e5a18fd17b17218ef98524716835526de7c32f61768ef736c"
+  },
+  {
+   "path": "output/slim/metrics/study_elevation.json",
+   "bytes": 5422,
+   "sha256": "582880ee2b7a351fe191a21c2ef45718f91bee188e73e11abab6888a45a5185b"
+  },
+  {
+   "path": "output/slim/metrics/study_global.json",
+   "bytes": 378602,
+   "sha256": "0963a52a5cad63f6d6d70fda5a508813c12d732ffec373ea95720a4c960ed6fa"
+  },
+  {
+   "path": "output/slim/metrics/study_tolerance.json",
+   "bytes": 7580,
+   "sha256": "13cc7eab75e8567d49e3d1a7ad1af3b455f338e63ae4eabb4437dfb8a0d795e6"
+  },
+  {
+   "path": "output/slim/metrics/turntable_log.json",
+   "bytes": 359,
+   "sha256": "6add5935a6258edfc1006005b65b304f90a2bbdfd704c2a9b40456c99f104491"
+  },
+  {
+   "path": "output/slim/metrics/verification.json",
+   "bytes": 27187,
+   "sha256": "d2122de5077a6f088486e43e011bd1b72ee89f66b3438d9404c900dec309d709"
+  },
+  {
+   "path": "output/slim/metrics/verification.csv",
+   "bytes": 64552,
+   "sha256": "4324dc9ae68e659ab89e58787f79d888e86f5e13212a50c8173f9833b6cdebae"
+  },
+  {
+   "path": "calibration/slim/README.md",
+   "bytes": 1577,
+   "sha256": "b9087ecb15d61c72a304fa79a299fc6d0cb96e26cc3774b536778fb529ff63ea"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_drawing.png",
+   "bytes": 110441,
+   "sha256": "c9fd635165860ff6208047f6e4f2d0d2668d539b004ec3160abd5d33f4bfa2bc"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_raycast_between_22deg.png",
+   "bytes": 6546,
+   "sha256": "13dd5e1a2a8778fa83b6f479bba3a2db541ecc10c489583806571036d6ee27cb"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_raycast_front_0deg.png",
+   "bytes": 4247,
+   "sha256": "3c48c3c55f75492f8b0b449a9f676a65a8de4b2d07d4060273974eee2d1d3833"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_raycast_right_45deg.png",
+   "bytes": 6779,
+   "sha256": "1e97276b751b847ef8900d45e2bf07f1e467fdd9a803eb776eba89d746926a6c"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_render_between_22deg.png",
+   "bytes": 710457,
+   "sha256": "9d6b472359998a7f1f1cb6e3ec0a650a99991718a2267568d230e102b0be4ce4"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_render_front_0deg.png",
+   "bytes": 701657,
+   "sha256": "188bf9a3083ef7f98c965ec5c4c8f56e5bb573259fff6faa3f10772dbaa52ee1"
+  },
+  {
+   "path": "calibration/slim/coupon_C1_render_right_45deg.png",
+   "bytes": 716225,
+   "sha256": "cb9b65ffff38c0f3c3e0151ecbc2cc91edf9626a70941a4c9ef496541dd22f1c"
+  }
+ ]
+}
