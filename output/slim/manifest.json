@@ -641,8 +641,8 @@
   },
   {
    "path": "output/slim/metrics/study_tolerance.json",
-   "bytes": 7580,
-   "sha256": "13cc7eab75e8567d49e3d1a7ad1af3b455f338e63ae4eabb4437dfb8a0d795e6"
+   "bytes": 11857,
+   "sha256": "159ae2c1bf52e0ab5da202dfe369db4206a8274d8b67cd6a4b04d614206da468"
   },
   {
    "path": "output/slim/metrics/turntable_log.json",
