@@ -10,7 +10,11 @@ identical conditions:
                build), layout without per-letter kerning, best side-word
                position of the grid study
 
-For each: openings grown by +0.1 / +0.2 mm (walls recede: under-extrusion) and
+Also two variants of the release with thicker blades (1.2 and 1.6 mm), scored
+at the same eye points without perturbation, to show what the brief's minimum
+feature sizes would cost.
+
+For each of the first two: openings grown by +0.1 / +0.2 mm (walls recede: under-extrusion) and
 shrunk by 0.1 mm (over-extrusion); and every solid feature narrower than 0.5 or
 0.7 mm removed from each print layer (knife edges where channels cross, which a
 0.4 mm nozzle cannot print).  Scored at the design eye, at +/-5 and +/-10 deg
@@ -42,7 +46,7 @@ GROW = (0.0, 0.1, 0.2, -0.1)  # mm by which every opening grows (negative: shrin
 SLIVER = (0.5, 0.7)  # mm: solid narrower than this is removed from every print layer (it would not print)
 
 
-def study(label: str, p) -> dict:
+def study(label: str, p, perturb: bool = True) -> dict:
     d = build_design(p)
     st0 = simulate(d, px=0.1, dy=0.5)
     st0, _ = prune_loose(st0, 0.4)
@@ -51,7 +55,7 @@ def study(label: str, p) -> dict:
     tg = targets(d, grid)
     se = ndimage.generate_binary_structure(2, 1)
     rows = []
-    cases = [("grow", g) for g in GROW] + [("sliver", t) for t in SLIVER]
+    cases = [("grow", g) for g in GROW] + [("sliver", t) for t in SLIVER] if perturb else [("grow", 0.0)]
     for kind, val in cases:
         solid = st0.solid.copy()
         removed = 0.0
@@ -95,13 +99,21 @@ def study(label: str, p) -> dict:
             }
         rows.append(rec)
         print(label, kind, val, {w: {k: round(v, 3) for k, v in rec[w].items()} for w in ("front", "side")}, rec.get("removed_volume_mm3"), flush=True)
-    return {"design": label, "depth_mm": p.depth, "blades": [len(d.fins_front), len(d.fins_side)], "eye_points_per_word": len(SAMPLES), "cases": rows}
+    from nameplate_slim.optimize import score
+
+    sc = score(p)  # the optimiser's objective for this design (17 eye points per word, loose / thin / support penalties)
+    return {"design": label, "depth_mm": p.depth, "blade_thickness_mm": [p.fin_t_front, p.fin_t_side],
+            "blades": [len(d.fins_front), len(d.fins_side)], "eye_points_per_word": len(SAMPLES), "cases": rows,
+            "objective": {k: sc[k] for k in ("J", "loss", "loss_front", "loss_side", "loose_mm3", "volume_cm3")}}
 
 
 def main():
     out = [
         study("release", RELEASE),
         study("12 mm plate", RELEASE.with_(depth=12.0, kern_front=None, kern_side=None, side_shift_x=-3.0)),
+        # thicker blades (the brief asks for >= 1.2 mm local detail where feasible, ~1.6-2.0 mm structure)
+        study("blades 1.2 mm", RELEASE.with_(fin_t_front=1.2, fin_t_side=1.2), perturb=False),
+        study("blades 1.6 mm", RELEASE.with_(fin_t_front=1.6, fin_t_side=1.6), perturb=False),
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, default=float))

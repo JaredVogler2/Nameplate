@@ -194,6 +194,80 @@
    "missing": "model features narrower than 2.4 mm with no extrusion within 0.2 mm (a dropped thin wall or blade)",
    "excess": "extrusion more than 0.2 mm outside the model section (plastic in an opening)",
    "outline_covered_fraction": "share of a 0.3 mm band inside the section outline that has extrusion within tol"
-  }
+  },
+  "overhang_perimeter_mm": 35.95581796484752,
+  "external_perimeter_mm": 129908.19986452098
+ },
+ "support_whatif": {
+  "profile_changes": {
+   "support_material": "1",
+   "support_material_auto": "1"
+  },
+  "runs": [
+   {
+    "threshold_deg": 0,
+    "meaning": "PrusaSlicer automatic detection",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 2.2065270119372,
+     "Support material": 5.7374155978399655
+    },
+    "support_cm3": 7.9439426097771655,
+    "support_cm3_in_plate_layers": 7.573364150522582,
+    "support_cm3_above_plate": 0.37057845925461175,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   },
+   {
+    "threshold_deg": 45,
+    "meaning": "support where a surface leans more than 45 deg from the build direction",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 3.2658775633143553,
+     "Support material": 8.335749269068268
+    },
+    "support_cm3": 11.601626832382623,
+    "support_cm3_in_plate_layers": 11.23104837312789,
+    "support_cm3_above_plate": 0.37057845925461175,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   },
+   {
+    "threshold_deg": 40,
+    "meaning": "support where a surface leans more than 50 deg from the build direction",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 1.841668409193639,
+     "Support material": 4.753432846278733
+    },
+    "support_cm3": 6.595101255472373,
+    "support_cm3_in_plate_layers": 6.224347523327534,
+    "support_cm3_above_plate": 0.37075373214487245,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   },
+   {
+    "threshold_deg": 35,
+    "meaning": "support where a surface leans more than 55 deg from the build direction",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 1.4077803092212156,
+     "Support material": 3.653562964534423
+    },
+    "support_cm3": 5.0613432737556385,
+    "support_cm3_in_plate_layers": 4.712164126290117,
+    "support_cm3_above_plate": 0.3491791474655114,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   }
+  ]
  }
 }

@@ -54,4 +54,5 @@ RELEASE = BASELINE.with_(
 )
 
 REVISION = "JV-S1"  # identifier debossed on the underside of the nameplate
-COUPON_REVISION = "C1"
+COUPON_REVISION = "C2"  # C1 (never printed) had a ladder with relief; C2 is prismatic and adds an overhang rung
+RELEASE_DATE = "2026-11-28"  # written into the STEP headers, so that rebuilds are byte-identical

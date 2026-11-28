@@ -33,7 +33,7 @@ OUT = ROOT / "output" / "slim"
 FIG = ROOT / "docs" / "slim" / "figures"
 IMG = OUT / "renders" / "verification"
 NAME = sys.argv[1] if len(sys.argv) > 1 else "nameplate_JV-S1"
-CAM = dict(width=1920, height=640, mm_per_px=0.125)
+CAM = dict(width=1760, height=1216, mm_per_px=0.125)  # holds the whole front face in every view of this script (checked per view)
 EL = RELEASE.el_nom  # design eye elevation, deg
 ORTHO = 1.0e6  # mm: "orthographic" reference views
 TARGET_AZ = {"front": 0.0, "side": 45.0}
@@ -42,7 +42,8 @@ FAR_DISTS = (2000.0, 3000.0)
 ELS = (0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0)
 OFFS = (-10.0, -5.0, -2.0, 0.0, 2.0, 5.0, 10.0)
 KEYS = ("precision", "recall", "iou", "precision_stencil", "recall_stencil", "iou_stencil", "whole_face_iou",
-        "min_glyph_recall", "throughput_in_letters", "leak_in_dark", "other_word_leak", "contrast", "open_fraction_roi")
+        "min_glyph_recall", "throughput_in_letters", "leak_in_dark", "other_word_leak", "contrast", "open_fraction_roi",
+        "roi_cropped_fraction")
 
 
 def flat(rec, word):
@@ -143,7 +144,9 @@ def main():
 
     summary = {
         "mesh": f"output/slim/stl/{NAME}_design.stl", "triangles": int(len(mesh.faces)),
-        "method": "Embree any-hit ray casting, 2x2 rays per 0.125 mm pixel, pin-hole eye; uniform background, no light model",
+        "method": "Embree any-hit ray casting, 2x2 rays per 0.125 mm pixel, pin-hole eye (parallel rays for the orthographic references); "
+                  "uniform background, no light model",
+        "max_roi_cropped_fraction": max(float(x["roi_cropped_fraction"]) for x in rows),
         "design_eye": {"distance_mm": 700.0, "elevation_deg": EL},
         "camera": CAM, "n_views": len(cache), "seconds": round(time.time() - t0, 1),
         "nominal": nominal,

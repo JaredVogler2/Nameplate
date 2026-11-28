@@ -26,29 +26,31 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--coupon", action="store_true")
     ap.add_argument("--no-label", action="store_true")
+    ap.add_argument("--out", type=Path, default=OUT, help="output root (default output/slim); a scratch folder is used to check reproducibility")
     a = ap.parse_args()
+    out = a.out
     t0 = time.time()
     if a.coupon:
         from nameplate_slim.coupon import build_coupon
 
         design, info = build_coupon(RELEASE)
-        name, label = "coupon_C1", COUPON_REVISION
+        name, label = f"coupon_{COUPON_REVISION}", COUPON_REVISION
     else:
         design, info = build_design(RELEASE), {}
         name, label = "nameplate_JV-S1", REVISION
     shape, report = export.build(design, label=None if a.no_label else label, verbose=True)
-    files = export.export(shape, design, OUT / "step" / f"{name}.step", OUT / "stl" / f"{name}_print.stl",
-                          OUT / "stl" / f"{name}_design.stl")
+    files = export.export(shape, design, out / "step" / f"{name}.step", out / "stl" / f"{name}_print.stl",
+                          out / "stl" / f"{name}_design.stl")
     report["files"] = files
     report["name"] = name
     report["pieces"] = len(design.tools)
     report["blades"] = {"front": len(design.fins_front), "side": len(design.fins_side)}
     report["total_seconds"] = round(time.time() - t0, 1)
-    for k in ("ladder_front", "ladder_side"):
+    for k in ("ladder_front", "ladder_side", "ladder"):  # shapely geometry: the coupon report records the ladder
         info.pop(k, None)
     report["info"] = info
-    (OUT / "metrics").mkdir(parents=True, exist_ok=True)
-    (OUT / "metrics" / f"build_{name}.json").write_text(json.dumps(report, indent=1, default=float))
+    (out / "metrics").mkdir(parents=True, exist_ok=True)
+    (out / "metrics" / f"build_{name}.json").write_text(json.dumps(report, indent=1, default=float))
     bb = report["bbox"]
     print(f"{name}: valid={report['valid']} solids(before drop)={report['n_solids_before_drop']} loose={report['loose_solids_mm3']} "
           f"faces={report['n_faces']} size={bb['length']:.2f} x {bb['depth']:.2f} x {bb['height']:.2f} mm "

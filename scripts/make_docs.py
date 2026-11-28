@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MET = ROOT / "output" / "slim" / "metrics"
 OUT = ROOT / "docs" / "slim" / "RESULTS.md"
+from nameplate_slim.config import COUPON_REVISION as COUPON  # noqa: E402
 
 
 def load(name):
@@ -186,6 +187,8 @@ def main():
         w("| design | case | word | precision / recall at the design eye | recall at +/-5 deg | at +/-10 deg | at +/-8 deg elevation | at 450 mm | at 1200 mm | mean recall | mean / min precision |")
         w("|---|---|---|---|---:|---:|---:|---:|---:|---:|---|")
         for t in tol:
+            if len(t["cases"]) == 1:
+                continue  # thicker-blade variants: table below
             for c_ in t["cases"]:
                 if c_.get("slivers_removed_under_mm"):
                     case = f"solid < {c_['slivers_removed_under_mm']:g} mm removed ({c_['removed_volume_mm3']:.0f} mm3)"
@@ -196,20 +199,74 @@ def main():
                     w(f"| {t['design']} ({t['depth_mm']:g} mm, blades {t['blades'][0]} / {t['blades'][1]}) | {case} | {title} | "
                       f"{r['nominal_precision']:.3f} / {r['nominal_recall']:.3f} | {r['recall_az_5']:.3f} | {r['recall_az_10']:.3f} | {r['recall_el_8']:.3f} | "
                       f"{r['recall_450mm']:.3f} | {r['recall_1200mm']:.3f} | {r['mean_recall']:.3f} | {r['mean_precision']:.3f} / {r['min_precision']:.3f} |")
+        bl = [t for t in tol if "objective" in t and t["design"] in ("release",) or t["design"].startswith("blades")]
+        if bl:
+            w("\nBlade thickness (release layout, same eye points; the objective is the optimiser's J with its 17 eye points per word):\n")
+            w("| design | blades front / side mm | blade count F / S | VOGLER P / R at the design eye | JARED P / R | mean recall V / J (18 eye points) | optical loss | loose mm3 | J |")
+            w("|---|---|---|---|---|---|---:|---:|---:|")
+            for t in bl:
+                c0 = t["cases"][0]
+                o = t["objective"]
+                w(f"| {t['design']} | {t['blade_thickness_mm'][0]:g} / {t['blade_thickness_mm'][1]:g} | {t['blades'][0]} / {t['blades'][1]} | "
+                  f"{c0['front']['nominal_precision']:.3f} / {c0['front']['nominal_recall']:.3f} | {c0['side']['nominal_precision']:.3f} / {c0['side']['nominal_recall']:.3f} | "
+                  f"{c0['front']['mean_recall']:.3f} / {c0['side']['mean_recall']:.3f} | {o['loss']:.3f} | {o['loose_mm3']:.1f} | {o['J']:.3f} |")
         w("")
-    cp = load("coupon_C1.json")
+    so = load("study_overhang.json")
+    so_exact = None
+    if isinstance(so, dict):
+        so_exact = so.get("exact_mesh_profile")
+        so = so["variants"]
+    if so:
+        w("### 5.4 Overhang fall-back: less azimuth relief for JARED (cutter geometry + model)\n")
+        w("The steepest walls of the print are JARED's channel walls that lean beyond the sight line because of the relief for viewers beyond 45 deg. "
+          "Cutter-wall areas are an upper-bound estimate from the cutters (walls ending inside another opening are counted too); "
+          "the exact profile of the released part is in section 7.\n")
+        w("| JARED azimuth relief (deg about 45) | cutter walls facing down > 50 deg mm2 | > 55 deg mm2 | voxel overhang > 50 / > 55 deg mm3 | optical loss VOGLER / JARED | JARED P / R at the design eye | J |")
+        w("|---|---:|---:|---|---|---|---:|")
+        for r in so:
+            o, n = r["objective"], r["nominal"]["side"]
+            w(f"| {r['variant']} | {r['cutter_wall_area_mm2_leaning_more_than']['50']:.0f} | {r['cutter_wall_area_mm2_leaning_more_than']['55']:.0f} | "
+              f"{r['voxel_overhang_mm3_beyond']['50']:.1f} / {r['voxel_overhang_mm3_beyond']['55']:.1f} | {o['loss_front']:.3f} / {o['loss_side']:.3f} | "
+              f"{n['precision']:.3f} / {n['recall']:.3f} | {o['J']:.3f} |")
+        if so_exact:
+            w("\nExact, from the triangles of the released part and of a CAD build of the (-5, 0) variant (downward-facing area leaning more than ..., mm2):\n")
+            ks = list(next(iter(so_exact.values()))["area_mm2_leaning_more_than"])
+            w("| variant | " + " | ".join(f"> {k} deg" for k in ks) + " |")
+            w("|---|" + "---:|" * len(ks))
+            for name_, r_ in so_exact.items():
+                w(f"| {name_} | " + " | ".join(f"{r_['area_mm2_leaning_more_than'][k]:.1f}" for k in ks) + " |")
+        w("")
+    cp = load(f"coupon_{COUPON}.json")
     if cp:
-        w("## 6. Coupon C1 (Stage 03, ray-cast on its exported STL)\n")
+        w(f"## 6. Coupon {COUPON} (Stage 03, ray-cast on its exported STL)\n")
         w("| letter | viewer azimuth deg | distance mm | precision | recall | IoU | IoU vs stencil | letter recall | other-letter leak |")
         w("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
         for v in cp["views"]:
             w(f"| {v['letter']} | {v['az']:.0f} | {v['dist']:.0f} | {v['precision']:.3f} | {v['recall']:.3f} | {v['iou']:.3f} | {v['iou_stencil']:.3f} | {v.get('letter_recall', float('nan')):.3f} | {v['other_word_leak']:.3f} |")
-        w("\nLadder (clear fraction of each slot):\n")
-        w("| row | slot width on plate mm | clear from the front | clear from 45 deg | meant to open from |")
-        w("|---|---:|---:|---:|---|")
+        w("\nLadder: every rung is prismatic (no eye-box relief); clear fraction of each slot from the two views (ray-cast):\n")
+        w("| row | width on the front face mm | width on the back face mm | lean deg | clear from the front | clear from 45 deg | meant to open from |")
+        w("|---|---:|---:|---:|---:|---:|---|")
         for k, rows in cp["ladder"].items():
+            if k == "row1_walls":
+                continue
             for r in rows:
-                w(f"| {k} | {r['width_on_plate_mm']:.2f} | {r['clear_from_front']:.2f} | {r['clear_from_45deg']:.2f} | {r['expected_open_from']} |")
+                lean = f"{r['lean_from_build_direction_deg']:g}" if "lean_from_build_direction_deg" in r else "-"
+                wb = f"{r['width_at_back_face_mm']:.2f}" if "width_at_back_face_mm" in r else "-"
+                w(f"| {k} | {r['width_on_plate_mm']:.2f} | {wb} | {lean} | {r['clear_from_front']:.2f} | {r['clear_from_45deg']:.2f} | {r['expected_open_from']} |")
+        if "row1_walls" in cp["ladder"]:
+            w("\nRow-1 walls (front face / back face, mm): " + ", ".join(f"{r['front_mm']:.2f} / {r['back_mm']:.2f}" for r in cp["ladder"]["row1_walls"]))
+        if "row4_layout" in cp:
+            r4 = cp["row4_layout"]
+            w(f"\nRow 4 (print test): z {r4['z'][0]:.1f}-{r4['z'][1]:.1f} mm, descends {r4['descent_per_mm']:.3f} mm per mm of depth like the {r4['descent_like']}, "
+              f"at least {r4['min_clearance_mm']:.2f} mm of wall to every other cut.")
+        ns = load("structure.json")
+        if "overhang_profile_print" in cp and ns and isinstance(ns.get("overhang_profile", {}).get("back face down (release)"), dict):
+            a_, b_ = cp["overhang_profile_print"]["area_mm2_by_lean_deg"], ns["overhang_profile"]["back face down (release)"]["area_mm2_by_lean_deg"]
+            w("\nDownward-facing surface by lean from the build direction, in the print orientation (mm2, exact from the triangles):\n")
+            w("| part | " + " | ".join(f"{k} deg" for k in a_) + " |")
+            w("|---|" + "---:|" * len(a_))
+            w("| nameplate | " + " | ".join(f"{b_[k]:.1f}" for k in a_) + " |")
+            w(f"| coupon {COUPON} | " + " | ".join(f"{a_[k]:.1f}" for k in a_) + " |")
         w("")
 
     # ---------------- Stage 04
@@ -220,7 +277,7 @@ def main():
         w(f"- BRep: valid = {s['brep']['valid']}; solids before dropping crumbs = {s['brep']['n_solids_before_drop']}; crumbs dropped (mm3) = {s['brep']['loose_solids_mm3']}; faces = {s['brep']['n_faces']}")
         w(f"- size {bb['length']:.2f} x {bb['depth']:.2f} x {bb['height']:.2f} mm (length x overall depth x height); volume {s['brep']['volume_mm3'] / 1000:.2f} cm3; "
           f"mass if 100 % solid {s['brep']['mass_solid_g']:.1f} g")
-        w(f"- centre of mass {[round(v, 2) for v in s['brep']['centre_of_mass_mm']]} mm; support polygon y = {s['brep']['support_polygon_y_mm']} mm; "
+        w(f"- centre of mass {[round(v, 2) for v in s['brep']['centre_of_mass_mm']]} mm; desk contact y = {s['brep']['support_polygon_y_mm'][0]:.2f} ... {s['brep']['support_polygon_y_mm'][1]:.2f} mm; "
           f"tipping angle {s['brep']['tip_angle_forward_deg']:.1f} deg forward, {s['brep']['tip_angle_backward_deg']:.1f} deg backward (uniform density)")
         m = s["mesh"]
         w(f"- mesh: {m['triangles']} triangles, watertight = {m['watertight']}, winding consistent = {m['winding_consistent']}, bodies = {m['bodies']}, degenerate = {m['degenerate_triangles']}")
@@ -244,17 +301,34 @@ def main():
             w(f"- channel walls in the print orientation (deg from the build direction): oblique channels {oa['side_channel_walls_from_vertical_in_print'][0]:.1f}-{oa['side_channel_walls_from_vertical_in_print'][1]:.1f}; "
               f"straight channels up to {max(oa['front_channel_walls']):.1f}; plus the elevation relief of the floors and ceilings")
             w(f"- {s['print_orientation']}")
-        for nm, title in (("nameplate_JV-S1", "nameplate"), ("coupon_C1", "coupon")):
+        for nm, title in (("nameplate_JV-S1", "nameplate"), (f"coupon_{COUPON}", "coupon")):
             bj = load(f"build_{nm}.json")
             if bj:
                 ag = bj.get("model_agreement", {})
                 w(f"- CAD build log, {title}: {sum(1 for st in bj['steps'] if st['step'] == 'cut')} boolean passes, each followed by a manifold check and a cutter-removed check; "
                   f"automatic retries: {bj['boolean_retries'] or 'none'}; BRep vs slice model at {ag.get('points', 0)} random points "
                   f"({ag.get('solid_points', 0)} in solid): {ag.get('disagreements', 'n/a')} disagreements; build time {bj['total_seconds']:.0f} s")
-        w("\n| print orientation | unsupported islands (count / mm3 / largest mm2) | overhang beyond 50 deg mm3 | longest unsupported span mm |")
+        op = s.get("overhang_profile")
+        if op:
+            w("\nDownward-facing surface by lean from the build direction (exact, from the exported triangles; 0 = vertical wall, 90 = flat ceiling):\n")
+            keys = None
+            for o_, r_ in op.items():
+                if isinstance(r_, dict):
+                    keys = list(r_["area_mm2_by_lean_deg"])
+                    break
+            w("| orientation | " + " | ".join(f"{k} deg" for k in keys) + " |")
+            w("|---|" + "---:|" * len(keys))
+            for o_, r_ in op.items():
+                if isinstance(r_, dict):
+                    w(f"| {o_} | " + " | ".join(f"{r_['area_mm2_by_lean_deg'][k]:.0f}" for k in keys) + " |")
+                else:
+                    w(f"| {o_} | {r_} |" + " |" * (len(keys) - 1))
+        w("\nVoxel model (0.1 mm x 0.25 mm slices); the longest unsupported spans are blade segments that restart above a crossing channel (short bridges):\n")
+        w("| print orientation | unsupported islands (count / mm3 / largest mm2) | overhang beyond 50 deg mm3 | longest unsupported span mm |")
         w("|---|---|---:|---:|")
+        orient = {"back_down": "back face down (release)", "front_down": "front face down (hypothetical: only possible without the foot)"}
         for k, r in s["printability"].items():
-            w(f"| {k} | {r['n_unsupported_islands']} / {r['unsupported_island_volume_mm3']:.2f} / {r['largest_island_mm2']:.2f} | {r['overhang_volume_mm3']:.1f} | {r['longest_bridge_mm']:.1f} |")
+            w(f"| {orient.get(k, k)} | {r['n_unsupported_islands']} / {r['unsupported_island_volume_mm3']:.2f} / {r['largest_island_mm2']:.2f} | {r['overhang_volume_mm3']:.1f} | {r['longest_bridge_mm']:.1f} |")
         w("\n| bed (nominal) | fits straight with 5 mm margin | best rotation deg | margin at best rotation mm |")
         w("|---|---|---:|---:|")
         for k, r in s["bed_fit"].items():
@@ -271,6 +345,8 @@ def main():
         w("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
         for k, x in v["nominal"].items():
             w(f"| {k} | {x['precision']:.3f} | {x['recall']:.3f} | {x['iou']:.3f} | {x['iou_stencil']:.3f} | {x['whole_face_iou']:.3f} | {x['min_glyph_recall']:.3f} | {x['contrast']:.3f} | {x['leak_in_dark']:.4f} | {x['other_word_leak']:.4f} |")
+        if "max_roi_cropped_fraction" in v:
+            w(f"\nLargest share of the text ROI outside the camera frame over all {v['n_views']} eye points: {100 * v['max_roi_cropped_fraction']:.2f} %.")
         tm = v["targets_met_at_design_eye"]
         w(f"\nTargets (IoU >= 0.80, precision and recall >= 0.85, glyph recall >= 0.75) met at the design eye: "
           f"VOGLER {'yes' if tm['front'] else 'NO'}, JARED {'yes' if tm['side'] else 'NO'}.")
@@ -353,18 +429,33 @@ def main():
             w("\nEach cell: output in page-segmentation mode 7 (one line) / mode 11 (sparse text), verbatim.\n")
 
     # ---------------- Stage 06
-    for name, title in (("nameplate_JV-S1", "nameplate"), ("coupon_C1", "coupon")):
+    for name, title in (("nameplate_JV-S1", "nameplate"), (f"coupon_{COUPON}", "coupon")):
         sl = load(f"slicer_{name}.json")
         if sl and sl.get("audit"):
             a = sl["audit"]
             w(f"## 9. Slicer check - {title} (Stage 06, slicer)\n")
-            w(f"{sl['slicer']}, generic profile (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, no supports, no brim). "
-              f"These are the slicer's figures for that generic profile, not for the owner's printer.\n")
+            w(f"{sl['slicer']}, generic profile (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, supports OFF, no brim). "
+              f"These are the slicer's figures for that generic profile, not for the owner's printer. With supports off the slicer cannot add any, "
+              f"so 'support material used: False' is a setting, not a finding; the support question is answered by the overhang profile (section 7) "
+              f"and the what-if run below.\n")
             w(f"- layers {a['layers']}; support material used: {a['support_material_used']}")
             w(f"- slicer-reported filament {a['slicer_footer'].get('filament used [g]')} g ({a['slicer_footer'].get('filament used [mm]')} mm); "
               f"slicer-reported time {a['slicer_footer'].get('estimated printing time (normal mode)')}")
             w(f"- extrusion length by type (mm): {a['extrusion_length_by_type_mm']}")
-            w("\n| layer z mm | model section mm2 | thin features mm2 | thin features with no plastic mm2 | plastic in an opening mm2 | outline covered |")
+            if "overhang_perimeter_mm" in a:
+                w(f"- perimeters the slicer classes as printed over air ('Overhang perimeter'): {a['overhang_perimeter_mm']:.0f} mm, "
+                  f"against {a['external_perimeter_mm']:.0f} mm of external perimeter")
+            wi = sl.get("support_whatif")
+            if wi:
+                w("- what the slicer's support generator would add if supports were left ON (they must be OFF - support inside the channels could not be removed):\n")
+                w("| support threshold | meaning | support plastic cm3 | of which in the plate layers (inside the letter channels) | above the plate |")
+                w("|---|---|---:|---:|---:|")
+                for r in wi["runs"]:
+                    w(f"| {r['threshold_deg']} | {r['meaning']} | {r.get('support_cm3', float('nan')):.2f} | {r.get('support_cm3_in_plate_layers', float('nan')):.2f} | {r.get('support_cm3_above_plate', float('nan')):.2f} |")
+                w("")
+            w(f"\nToolpath audit on {len(a['layer_heights_checked'])} of {a['layers']} layers: 'no plastic' = model solid narrower than 2.4 mm with no extrusion within 0.2 mm; "
+              "'plastic in an opening' = extrusion more than 0.2 mm outside the model section.\n")
+            w("| layer z mm | model section mm2 | thin features mm2 | thin features with no plastic mm2 | plastic in an opening mm2 | outline covered |")
             w("|---:|---:|---:|---:|---:|---:|")
             for r in a["layer_heights_checked"]:
                 w(f"| {r['z_print_mm']:.2f} | {r['model_area_mm2']:.0f} | {r['thin_feature_area_mm2']:.0f} | {r['missing_mm2']:.2f} | {r['excess_mm2']:.2f} | {r['outline_covered_fraction']:.3f} |")

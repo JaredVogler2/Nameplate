@@ -6,7 +6,13 @@ Rules that these renders follow (Stage 05):
   light panel and a dim uniform room ambient.  No emissive geometry near the
   part, no hidden light, no backdrop that belongs to the part, no overlays.
 * Camera and lights are fixed; a turntable sequence only rotates the part
-  about the vertical axis (equivalently: the viewer walks around the desk).
+  about the vertical axis.  The desk, the wall and the light stay fixed to the
+  camera, so this is the part turning on a turntable, not exactly a viewer
+  walking round it (for whom the wall behind would change); what the part
+  itself shows is the same.
+* The camera aims at a point 22 mm above the desk (Shot.look_at), 4.5 mm
+  below the letters' centre used by the optics (26.5 mm); at 700 mm that
+  tilts the line of sight by 0.4 deg.
 """
 from __future__ import annotations
 

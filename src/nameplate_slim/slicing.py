@@ -160,6 +160,13 @@ def parse_gcode(path: Path):
                 de = ne if rel_e else ne - e
                 if not rel_e:
                     e = ne
+            if de > 1e-6:
+                info.setdefault("filament_mm_by_type", {})
+                info["filament_mm_by_type"][typ] = info["filament_mm_by_type"].get(typ, 0.0) + de
+                if "upport" in typ:
+                    zk = round(nz, 3)
+                    info.setdefault("support_filament_mm_by_z", {})
+                    info["support_filament_mm_by_z"][zk] = info["support_filament_mm_by_z"].get(zk, 0.0) + de
             if de > 1e-6 and (nx != x or ny != y):
                 lay = layers.setdefault(round(nz, 3), Layer(round(nz, 3)))
                 lay.segs.append((x, y, nx, ny, width, typ))
@@ -243,3 +250,39 @@ def audit(stl_print: Path, gcode: Path, heights=None, px: float = 0.05, tol: flo
             "outline_covered_fraction": "share of a 0.3 mm band inside the section outline that has extrusion within tol",
         },
     }
+
+
+def support_whatif(stl: Path, cache: Path, plate_top_mm: float, thresholds=(0, 45, 40, 35)) -> dict:
+    """Slice the same STL with automatic supports switched ON (everything else as GENERIC_PROFILE).
+
+    The release is meant to print WITHOUT supports; this records what the
+    slicer's own support generator would add if a user left supports on:
+    the volume of support plastic and how much of it lies in the layers of the
+    perforated plate (z <= plate_top_mm in the print frame), i.e. inside the
+    letter channels.  Threshold 0 is PrusaSlicer's automatic overhang
+    detection; a threshold t supports surfaces flatter than t deg from the
+    horizontal, i.e. leaning more than (90 - t) deg from the build direction.
+    """
+    import math
+
+    area = math.pi * (float(GENERIC_PROFILE["filament_diameter"]) / 2.0) ** 2
+    out = {"profile_changes": {"support_material": "1", "support_material_auto": "1"}, "runs": []}
+    for t in thresholds:
+        prof = write_profile(cache / f"support_t{t}.ini", {"support_material": "1", "support_material_auto": "1",
+                                                           "support_material_threshold": str(t)})
+        g = cache / f"support_t{t}.gcode"
+        run = slice_stl(stl, g, prof)
+        rec = {"threshold_deg": t, "meaning": ("PrusaSlicer automatic detection" if t == 0 else
+                                               f"support where a surface leans more than {90 - t} deg from the build direction"),
+               "returncode": run["returncode"]}
+        if run["returncode"] == 0 and g.exists():
+            _, info = parse_gcode(g)
+            fil = info.get("filament_mm_by_type", {})
+            byz = info.get("support_filament_mm_by_z", {})
+            rec["support_cm3_by_type"] = {k: v * area / 1000.0 for k, v in fil.items() if "upport" in k}
+            rec["support_cm3"] = sum(rec["support_cm3_by_type"].values())
+            rec["support_cm3_in_plate_layers"] = sum(v for z, v in byz.items() if z <= plate_top_mm + 1e-6) * area / 1000.0
+            rec["support_cm3_above_plate"] = sum(v for z, v in byz.items() if z > plate_top_mm + 1e-6) * area / 1000.0
+            rec["support_layer_z_range_mm"] = [min(byz), max(byz)] if byz else None
+        out["runs"].append(rec)
+    return out

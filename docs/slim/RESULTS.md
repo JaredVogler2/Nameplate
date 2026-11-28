@@ -275,61 +275,103 @@ Every opening grown (walls recede, under-extrusion) or shrunk (over-extrusion) u
 | 12 mm plate (12 mm, blades 21 / 19) | solid < 0.7 mm removed (137 mm3) | VOGLER | 0.997 / 0.949 | 0.890 | 0.808 | 0.922 | 0.933 | 0.929 | 0.870 | 0.970 / 0.930 |
 | 12 mm plate (12 mm, blades 21 / 19) | solid < 0.7 mm removed (137 mm3) | JARED | 0.996 / 0.944 | 0.817 | 0.625 | 0.868 | 0.900 | 0.935 | 0.766 | 0.935 / 0.865 |
 
-## 6. Coupon C1 (Stage 03, ray-cast on its exported STL)
+Blade thickness (release layout, same eye points; the objective is the optimiser's J with its 17 eye points per word):
+
+| design | blades front / side mm | blade count F / S | VOGLER P / R at the design eye | JARED P / R | mean recall V / J (18 eye points) | optical loss | loose mm3 | J |
+|---|---|---|---|---|---|---:|---:|---:|
+| release | 1 / 0.9 | 22 / 19 | 0.998 / 0.948 | 0.999 / 0.946 | 0.876 / 0.788 | 0.189 | 0.0 | 0.374 |
+| blades 1.2 mm | 1.2 / 1.2 | 22 / 19 | 0.998 / 0.937 | 0.998 / 0.926 | 0.866 / 0.771 | 0.201 | 0.2 | 0.383 |
+| blades 1.6 mm | 1.6 / 1.6 | 22 / 19 | 0.998 / 0.920 | 0.999 / 0.907 | 0.849 / 0.751 | 0.217 | 0.9 | 0.461 |
+
+### 5.4 Overhang fall-back: less azimuth relief for JARED (cutter geometry + model)
+
+The steepest walls of the print are JARED's channel walls that lean beyond the sight line because of the relief for viewers beyond 45 deg. Cutter-wall areas are an upper-bound estimate from the cutters (walls ending inside another opening are counted too); the exact profile of the released part is in section 7.
+
+| JARED azimuth relief (deg about 45) | cutter walls facing down > 50 deg mm2 | > 55 deg mm2 | voxel overhang > 50 / > 55 deg mm3 | optical loss VOGLER / JARED | JARED P / R at the design eye | J |
+|---|---:|---:|---|---|---|---:|
+| release (-5, +5) | 210 | 37 | 10.7 / 5.7 | 0.142 / 0.235 | 0.999 / 0.946 | 0.374 |
+| (-5, +2.5) | 207 | 36 | 9.2 / 5.4 | 0.142 / 0.240 | 0.999 / 0.946 | 0.377 |
+| (-5, 0) | 138 | 0 | 8.7 / 5.7 | 0.142 / 0.246 | 0.999 / 0.946 | 0.381 |
+| (0, +5) | 225 | 37 | 10.8 / 5.8 | 0.141 / 0.242 | 0.999 / 0.945 | 0.380 |
+
+Exact, from the triangles of the released part and of a CAD build of the (-5, 0) variant (downward-facing area leaning more than ..., mm2):
+
+| variant | > 45 deg | > 50 deg | > 55 deg | > 60 deg | > 70 deg |
+|---|---:|---:|---:|---:|---:|
+| release (-5, +5) | 2539.8 | 160.8 | 26.9 | 8.1 | 6.9 |
+| (-5, 0) | 1668.0 | 75.5 | 3.4 | 0.0 | 0.0 |
+
+## 6. Coupon C2 (Stage 03, ray-cast on its exported STL)
 
 | letter | viewer azimuth deg | distance mm | precision | recall | IoU | IoU vs stencil | letter recall | other-letter leak |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| R | -10 | 450 | 0.980 | 0.677 | 0.667 | 0.680 | 0.759 | 0.042 |
-| R | -10 | 700 | 0.979 | 0.675 | 0.666 | 0.676 | 0.745 | 0.042 |
-| R | -10 | 1000 | 0.978 | 0.675 | 0.665 | 0.676 | 0.739 | 0.043 |
-| R | -5 | 450 | 0.990 | 0.813 | 0.806 | 0.832 | 0.860 | 0.027 |
-| R | -5 | 700 | 0.989 | 0.816 | 0.808 | 0.831 | 0.848 | 0.029 |
-| R | -5 | 1000 | 0.988 | 0.818 | 0.810 | 0.833 | 0.843 | 0.031 |
-| R | 0 | 450 | 0.997 | 0.933 | 0.931 | 0.970 | 0.934 | 0.017 |
-| R | 0 | 700 | 0.999 | 0.947 | 0.946 | 0.987 | 0.940 | 0.015 |
-| R | 0 | 1000 | 0.998 | 0.936 | 0.934 | 0.974 | 0.934 | 0.014 |
-| R | 5 | 450 | 0.963 | 0.848 | 0.821 | 0.845 | 0.867 | 0.096 |
-| R | 5 | 700 | 0.966 | 0.846 | 0.822 | 0.847 | 0.877 | 0.088 |
-| R | 5 | 1000 | 0.968 | 0.848 | 0.825 | 0.850 | 0.887 | 0.084 |
-| R | 10 | 450 | 0.916 | 0.726 | 0.681 | 0.689 | 0.798 | 0.185 |
-| R | 10 | 700 | 0.919 | 0.721 | 0.678 | 0.687 | 0.806 | 0.175 |
-| R | 10 | 1000 | 0.922 | 0.719 | 0.677 | 0.687 | 0.811 | 0.169 |
-| A | 35 | 450 | 0.893 | 0.707 | 0.652 | 0.649 | 0.763 | 0.206 |
-| A | 35 | 700 | 0.883 | 0.709 | 0.648 | 0.646 | 0.758 | 0.225 |
-| A | 35 | 1000 | 0.878 | 0.709 | 0.645 | 0.643 | 0.755 | 0.236 |
-| A | 40 | 450 | 0.960 | 0.833 | 0.805 | 0.814 | 0.878 | 0.092 |
-| A | 40 | 700 | 0.954 | 0.839 | 0.806 | 0.813 | 0.874 | 0.103 |
-| A | 40 | 1000 | 0.951 | 0.839 | 0.804 | 0.812 | 0.870 | 0.109 |
-| A | 45 | 450 | 0.999 | 0.938 | 0.937 | 0.968 | 0.939 | 0.009 |
+| R | -10 | 450 | 0.980 | 0.648 | 0.639 | 0.650 | 0.759 | 0.042 |
+| R | -10 | 700 | 0.979 | 0.648 | 0.639 | 0.648 | 0.745 | 0.042 |
+| R | -10 | 1000 | 0.978 | 0.648 | 0.639 | 0.648 | 0.739 | 0.043 |
+| R | -5 | 450 | 0.990 | 0.790 | 0.784 | 0.808 | 0.860 | 0.027 |
+| R | -5 | 700 | 0.989 | 0.795 | 0.788 | 0.810 | 0.848 | 0.029 |
+| R | -5 | 1000 | 0.988 | 0.798 | 0.790 | 0.812 | 0.843 | 0.031 |
+| R | 0 | 450 | 0.997 | 0.925 | 0.922 | 0.959 | 0.934 | 0.017 |
+| R | 0 | 700 | 0.999 | 0.949 | 0.948 | 0.987 | 0.940 | 0.015 |
+| R | 0 | 1000 | 0.998 | 0.934 | 0.933 | 0.971 | 0.934 | 0.014 |
+| R | 5 | 450 | 0.963 | 0.819 | 0.794 | 0.816 | 0.867 | 0.096 |
+| R | 5 | 700 | 0.966 | 0.818 | 0.795 | 0.818 | 0.877 | 0.088 |
+| R | 5 | 1000 | 0.968 | 0.817 | 0.795 | 0.818 | 0.887 | 0.084 |
+| R | 10 | 450 | 0.916 | 0.694 | 0.653 | 0.660 | 0.798 | 0.185 |
+| R | 10 | 700 | 0.920 | 0.692 | 0.652 | 0.660 | 0.806 | 0.175 |
+| R | 10 | 1000 | 0.922 | 0.691 | 0.653 | 0.662 | 0.811 | 0.169 |
+| A | 35 | 450 | 0.890 | 0.682 | 0.629 | 0.626 | 0.763 | 0.206 |
+| A | 35 | 700 | 0.879 | 0.684 | 0.625 | 0.623 | 0.758 | 0.225 |
+| A | 35 | 1000 | 0.874 | 0.685 | 0.623 | 0.621 | 0.755 | 0.236 |
+| A | 40 | 450 | 0.958 | 0.807 | 0.780 | 0.788 | 0.878 | 0.092 |
+| A | 40 | 700 | 0.953 | 0.813 | 0.782 | 0.788 | 0.874 | 0.103 |
+| A | 40 | 1000 | 0.950 | 0.815 | 0.782 | 0.788 | 0.870 | 0.109 |
+| A | 45 | 450 | 0.999 | 0.928 | 0.928 | 0.958 | 0.939 | 0.009 |
 | A | 45 | 700 | 0.999 | 0.952 | 0.952 | 0.984 | 0.950 | 0.014 |
-| A | 45 | 1000 | 0.998 | 0.950 | 0.949 | 0.981 | 0.951 | 0.017 |
-| A | 50 | 450 | 0.976 | 0.730 | 0.717 | 0.724 | 0.754 | 0.049 |
-| A | 50 | 700 | 0.977 | 0.735 | 0.723 | 0.731 | 0.770 | 0.046 |
-| A | 50 | 1000 | 0.978 | 0.738 | 0.725 | 0.733 | 0.780 | 0.045 |
+| A | 45 | 1000 | 0.998 | 0.947 | 0.945 | 0.977 | 0.951 | 0.017 |
+| A | 50 | 450 | 0.975 | 0.703 | 0.691 | 0.697 | 0.754 | 0.049 |
+| A | 50 | 700 | 0.976 | 0.712 | 0.700 | 0.707 | 0.770 | 0.046 |
+| A | 50 | 1000 | 0.977 | 0.716 | 0.704 | 0.712 | 0.780 | 0.045 |
 | A | 55 | 450 | 0.950 | 0.451 | 0.441 | 0.436 | 0.511 | 0.063 |
 | A | 55 | 700 | 0.953 | 0.467 | 0.457 | 0.452 | 0.525 | 0.061 |
 | A | 55 | 1000 | 0.955 | 0.476 | 0.465 | 0.462 | 0.533 | 0.059 |
 
-Ladder (clear fraction of each slot):
+Ladder: every rung is prismatic (no eye-box relief); clear fraction of each slot from the two views (ray-cast):
 
-| row | slot width on plate mm | clear from the front | clear from 45 deg | meant to open from |
-|---|---:|---:|---:|---|
-| row1_front_slots | 1.00 | 0.93 | 0.00 | front |
-| row1_front_slots | 1.50 | 0.95 | 0.00 | front |
-| row1_front_slots | 2.00 | 0.97 | 0.00 | front |
-| row1_front_slots | 3.00 | 0.97 | 0.00 | front |
-| row3_front_bar_segments | 3.00 | 0.98 | 0.00 | front |
-| row3_front_bar_segments | 3.00 | 0.97 | 0.00 | front |
-| row3_front_bar_segments | 3.00 | 0.98 | 0.00 | front |
-| row2_side_slots | 1.38 | 0.00 | 0.93 | side |
-| row2_side_slots | 2.07 | 0.00 | 0.96 | side |
-| row2_side_slots | 3.46 | 0.00 | 0.97 | side |
+| row | width on the front face mm | width on the back face mm | lean deg | clear from the front | clear from 45 deg | meant to open from |
+|---|---:|---:|---:|---:|---:|---|
+| row1_front_slots | 1.00 | 1.02 | - | 0.92 | 0.00 | front |
+| row1_front_slots | 1.50 | 1.52 | - | 0.95 | 0.00 | front |
+| row1_front_slots | 2.00 | 2.03 | - | 0.96 | 0.00 | front |
+| row1_front_slots | 3.00 | 3.05 | - | 0.97 | 0.00 | front |
+| row1_front_slots | 3.00 | 3.05 | - | 0.98 | 0.00 | front |
+| row3_front_bar_cells | 3.00 | 3.05 | - | 0.97 | 0.00 | front |
+| row3_front_bar_cells | 3.00 | 3.05 | - | 0.97 | 0.00 | front |
+| row3_front_bar_cells | 3.00 | 3.05 | - | 0.97 | 0.00 | front |
+| row3_front_bar_cells | 3.00 | 3.05 | - | 0.98 | 0.00 | front |
+| row2_side_slots | 1.38 | 1.41 | - | 0.00 | 0.93 | side |
+| row2_side_slots | 2.07 | 2.12 | - | 0.00 | 0.96 | side |
+| row2_side_slots | 3.46 | 3.53 | - | 0.00 | 0.97 | side |
+| row4_overhang_slots | 2.50 | 2.50 | 50 | 0.00 | 0.09 | neither (print test) |
+| row4_overhang_slots | 2.50 | 2.50 | 55 | 0.00 | 0.00 | neither (print test) |
+| row4_overhang_slots | 2.50 | 2.50 | 60 | 0.00 | 0.00 | neither (print test) |
+
+Row-1 walls (front face / back face, mm): 2.00 / 2.03, 1.60 / 1.62, 1.20 / 1.22, 0.80 / 0.81
+
+Row 4 (print test): z 17.4-20.4 mm, descends 0.396 mm per mm of depth like the oblique channels, at least 1.10 mm of wall to every other cut.
+
+Downward-facing surface by lean from the build direction, in the print orientation (mm2, exact from the triangles):
+
+| part | 0-30 deg | 30-40 deg | 40-45 deg | 45-50 deg | 50-55 deg | 55-60 deg | 60-70 deg | 70-80 deg | 80-90 deg |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| nameplate | 4723.0 | 965.7 | 1615.9 | 2379.0 | 133.9 | 18.8 | 1.1 | 1.7 | 5.2 |
+| coupon C2 | 1757.4 | 233.2 | 539.8 | 352.0 | 66.8 | 54.7 | 63.0 | 0.9 | 2.5 |
 
 ## 7. Structure, stability, printability (Stage 04)
 
 - BRep: valid = True; solids before dropping crumbs = 7; crumbs dropped (mm3) = [0.144, 0.074, 0.01, 0.0, 0.0, 0.0]; faces = 4533
 - size 203.20 x 26.00 x 47.00 mm (length x overall depth x height); volume 62.97 cm3; mass if 100 % solid 78.1 g
-- centre of mass [-3.89, 2.59, 18.39] mm; support polygon y = [-15.6, 10.4] mm; tipping angle 44.7 deg forward, 23.0 deg backward (uniform density)
+- centre of mass [-3.89, 2.59, 18.39] mm; desk contact y = -15.60 ... 10.00 mm; tipping angle 44.7 deg forward, 21.9 deg backward (uniform density)
 - mesh: 22442 triangles, watertight = True, winding consistent = True, bodies = 1, degenerate = 0
 - solid cross-section along the length: minimum 184 mm2 at x = 42.0 mm, mean 309 mm2 (uncut body 551 mm2)
 - voxel model (0.1 x 0.247619 mm): 2 loose fragments (0.12, 0.08 mm3); solid in features thinner than 0.8 mm (knife edges where channels cross): 888 mm3
@@ -337,13 +379,23 @@ Ladder (clear fraction of each slot):
 - continuous members: top rail 5 mm high x 10.4 mm deep; bottom rail 11 mm high at the front face; end posts 3.6 mm; foot 15.6 mm deep, 2 -> 6 mm high; at least 1.6 mm of solid at every edge of the back face
 - channel walls in the print orientation (deg from the build direction): oblique channels 38.2-50.5; straight channels up to 8.5; plus the elevation relief of the floors and ceilings
 - flat on the back face (design -Y is up); footprint 203.2 x 47.0 mm, height 26.0 mm
-- CAD build log, nameplate: 11 boolean passes, each followed by a manifold check and a cutter-removed check; automatic retries: none; BRep vs slice model at 800 random points (374 in solid): 0 disagreements; build time 293 s
-- CAD build log, coupon: 12 boolean passes, each followed by a manifold check and a cutter-removed check; automatic retries: none; BRep vs slice model at 800 random points (455 in solid): 0 disagreements; build time 72 s
+- CAD build log, nameplate: 11 boolean passes, each followed by a manifold check and a cutter-removed check; automatic retries: none; BRep vs slice model at 800 random points (374 in solid): 0 disagreements; build time 347 s
+- CAD build log, coupon: 17 boolean passes, each followed by a manifold check and a cutter-removed check; automatic retries: none; BRep vs slice model at 800 random points (491 in solid): 0 disagreements; build time 146 s
+
+Downward-facing surface by lean from the build direction (exact, from the exported triangles; 0 = vertical wall, 90 = flat ceiling):
+
+| orientation | 0-30 deg | 30-40 deg | 40-45 deg | 45-50 deg | 50-55 deg | 55-60 deg | 60-70 deg | 70-80 deg | 80-90 deg |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| back face down (release) | 4723 | 966 | 1616 | 2379 | 134 | 19 | 1 | 2 | 5 |
+| upright, as it stands | 2601 | 190 | 243 | 101 | 88 | 85 | 316 | 333 | 1591 |
+| front face down | not possible: the foot stands 15.6 mm proud of the front face | | | | | | | | |
+
+Voxel model (0.1 mm x 0.25 mm slices); the longest unsupported spans are blade segments that restart above a crossing channel (short bridges):
 
 | print orientation | unsupported islands (count / mm3 / largest mm2) | overhang beyond 50 deg mm3 | longest unsupported span mm |
 |---|---|---:|---:|
-| back_down | 3 / 0.21 / 0.32 | 10.7 | 8.8 |
-| front_down | 5 / 1.61 / 4.32 | 4.1 | 6.8 |
+| back face down (release) | 3 / 0.21 / 0.32 | 10.7 | 8.8 |
+| front face down (hypothetical: only possible without the foot) | 5 / 1.61 / 4.32 | 4.1 | 6.8 |
 
 | bed (nominal) | fits straight with 5 mm margin | best rotation deg | margin at best rotation mm |
 |---|---|---:|---:|
@@ -356,16 +408,18 @@ Ladder (clear fraction of each slot):
 
 ## 8. Optical verification of the exported nameplate (Stage 05, ray-cast)
 
-Embree any-hit ray casting, 2x2 rays per 0.125 mm pixel, pin-hole eye; uniform background, no light model; 267 eye points; mesh `output/slim/stl/nameplate_JV-S1_design.stl` (22442 triangles). Design eye: 700 mm from the plate centre, 15 deg above the horizontal.
+Embree any-hit ray casting, 2x2 rays per 0.125 mm pixel, pin-hole eye (parallel rays for the orthographic references); uniform background, no light model; 267 eye points; mesh `output/slim/stl/nameplate_JV-S1_design.stl` (22442 triangles). Design eye: 700 mm from the plate centre, 15 deg above the horizontal.
 
 | view | precision | recall | IoU | IoU vs stencil reference | whole-face IoU | min glyph recall | contrast | leak in dark | other-word leak |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | front_orthographic_el0 | 0.981 | 0.830 | 0.817 | 0.841 | 0.813 | 0.796 | 0.973 | 0.0115 | 0.0410 |
-| front_orthographic_design_elevation | 0.993 | 0.879 | 0.873 | 0.899 | 0.873 | 0.810 | 0.989 | 0.0047 | 0.0175 |
+| front_orthographic_design_elevation | 0.993 | 0.881 | 0.876 | 0.901 | 0.876 | 0.812 | 0.989 | 0.0050 | 0.0178 |
 | front_design_eye | 1.000 | 0.941 | 0.940 | 0.986 | 0.936 | 0.921 | 0.997 | 0.0016 | 0.0114 |
-| side_orthographic_el0 | 0.954 | 0.777 | 0.748 | 0.773 | 0.735 | 0.695 | 0.944 | 0.0222 | 0.0735 |
-| side_orthographic_design_elevation | 0.976 | 0.870 | 0.852 | 0.879 | 0.840 | 0.847 | 0.971 | 0.0128 | 0.0461 |
+| side_orthographic_el0 | 0.953 | 0.786 | 0.757 | 0.782 | 0.743 | 0.707 | 0.941 | 0.0237 | 0.0766 |
+| side_orthographic_design_elevation | 0.976 | 0.900 | 0.881 | 0.909 | 0.869 | 0.872 | 0.968 | 0.0144 | 0.0499 |
 | side_design_eye | 1.000 | 0.935 | 0.934 | 0.982 | 0.925 | 0.916 | 0.996 | 0.0019 | 0.0143 |
+
+Largest share of the text ROI outside the camera frame over all 267 eye points: 0.00 %.
 
 Targets (IoU >= 0.80, precision and recall >= 0.85, glyph recall >= 0.75) met at the design eye: VOGLER yes, JARED yes.
 
@@ -426,7 +480,7 @@ Far viewers (the channels are aimed at an eye 700 mm away):
 | 50.0 | 0.39 | 0.50 | 0.88 | 0.80 | 0.97 | 0.05 |
 | 55.0 | 0.32 | 0.57 | 0.56 | 0.55 | 0.92 | 0.10 |
 | 60.0 | 0.26 | 0.85 | 0.10 | 0.25 | 0.76 | 0.15 |
-| 65.0 | 0.12 | 0.94 | 0.02 | 0.07 | 0.58 | 0.11 |
+| 65.0 | 0.11 | 0.94 | 0.02 | 0.07 | 0.58 | 0.10 |
 | 70.0 | 0.01 | 0.54 | 0.03 | 0.03 | 0.98 | 0.00 |
 | 75.0 | 0.00 | 0.00 | 0.01 | 0.00 | 1.00 | 0.00 |
 
@@ -454,11 +508,11 @@ IoU, JARED at +45 deg: distance (rows) x elevation (columns)
 
 | mm \ deg | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 450 | 0.74 | 0.81 | 0.85 | 0.88 | 0.84 | 0.79 | 0.73 |
-| 600 | 0.76 | 0.83 | 0.88 | 0.92 | 0.88 | 0.82 | 0.75 |
+| 450 | 0.74 | 0.81 | 0.85 | 0.88 | 0.84 | 0.79 | 0.71 |
+| 600 | 0.76 | 0.83 | 0.88 | 0.92 | 0.88 | 0.82 | 0.74 |
 | 700 | 0.77 | 0.84 | 0.89 | 0.93 | 0.89 | 0.83 | 0.76 |
 | 900 | 0.77 | 0.84 | 0.89 | 0.93 | 0.88 | 0.83 | 0.76 |
-| 1200 | 0.77 | 0.83 | 0.88 | 0.91 | 0.87 | 0.82 | 0.76 |
+| 1200 | 0.77 | 0.83 | 0.88 | 0.91 | 0.87 | 0.82 | 0.75 |
 
 IoU, JARED at +45 deg: distance (rows) x azimuth offset (columns)
 
@@ -511,11 +565,23 @@ Each cell: output in page-segmentation mode 7 (one line) / mode 11 (sparse text)
 
 ## 9. Slicer check - nameplate (Stage 06, slicer)
 
-PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support), generic profile (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, no supports, no brim). These are the slicer's figures for that generic profile, not for the owner's printer.
+PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support), generic profile (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, supports OFF, no brim). These are the slicer's figures for that generic profile, not for the owner's printer. With supports off the slicer cannot add any, so 'support material used: False' is a setting, not a finding; the support question is answered by the overhang profile (section 7) and the what-if run below.
 
 - layers 130; support material used: False
 - slicer-reported filament 53.49 g (17932.67 mm); slicer-reported time 5h 14m 31s
 - extrusion length by type (mm): {'Bridge infill': 6799.9, 'External perimeter': 129908.2, 'Internal infill': 75668.5, 'Overhang perimeter': 36.0, 'Perimeter': 220273.4, 'Solid infill': 82844.5, 'Top solid infill': 8470.0}
+- perimeters the slicer classes as printed over air ('Overhang perimeter'): 36 mm, against 129908 mm of external perimeter
+- what the slicer's support generator would add if supports were left ON (they must be OFF - support inside the channels could not be removed):
+
+| support threshold | meaning | support plastic cm3 | of which in the plate layers (inside the letter channels) | above the plate |
+|---|---|---:|---:|---:|
+| 0 | PrusaSlicer automatic detection | 7.94 | 7.57 | 0.37 |
+| 45 | support where a surface leans more than 45 deg from the build direction | 11.60 | 11.23 | 0.37 |
+| 40 | support where a surface leans more than 50 deg from the build direction | 6.60 | 6.22 | 0.37 |
+| 35 | support where a surface leans more than 55 deg from the build direction | 5.06 | 4.71 | 0.35 |
+
+
+Toolpath audit on 11 of 130 layers: 'no plastic' = model solid narrower than 2.4 mm with no extrusion within 0.2 mm; 'plastic in an opening' = extrusion more than 0.2 mm outside the model section.
 
 | layer z mm | model section mm2 | thin features mm2 | thin features with no plastic mm2 | plastic in an opening mm2 | outline covered |
 |---:|---:|---:|---:|---:|---:|
@@ -533,23 +599,35 @@ PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support), generic profile (0
 
 ## 9. Slicer check - coupon (Stage 06, slicer)
 
-PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support), generic profile (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, no supports, no brim). These are the slicer's figures for that generic profile, not for the owner's printer.
+PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support), generic profile (0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, supports OFF, no brim). These are the slicer's figures for that generic profile, not for the owner's printer. With supports off the slicer cannot add any, so 'support material used: False' is a setting, not a finding; the support question is answered by the overhang profile (section 7) and the what-if run below.
 
 - layers 130; support material used: False
-- slicer-reported filament 17.98 g (6026.94 mm); slicer-reported time 1h 47m 15s
-- extrusion length by type (mm): {'Bridge infill': 2282.5, 'External perimeter': 44828.4, 'Internal infill': 28153.5, 'Overhang perimeter': 18.0, 'Perimeter': 71376.8, 'Solid infill': 26657.3, 'Top solid infill': 2918.5}
+- slicer-reported filament 18.74 g (6283.85 mm); slicer-reported time 1h 55m 58s
+- extrusion length by type (mm): {'Bridge infill': 2085.8, 'External perimeter': 45871.6, 'Internal infill': 28848.2, 'Overhang perimeter': 14.7, 'Perimeter': 77195.4, 'Solid infill': 27896.0, 'Top solid infill': 2543.1}
+- perimeters the slicer classes as printed over air ('Overhang perimeter'): 15 mm, against 45872 mm of external perimeter
+- what the slicer's support generator would add if supports were left ON (they must be OFF - support inside the channels could not be removed):
+
+| support threshold | meaning | support plastic cm3 | of which in the plate layers (inside the letter channels) | above the plate |
+|---|---|---:|---:|---:|
+| 0 | PrusaSlicer automatic detection | 2.63 | 2.40 | 0.24 |
+| 45 | support where a surface leans more than 45 deg from the build direction | 3.39 | 3.16 | 0.24 |
+| 40 | support where a surface leans more than 50 deg from the build direction | 2.61 | 2.37 | 0.24 |
+| 35 | support where a surface leans more than 55 deg from the build direction | 1.93 | 1.71 | 0.23 |
+
+
+Toolpath audit on 11 of 130 layers: 'no plastic' = model solid narrower than 2.4 mm with no extrusion within 0.2 mm; 'plastic in an opening' = extrusion more than 0.2 mm outside the model section.
 
 | layer z mm | model section mm2 | thin features mm2 | thin features with no plastic mm2 | plastic in an opening mm2 | outline covered |
 |---:|---:|---:|---:|---:|---:|
-| 0.20 | 1571 | 202 | 0.86 | 0.00 | 0.996 |
-| 1.00 | 1673 | 149 | 0.61 | 0.00 | 0.997 |
-| 2.00 | 1731 | 151 | 0.59 | 0.00 | 0.997 |
-| 4.00 | 1794 | 134 | 0.74 | 0.00 | 0.996 |
-| 6.00 | 1862 | 133 | 0.55 | 0.00 | 0.997 |
-| 8.00 | 1938 | 100 | 0.39 | 0.00 | 0.998 |
-| 9.40 | 1988 | 92 | 0.26 | 0.00 | 0.999 |
-| 10.20 | 1945 | 93 | 0.14 | 0.00 | 0.999 |
-| 10.40 | 1922 | 95 | 0.13 | 0.00 | 0.999 |
+| 0.20 | 1756 | 149 | 0.75 | 0.00 | 0.996 |
+| 1.00 | 1834 | 148 | 0.60 | 0.00 | 0.997 |
+| 2.00 | 1867 | 153 | 0.54 | 0.00 | 0.997 |
+| 4.00 | 1881 | 133 | 0.74 | 0.00 | 0.996 |
+| 6.00 | 1905 | 130 | 0.55 | 0.00 | 0.997 |
+| 8.00 | 1936 | 126 | 0.39 | 0.00 | 0.998 |
+| 9.40 | 1958 | 122 | 0.26 | 0.00 | 0.999 |
+| 10.20 | 1898 | 119 | 0.14 | 0.00 | 0.999 |
+| 10.40 | 1872 | 121 | 0.13 | 0.00 | 0.999 |
 | 12.40 | 344 | 1 | 0.00 | 0.00 | 1.000 |
 | 25.60 | 137 | 137 | 0.00 | 0.00 | 1.000 |
 

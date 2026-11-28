@@ -8,13 +8,13 @@ been printed. Print the coupon first — [PHYSICAL_TEST.md](PHYSICAL_TEST.md).
 
 | # | File (slice this) | Size on the bed × build height | Qty | Material |
 |---|---|---|---|---|
-| 1 | `output/slim/stl/coupon_C1_print.stl` | 62.0 × 47.0 mm × 26.0 mm | 1 | black PLA or PLA+ |
+| 1 | `output/slim/stl/coupon_C2_print.stl` | 62.0 × 47.0 mm × 26.0 mm | 1 | black PLA or PLA+ |
 | 2 | `output/slim/stl/nameplate_JV-S1_print.stl` | 203.2 × 47.0 mm × 26.0 mm | 1 | black PLA or PLA+ |
 
 One material, one colour, one extruder. No colour change, no paint, no inserts,
-no hardware, no glue, no supports, no brim. The nameplate is a single piece.
+no hardware, no glue, no brim, and **supports off**. The nameplate is a single piece.
 
-Editable geometry: `output/slim/step/nameplate_JV-S1.step`, `coupon_C1.step`
+Editable geometry: `output/slim/step/nameplate_JV-S1.step`, `coupon_C2.step`
 (design frame: X length, Y depth with the front face at y = 0, Z up).
 Source: `src/nameplate_slim/`, rebuild with `scripts/build_release.py`.
 
@@ -22,25 +22,39 @@ Source: `src/nameplate_slim/`, rebuild with `scripts/build_release.py`.
 
 The `*_print.stl` files already lie the way they must be printed:
 
+Seen from one end (the part is 203.2 mm long into the page):
+
 ```
-        build direction (Z of the printer)
-            ^
-            |      ______ foot (26 mm tall)
-            |     |      |
-   front -> |_____|      |____________________
-   face     |                                 |  plate (10.4 mm tall)
-   (last    |_________________________________|
-   layer)   ================ BED =============   <- BACK face of the nameplate on the bed
+   build direction (printer Z)
+   ^
+26 +   __              foot: 2 mm thick at the top, 6 mm where it meets the plate,
+   |  |  \             flush with the long edge that stands on the desk
+   |  |   \
+   |  |    \
+10 +  |     \__________________________________________________
+   |  |   plate, 10.4 mm: its top surface is the FRONT face     |
+   |  |   (the face you look at, printed last)                  |
+ 0 +  |________________________________________________________|
+      ============= BED: the BACK face of the nameplate lies here =====
+      ^ edge that stands on the desk          <---- 47 mm across the bed ---->
 ```
 
 - The **back** face is on the bed; the **front** face (the one you look at) is the
-  top surface of the 10.4 mm plate; the foot rises to 26 mm along one long edge.
-- In this orientation the channel walls lean up to about 51° from vertical
-  (only about 11 mm³ of material leans more), the longest unsupported span
-  inside a layer is about 9 mm, and no support is needed (checked layer by
-  layer on the model and in the slicer).
-- Printing it upright (as it stands on the desk) is **not** recommended: every
-  letter top would become a bridge and the counters would start in mid-air.
+  top surface of the 10.4 mm plate; the foot rises to 26 mm along the long edge
+  that stands on the desk.
+- **Supports must be OFF.** The letter channels run up through the plate. Most
+  channel walls lean less than 50° from vertical (2 379 mm² between 45° and
+  50°); about 150 mm² near the left end of JARED leans 50°–60°. That is the one
+  place where a printer may leave a slightly rough or drooping surface inside
+  the J and the A; the coupon's overhang rung shows in advance how your printer
+  does. A slicer's support generator would fill the letter channels with about
+  7.6 cm³ of support that could never be removed, so leave supports off even if
+  the slicer warns about overhangs.
+- Where a blade crosses an oblique channel, the blade restarts over the channel
+  as a short bridge, up to about 9 mm long. PLA bridges that distance easily
+  with the fan on.
+- Printing it upright (as it stands on the desk) is **not** recommended: about
+  1 900 mm² of letter tops would print as flat ceilings over air.
 
 ## 3. Slicer settings (baseline — tune to your printer and spool)
 
@@ -54,7 +68,7 @@ The `*_print.stl` files already lie the way they must be printed:
 | Top / bottom layers | 5 top, 4 bottom | the front face is a top surface |
 | Top surface pattern | monotonic lines, **along the long axis** (fill angle 0°) | gives the front a fine, even, brushed look; ironing is optional |
 | Infill | 15 % gyroid (anything 10–20 %) | almost everything is walls anyway |
-| Supports | **off** | none needed; supports inside the channels could not be removed |
+| Supports | **off** — even if the slicer warns about overhangs | the steepest channel walls lean 50°–60° (about 150 mm²); overhangs like that usually print in PLA with the part fan on (general experience, not tested here — the coupon's row 4 shows how your printer does); support inside the channels could never be removed and would block the letters |
 | Brim / skirt | off (skirt optional if it fits) | 203 × 47 mm of bed contact; a brim would also have to be cut out of every opening |
 | Elephant-foot compensation | 0.1–0.2 mm | the back openings are on the bed; the model already has a 0.4 mm chamfer round the back face |
 | Seam | rear / aligned | keeps seams out of the letter edges |
@@ -84,16 +98,21 @@ still open because the printer is not known (see STATUS.md).
 
 ## 5. What the slicer check showed (generic profile, not your printer)
 
-PrusaSlicer 2.7.2, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, no
-supports, no brim. Figures are the slicer's own; full tables in
-[RESULTS.md](RESULTS.md) §9, pictures in `output/slim/renders/slicer/`.
+PrusaSlicer 2.7.2, 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid,
+supports off, no brim. Figures are the slicer's own; full tables in
+[RESULTS.md](RESULTS.md) §9, pictures in `output/slim/renders/slicer/`. The
+toolpaths of 11 of the 130 layers were compared with the model's
+cross-section:
 
-- no support material generated for either part;
-- **no plastic laid inside any opening** on any checked layer (excess = 0.00 mm²);
+- no extrusion lies more than 0.2 mm inside any opening on those layers;
 - thin features (blades, thin walls) printed: at most 2.5 mm² per layer without
   plastic, out of 135–485 mm² of thin features in the plate layers;
+- the slicer itself marks only 36 mm of perimeter (out of 130 m of external
+  perimeter) as printed over air;
+- with supports switched on, the slicer would add 7.6 cm³ of support, almost
+  all inside the letter channels — the reason they stay off;
 - slicer's own figures for that generic profile: nameplate 5 h 15 min and 53 g,
-  coupon 1 h 47 min and 18 g — treat them as an order of magnitude for your
+  coupon 1 h 56 min and 19 g — treat them as an order of magnitude for your
   machine.
 
 ## 6. After printing

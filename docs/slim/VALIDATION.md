@@ -49,11 +49,19 @@ the fast model can be trusted in the studies.
 ### Camera, registration and ROI
 
 - Pin-hole eye at the stated position looking at the plate reference point;
-  image axes fixed by `tests/test_optics.py` (not mirrored, up is up).
+  image axes fixed by `tests/test_optics.py` (not mirrored, up is up). For the
+  orthographic references the rays are cast **parallel**, starting 2 m in front
+  of the plate: casting them from an eye 10⁶ mm away, as an earlier version
+  did, loses precision in Embree's single-precision arithmetic and produced
+  false hits (found by the independent audit).
 - The reference for a view is the word's vector outline on the front face
   projected through **the same camera** (a planar homography). There is no
   per-letter warping, no fitting of scale or position to the result, no crop
-  chosen after the fact.
+  chosen after the fact. The frame (1760 × 1216 px at 0.125 mm per pixel at the
+  target) holds the whole front face in every view, and the share of the text
+  ROI outside the frame is recorded for every one of the 267 eye points:
+  largest 0.00 %. (An earlier, smaller frame lost up to 5.6 % of JARED's
+  letter area in the views from 25°–30° above.)
 - Scores are reported for the active text ROI (the letter band inside the frame
   plus 1.5 mm) *and* for the whole front-face outline. The foot and the area
   outside the plate are not part of either.
@@ -89,7 +97,7 @@ Distance and eye height (IoU; full tables in RESULTS §8):
 | VOGLER, elevation 5°–25° | 0.87–0.91 | 0.88–0.94 | 0.88–0.92 |
 | VOGLER, elevation 0° and 30° | 0.84 | 0.85–0.86 | 0.85 |
 | JARED, elevation 5°–25° | 0.79–0.88 | 0.82–0.93 | 0.82–0.91 |
-| JARED, elevation 0° and 30° | 0.73–0.74 | 0.75–0.77 | 0.76–0.77 |
+| JARED, elevation 0° and 30° | 0.71–0.74 | 0.74–0.77 | 0.75–0.77 |
 
 Azimuth error combined with distance (IoU): VOGLER ±5° 0.86–0.88, ±10°
 0.76–0.79 at every distance from 450 to 1200 mm; JARED −5° 0.79–0.83, +5°
@@ -119,13 +127,18 @@ from steeply above (30°) or from closer than about 500 mm.
 | Reference view | VOGLER P / R / IoU | JARED P / R / IoU | Why it is reported |
 |---|---|---|---|
 | Design eye (700 mm, 15°) | 1.000 / 0.941 / 0.940 | 1.000 / 0.935 / 0.934 | the verdict |
-| Orthographic, 15° elevation | 0.993 / 0.879 / 0.873 | 0.976 / 0.870 / 0.852 | required reference; channels are aimed at a real eye, so an eye at infinity sees them slightly off-axis at the ends |
-| Orthographic, 0° elevation | 0.981 / 0.830 / 0.817 | 0.954 / 0.777 / 0.748 | required reference; combines infinity with a 15° elevation error — not a condition a viewer can be in |
+| Orthographic, 15° elevation | 0.993 / 0.881 / 0.876 | 0.976 / 0.900 / 0.881 | required reference; channels are aimed at a real eye, so an eye at infinity sees them slightly off-axis at the ends |
+| Orthographic, 0° elevation | 0.981 / 0.830 / 0.817 | 0.953 / 0.786 / 0.757 | required reference; combines infinity with a 15° elevation error — not a condition a viewer can be in |
 
-The orthographic 0° / 45° views are *not* the design condition and are worse,
-as the optics predict; they are listed so that nothing is hidden. JARED's
-worst single-letter recall is 0.695 in the 0°-elevation orthographic view
-(below the 0.75 target, which applies at the design eye, where it is 0.916).
+The orthographic 0° / 45° views are *not* the design condition and are worse:
+the channels are aimed at an eye 700 mm away, so parallel rays meet them up to
+8.5° (VOGLER) and 6.8° (JARED) off-axis at the ends of the plate; the 0° row
+adds a 15° error in eye height. They are listed so that nothing is hidden.
+These are cast with parallel rays (§2); the first release cast them from an
+eye 10⁶ mm away, which produced false hits and understated JARED (0.852 /
+0.748 instead of 0.881 / 0.757). JARED's worst single-letter recall is 0.707
+in the 0°-elevation orthographic view (below the 0.75 target, which applies at
+the design eye, where it is 0.916).
 
 Same-bandwidth versus continuous reference: the released design is not a
 sampled (louver) image — each letter is one opening — so its reference is the
@@ -142,7 +155,13 @@ light panel and dim uniform room ambient. No emissive surface near the part,
 no backdrop that belongs to the part, no light behind it, no recolouring, no
 text overlays in the scene. Exposure and tone curve are fixed for every
 picture. Camera, light and material never change in the turntable; only the
-part turns.
+part turns. Two details, so that nobody has to find them in the code: the
+desk, wall and light stay fixed to the camera while the part turns, so the
+turntable is the part turning, not exactly a viewer walking round it (the wall
+behind would then change; what the part itself shows does not); and the render
+camera aims 22 mm above the desk, 4.5 mm below the letters' centre used by the
+ray verification, which tilts its line of sight by 0.4°. The turntable's
+caption strip lies below the scene, never over the part.
 
 | Picture(s) in `output/slim/renders/` | Shows |
 |---|---|
@@ -189,7 +208,8 @@ material and is not worked around.
 | Dimensions (exact, from edges) | 203.20 × 26.00 × 47.00 mm |
 | Print STL = design STL rotated, not scaled | same triangle count, same sorted edge lengths (`test_print_stl_is_the_same_solid_lying_on_its_back`) |
 | Structure, stability, printability | RESULTS §7, [FINAL_REPORT.md](FINAL_REPORT.md) §3 |
-| Slicer (PrusaSlicer 2.7.2, generic profile) | RESULTS §9: no support generated; no plastic placed in any opening on the 11 checked layers; at most 2.5 mm² (nameplate) / 0.9 mm² (coupon) of thin feature per layer left without plastic; outline covered ≥ 99.6 % |
+| Slicer (PrusaSlicer 2.7.2, generic profile, supports off) | RESULTS §9: on the 11 audited layers (of 130) no extrusion lies more than 0.2 mm inside any opening; at most 2.5 mm² (nameplate) / 0.75 mm² (coupon) of thin feature per layer left without plastic; outline covered ≥ 99.6 %; the slicer marks 36 mm of perimeter as printed over air. Because supports were off, the slicer could not have added any — that is a setting, not a result |
+| Supports | Must be off. Overhang profile from the triangles (RESULTS §7): 2 379 mm² of downward-facing wall at 45°–50° from the build direction, 134 mm² at 50°–55°, 19 mm² at 55°–60°, about 8 mm² steeper (mostly the identifier pockets). With supports switched on, PrusaSlicer would add 7.6 cm³ of support inside the letter channels (RESULTS §9) — impossible to remove. Whether the 50°–60° walls print cleanly is tested only by the coupon (row 4) |
 | Automated tests | 52 pass (`python -m pytest`): frame and handedness (7), slice model against the closed forms (26), cutter rules on the release design (13), exported files (6) |
 
 ## 7. What has NOT been validated

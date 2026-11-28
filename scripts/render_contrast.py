@@ -5,7 +5,8 @@ For the pictures rendered against the four surroundings (off-white, light
 grey, mid grey, dark) this measures, in linear light, the mean luminance of
 
   letters  the word's openings as seen from that view (blades excluded,
-           1 px inside the outline), i.e. the surroundings seen through
+           0.6 mm inside the outline, so the value is that of a fully open
+           part of a letter), i.e. the surroundings seen through
   face     the black front face in the letter band, away from every opening
 
 and reports their ratio and Michelson contrast.  The masks are the word

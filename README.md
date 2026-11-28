@@ -29,12 +29,12 @@ in the reports.
 | Letter span | VOGLER 196.0 mm (3.6 mm margins) |
 | Simulated at the design eye (700 mm, 15° up) | VOGLER IoU 0.940, JARED IoU 0.934, precision 1.000 for both |
 | View zones (≥ 85 % of the letter area) | VOGLER −6° … +8°, JARED 41° … 48° |
-| Print | one piece, flat on its back, no supports, no brim; ≈ 5 h 15 min / 53 g on a generic profile |
+| Print | one piece, flat on its back, supports off, no brim; ≈ 5 h 15 min / 53 g on a generic profile |
 
 ### Start here
 
 1. **[docs/slim/FINAL_REPORT.md](docs/slim/FINAL_REPORT.md)** — what it is, dimensions, performance, limits.
-2. **Print the coupon first:** `output/slim/stl/coupon_C1_print.stl` — [calibration/slim/README.md](calibration/slim/README.md).
+2. **Print the coupon first:** `output/slim/stl/coupon_C2_print.stl` — [calibration/slim/README.md](calibration/slim/README.md).
 3. [docs/slim/PRINT_GUIDE.md](docs/slim/PRINT_GUIDE.md) — orientation and slicer settings.
 4. [docs/slim/PHYSICAL_TEST.md](docs/slim/PHYSICAL_TEST.md) — what to check and photograph.
 5. Then `output/slim/stl/nameplate_JV-S1_print.stl`.

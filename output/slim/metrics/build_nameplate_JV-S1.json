@@ -1,5 +1,5 @@
 {
- "seconds": 171.7,
+ "seconds": 141.7,
  "valid": true,
  "n_solids_before_drop": 7,
  "loose_solids_mm3": [
@@ -43,7 +43,7 @@
     "mesh_volume": 106650.95872974885
    },
    "retries": [],
-   "seconds": 1.37
+   "seconds": 1.11
   },
   {
    "step": "cut",
@@ -59,7 +59,7 @@
     "mesh_volume": 100788.67735515708
    },
    "retries": [],
-   "seconds": 3.12
+   "seconds": 2.57
   },
   {
    "step": "cut",
@@ -75,7 +75,7 @@
     "mesh_volume": 94433.44697191137
    },
    "retries": [],
-   "seconds": 5.76
+   "seconds": 4.71
   },
   {
    "step": "cut",
@@ -91,7 +91,7 @@
     "mesh_volume": 90865.83043348293
    },
    "retries": [],
-   "seconds": 4.47
+   "seconds": 4.03
   },
   {
    "step": "cut",
@@ -107,7 +107,7 @@
     "mesh_volume": 84729.97821849021
    },
    "retries": [],
-   "seconds": 8.14
+   "seconds": 6.97
   },
   {
    "step": "cut",
@@ -123,7 +123,7 @@
     "mesh_volume": 78550.80280536234
    },
    "retries": [],
-   "seconds": 8.88
+   "seconds": 7.51
   },
   {
    "step": "cut",
@@ -139,7 +139,7 @@
     "mesh_volume": 76221.22507650878
    },
    "retries": [],
-   "seconds": 18.75
+   "seconds": 14.73
   },
   {
    "step": "cut",
@@ -155,7 +155,7 @@
     "mesh_volume": 73402.05866944215
    },
    "retries": [],
-   "seconds": 22.56
+   "seconds": 17.46
   },
   {
    "step": "cut",
@@ -171,7 +171,7 @@
     "mesh_volume": 70373.56396804635
    },
    "retries": [],
-   "seconds": 26.67
+   "seconds": 22.22
   },
   {
    "step": "cut",
@@ -187,7 +187,7 @@
     "mesh_volume": 66869.18335212678
    },
    "retries": [],
-   "seconds": 32.38
+   "seconds": 26.99
   },
   {
    "step": "cut",
@@ -203,7 +203,7 @@
     "mesh_volume": 62972.49151854056
    },
    "retries": [],
-   "seconds": 31.4
+   "seconds": 26.23
   },
   {
    "step": "final",
@@ -237,11 +237,12 @@
   18.38502317076111
  ],
  "support_polygon_y_mm": [
-  -15.6,
-  10.4
+  -15.600000100000024,
+  10.000000100000026
  ],
- "tip_angle_forward_deg": 44.697817700552584,
- "tip_angle_backward_deg": 23.01032381187267,
+ "support_polygon_note": "y range of the faces lying on the desk plane, taken from the solid (bottom-edge chamfers included)",
+ "tip_angle_forward_deg": 44.69781785801811,
+ "tip_angle_backward_deg": 21.946016300319673,
  "mass_solid_g": 78.08420580505583,
  "model_agreement": {
   "points": 800,
@@ -257,8 +258,8 @@
   },
   "step": {
    "path": "/home/user/Nameplate/output/slim/step/nameplate_JV-S1.step",
-   "sha256": "ef6b63ca46221e91169956aa54268df92dd372ff152427a4c964b5d73b90ec87",
-   "bytes": 21805504
+   "sha256": "66396c969b09a57075fe02cfa9ac05f3173610b25b4e1190818115d1db0d98d3",
+   "bytes": 21805454
   },
   "stl_print": {
    "path": "/home/user/Nameplate/output/slim/stl/nameplate_JV-S1_print.stl",
@@ -330,6 +331,6 @@
   "front": 22,
   "side": 19
  },
- "total_seconds": 292.8,
+ "total_seconds": 346.9,
  "info": {}
 }
