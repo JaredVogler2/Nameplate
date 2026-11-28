@@ -123,7 +123,8 @@ Design eye: 700 mm from the plate centre, 15° above the horizontal.
 | JARED | 45° | 41° … 48° | 34° … 52° |
 
 - Distance: 450–1200 mm changes little (VOGLER IoU 0.91–0.94, JARED 0.88–0.93
-  at 15° eye height). Best 600–900 mm.
+  at 15° eye height); across a room, at 2–3 m, both still score 0.86–0.90.
+  Best 600–900 mm.
 - Eye height: VOGLER holds IoU ≥ 0.84 from 0° to 30°. JARED holds ≥ 0.80 from
   5° to 25° at 600 mm and beyond; from desk level (0°) or steeply above (30°)
   it drops to about 0.75.

@@ -246,26 +246,34 @@ JARED at +45 deg:
 
 ### 5.3 Tolerance to viewer position and wall error (model)
 
-Every opening grown (walls recede, under-extrusion) or shrunk (over-extrusion) uniformly; recall = share of the letter area that is lit. 18 eye points per word: design eye, +/-5 and +/-10 deg azimuth, +/-8 deg elevation, 450 / 1000 / 1200 mm. Growing an opening also widens the letter outline itself, which is counted as false-bright: that is the main reason precision falls with growth.
+Every opening grown (walls recede, under-extrusion) or shrunk (over-extrusion) uniformly, or every solid feature narrower than 0.5 / 0.7 mm removed from each print layer (knife edges a 0.4 mm nozzle cannot print); recall = share of the letter area that is lit. 18 eye points per word: design eye, +/-5 and +/-10 deg azimuth, +/-8 deg elevation, 450 / 1000 / 1200 mm. Growing an opening also widens the letter outline itself, which is counted as false-bright: that is the main reason precision falls with growth.
 
-| design | openings grown mm | word | precision / recall at the design eye | recall at +/-5 deg | at +/-10 deg | at +/-8 deg elevation | at 450 mm | at 1200 mm | mean recall | mean / min precision |
-|---|---:|---|---|---:|---:|---:|---:|---:|---:|---|
-| release (10.4 mm, blades 22 / 19) | +0.0 | VOGLER | 0.998 / 0.948 | 0.895 | 0.821 | 0.924 | 0.933 | 0.930 | 0.876 | 0.974 / 0.938 |
-| release (10.4 mm, blades 22 / 19) | +0.0 | JARED | 0.999 / 0.946 | 0.832 | 0.660 | 0.884 | 0.905 | 0.935 | 0.788 | 0.946 / 0.867 |
-| release (10.4 mm, blades 22 / 19) | +0.1 | VOGLER | 0.971 / 0.962 | 0.913 | 0.842 | 0.939 | 0.948 | 0.947 | 0.895 | 0.949 / 0.916 |
-| release (10.4 mm, blades 22 / 19) | +0.1 | JARED | 0.972 / 0.959 | 0.850 | 0.681 | 0.900 | 0.921 | 0.948 | 0.806 | 0.921 / 0.843 |
-| release (10.4 mm, blades 22 / 19) | +0.2 | VOGLER | 0.940 / 0.972 | 0.930 | 0.863 | 0.952 | 0.961 | 0.961 | 0.912 | 0.924 / 0.892 |
-| release (10.4 mm, blades 22 / 19) | +0.2 | JARED | 0.941 / 0.966 | 0.868 | 0.708 | 0.913 | 0.935 | 0.958 | 0.825 | 0.893 / 0.818 |
-| release (10.4 mm, blades 22 / 19) | -0.1 | VOGLER | 1.000 / 0.908 | 0.860 | 0.786 | 0.887 | 0.898 | 0.892 | 0.841 | 0.979 / 0.945 |
-| release (10.4 mm, blades 22 / 19) | -0.1 | JARED | 1.000 / 0.909 | 0.802 | 0.630 | 0.851 | 0.870 | 0.904 | 0.757 | 0.953 / 0.881 |
-| 12 mm plate (12 mm, blades 21 / 19) | +0.0 | VOGLER | 0.998 / 0.948 | 0.887 | 0.803 | 0.921 | 0.931 | 0.928 | 0.866 | 0.973 / 0.931 |
-| 12 mm plate (12 mm, blades 21 / 19) | +0.0 | JARED | 0.998 / 0.943 | 0.812 | 0.616 | 0.866 | 0.897 | 0.933 | 0.760 | 0.941 / 0.867 |
-| 12 mm plate (12 mm, blades 21 / 19) | +0.1 | VOGLER | 0.971 / 0.963 | 0.905 | 0.825 | 0.937 | 0.946 | 0.945 | 0.885 | 0.948 / 0.910 |
-| 12 mm plate (12 mm, blades 21 / 19) | +0.1 | JARED | 0.974 / 0.958 | 0.830 | 0.638 | 0.883 | 0.915 | 0.946 | 0.779 | 0.918 / 0.846 |
-| 12 mm plate (12 mm, blades 21 / 19) | +0.2 | VOGLER | 0.941 / 0.973 | 0.921 | 0.844 | 0.949 | 0.959 | 0.959 | 0.902 | 0.923 / 0.889 |
-| 12 mm plate (12 mm, blades 21 / 19) | +0.2 | JARED | 0.943 / 0.966 | 0.848 | 0.666 | 0.897 | 0.930 | 0.957 | 0.799 | 0.891 / 0.825 |
-| 12 mm plate (12 mm, blades 21 / 19) | -0.1 | VOGLER | 1.000 / 0.910 | 0.853 | 0.768 | 0.884 | 0.896 | 0.890 | 0.831 | 0.978 / 0.937 |
-| 12 mm plate (12 mm, blades 21 / 19) | -0.1 | JARED | 1.000 / 0.906 | 0.781 | 0.587 | 0.834 | 0.862 | 0.901 | 0.730 | 0.948 / 0.876 |
+| design | case | word | precision / recall at the design eye | recall at +/-5 deg | at +/-10 deg | at +/-8 deg elevation | at 450 mm | at 1200 mm | mean recall | mean / min precision |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| release (10.4 mm, blades 22 / 19) | openings +0.0 mm | VOGLER | 0.998 / 0.948 | 0.895 | 0.821 | 0.924 | 0.933 | 0.930 | 0.876 | 0.974 / 0.938 |
+| release (10.4 mm, blades 22 / 19) | openings +0.0 mm | JARED | 0.999 / 0.946 | 0.832 | 0.660 | 0.884 | 0.905 | 0.935 | 0.788 | 0.946 / 0.867 |
+| release (10.4 mm, blades 22 / 19) | openings +0.1 mm | VOGLER | 0.971 / 0.962 | 0.913 | 0.842 | 0.939 | 0.948 | 0.947 | 0.895 | 0.949 / 0.916 |
+| release (10.4 mm, blades 22 / 19) | openings +0.1 mm | JARED | 0.972 / 0.959 | 0.850 | 0.681 | 0.900 | 0.921 | 0.948 | 0.806 | 0.921 / 0.843 |
+| release (10.4 mm, blades 22 / 19) | openings +0.2 mm | VOGLER | 0.940 / 0.972 | 0.930 | 0.863 | 0.952 | 0.961 | 0.961 | 0.912 | 0.924 / 0.892 |
+| release (10.4 mm, blades 22 / 19) | openings +0.2 mm | JARED | 0.941 / 0.966 | 0.868 | 0.708 | 0.913 | 0.935 | 0.958 | 0.825 | 0.893 / 0.818 |
+| release (10.4 mm, blades 22 / 19) | openings -0.1 mm | VOGLER | 1.000 / 0.908 | 0.860 | 0.786 | 0.887 | 0.898 | 0.892 | 0.841 | 0.979 / 0.945 |
+| release (10.4 mm, blades 22 / 19) | openings -0.1 mm | JARED | 1.000 / 0.909 | 0.802 | 0.630 | 0.851 | 0.870 | 0.904 | 0.757 | 0.953 / 0.881 |
+| release (10.4 mm, blades 22 / 19) | solid < 0.5 mm removed (73 mm3) | VOGLER | 0.997 / 0.948 | 0.897 | 0.825 | 0.925 | 0.934 | 0.930 | 0.879 | 0.972 / 0.938 |
+| release (10.4 mm, blades 22 / 19) | solid < 0.5 mm removed (73 mm3) | JARED | 0.998 / 0.946 | 0.835 | 0.666 | 0.885 | 0.905 | 0.936 | 0.791 | 0.943 / 0.867 |
+| release (10.4 mm, blades 22 / 19) | solid < 0.7 mm removed (121 mm3) | VOGLER | 0.997 / 0.948 | 0.898 | 0.826 | 0.925 | 0.935 | 0.931 | 0.880 | 0.972 / 0.937 |
+| release (10.4 mm, blades 22 / 19) | solid < 0.7 mm removed (121 mm3) | JARED | 0.996 / 0.947 | 0.837 | 0.668 | 0.886 | 0.906 | 0.937 | 0.793 | 0.941 / 0.866 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings +0.0 mm | VOGLER | 0.998 / 0.948 | 0.887 | 0.803 | 0.921 | 0.931 | 0.928 | 0.866 | 0.973 / 0.931 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings +0.0 mm | JARED | 0.998 / 0.943 | 0.812 | 0.616 | 0.866 | 0.897 | 0.933 | 0.760 | 0.941 / 0.867 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings +0.1 mm | VOGLER | 0.971 / 0.963 | 0.905 | 0.825 | 0.937 | 0.946 | 0.945 | 0.885 | 0.948 / 0.910 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings +0.1 mm | JARED | 0.974 / 0.958 | 0.830 | 0.638 | 0.883 | 0.915 | 0.946 | 0.779 | 0.918 / 0.846 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings +0.2 mm | VOGLER | 0.941 / 0.973 | 0.921 | 0.844 | 0.949 | 0.959 | 0.959 | 0.902 | 0.923 / 0.889 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings +0.2 mm | JARED | 0.943 / 0.966 | 0.848 | 0.666 | 0.897 | 0.930 | 0.957 | 0.799 | 0.891 / 0.825 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings -0.1 mm | VOGLER | 1.000 / 0.910 | 0.853 | 0.768 | 0.884 | 0.896 | 0.890 | 0.831 | 0.978 / 0.937 |
+| 12 mm plate (12 mm, blades 21 / 19) | openings -0.1 mm | JARED | 1.000 / 0.906 | 0.781 | 0.587 | 0.834 | 0.862 | 0.901 | 0.730 | 0.948 / 0.876 |
+| 12 mm plate (12 mm, blades 21 / 19) | solid < 0.5 mm removed (71 mm3) | VOGLER | 0.997 / 0.948 | 0.889 | 0.806 | 0.922 | 0.932 | 0.929 | 0.868 | 0.971 / 0.930 |
+| 12 mm plate (12 mm, blades 21 / 19) | solid < 0.5 mm removed (71 mm3) | JARED | 0.998 / 0.944 | 0.815 | 0.621 | 0.867 | 0.899 | 0.934 | 0.764 | 0.938 / 0.866 |
+| 12 mm plate (12 mm, blades 21 / 19) | solid < 0.7 mm removed (137 mm3) | VOGLER | 0.997 / 0.949 | 0.890 | 0.808 | 0.922 | 0.933 | 0.929 | 0.870 | 0.970 / 0.930 |
+| 12 mm plate (12 mm, blades 21 / 19) | solid < 0.7 mm removed (137 mm3) | JARED | 0.996 / 0.944 | 0.817 | 0.625 | 0.868 | 0.900 | 0.935 | 0.766 | 0.935 / 0.865 |
 
 ## 6. Coupon C1 (Stage 03, ray-cast on its exported STL)
 

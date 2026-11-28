@@ -95,6 +95,18 @@ Azimuth error combined with distance (IoU): VOGLER ±5° 0.86–0.88, ±10°
 0.76–0.79 at every distance from 450 to 1200 mm; JARED −5° 0.79–0.83, +5°
 0.76–0.80, −10° 0.65–0.68, +10° 0.50–0.57.
 
+Far viewers (someone across the room, eye 10°–20° up): at 2 m and 3 m VOGLER
+scores IoU 0.88–0.90 and JARED 0.86–0.90, precision ≥ 0.97 — the channels are
+aimed at 700 mm, but the sight lines change little beyond that.
+
+Print error (slice model, RESULTS §5.3): walls that come out 0.1 / 0.2 mm
+thinner than the CAD lower the precision at the design eye from 0.998 to about
+0.97 / 0.94 (mostly because the letter outlines themselves grow) and raise the
+recall; walls 0.1 mm thicker cost about 4 points of recall. The knife edges
+left where channels cross — solid that a 0.4 mm nozzle cannot print — do not
+matter: removing every feature narrower than 0.5 mm, or 0.7 mm, from each
+print layer changes precision and recall at the design eye by at most 0.003.
+
 ![heat maps](figures/stage05_heatmaps.png)
 
 Reading of these numbers: VOGLER is tolerant (IoU ≥ 0.84 over the whole tested

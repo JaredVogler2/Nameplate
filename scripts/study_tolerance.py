@@ -11,8 +11,10 @@ identical conditions:
                position of the grid study
 
 For each: openings grown by +0.1 / +0.2 mm (walls recede: under-extrusion) and
-shrunk by 0.1 mm (over-extrusion), scored at the design eye, at +/-5 and
-+/-10 deg azimuth, +/-8 deg elevation and at 450 / 1000 / 1200 mm.
+shrunk by 0.1 mm (over-extrusion); and every solid feature narrower than 0.5 or
+0.7 mm removed from each print layer (knife edges where channels cross, which a
+0.4 mm nozzle cannot print).  Scored at the design eye, at +/-5 and +/-10 deg
+azimuth, +/-8 deg elevation and at 450 / 1000 / 1200 mm.
 
 Writes output/slim/metrics/study_tolerance.json.  Deterministic, about 2 min.
 """
@@ -21,6 +23,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import cv2
 import numpy as np
 from scipy import ndimage
 
@@ -36,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "slim" / "metrics" / "study_tolerance.json"
 SAMPLES = [(a, e, 700.0) for a in (-10.0, -5.0, 0.0, 5.0, 10.0) for e in (-8.0, 0.0, 8.0)] + [(0.0, 0.0, 450.0), (0.0, 0.0, 1000.0), (0.0, 0.0, 1200.0)]
 GROW = (0.0, 0.1, 0.2, -0.1)  # mm by which every opening grows (negative: shrinks)
+SLIVER = (0.5, 0.7)  # mm: solid narrower than this is removed from every print layer (it would not print)
 
 
 def study(label: str, p) -> dict:
@@ -47,16 +51,31 @@ def study(label: str, p) -> dict:
     tg = targets(d, grid)
     se = ndimage.generate_binary_structure(2, 1)
     rows = []
-    for grow in GROW:
-        k = int(round(abs(grow) / grid.px))
+    cases = [("grow", g) for g in GROW] + [("sliver", t) for t in SLIVER]
+    for kind, val in cases:
         solid = st0.solid.copy()
-        if k:
-            for i, y in enumerate(st0.ys):
-                if 0.0 <= y <= p.depth:
-                    op = ndimage.binary_erosion if grow > 0 else ndimage.binary_dilation
-                    solid[i] = op(solid[i], se, iterations=k).astype(solid.dtype)
+        removed = 0.0
+        for i, y in enumerate(st0.ys):
+            if not (0.0 <= y <= p.depth):
+                continue
+            if kind == "grow" and val:
+                k = int(round(abs(val) / grid.px))
+                op = ndimage.binary_erosion if val > 0 else ndimage.binary_dilation
+                solid[i] = op(solid[i], se, iterations=k).astype(solid.dtype)
+            elif kind == "sliver":
+                # each slice is one print layer (the part prints lying on its back); a disc of the given
+                # diameter removes every solid feature narrower than it - and rounds sharp corners
+                k = int(round(val / grid.px)) | 1
+                ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+                opened = cv2.morphologyEx(solid[i].astype(np.uint8), cv2.MORPH_OPEN, ker)
+                removed += float(np.count_nonzero(solid[i] & ~opened.astype(bool)))
+                solid[i] = opened.astype(solid.dtype)
         st = Stack(grid, st0.ys, solid, st0.body)
-        rec = {"openings_grown_mm": grow}
+        grow = val if kind == "grow" else 0.0
+        rec = {"openings_grown_mm": grow, "slivers_removed_under_mm": val if kind == "sliver" else None}
+        if kind == "sliver":
+            dy = float(np.median(np.diff(st0.ys)))
+            rec["removed_volume_mm3"] = removed * grid.px * grid.px * dy
         for word, eye0 in (("front", p.eye_front()), ("side", p.eye_side())):
             r = {}
             for daz, d_el, dist in SAMPLES:
@@ -75,7 +94,7 @@ def study(label: str, p) -> dict:
                 "min_precision": float(min(v[0] for v in r.values())),
             }
         rows.append(rec)
-        print(label, "grow %+.1f" % grow, {w: {k: round(v, 3) for k, v in rec[w].items()} for w in ("front", "side")}, flush=True)
+        print(label, kind, val, {w: {k: round(v, 3) for k, v in rec[w].items()} for w in ("front", "side")}, rec.get("removed_volume_mm3"), flush=True)
     return {"design": label, "depth_mm": p.depth, "blades": [len(d.fins_front), len(d.fins_side)], "eye_points_per_word": len(SAMPLES), "cases": rows}
 
 

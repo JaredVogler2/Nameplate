@@ -179,16 +179,21 @@ def main():
     tol = load("study_tolerance.json")
     if tol:
         w("### 5.3 Tolerance to viewer position and wall error (model)\n")
-        w("Every opening grown (walls recede, under-extrusion) or shrunk (over-extrusion) uniformly; recall = share of the letter area that is lit. "
+        w("Every opening grown (walls recede, under-extrusion) or shrunk (over-extrusion) uniformly, or every solid feature narrower than 0.5 / 0.7 mm "
+          "removed from each print layer (knife edges a 0.4 mm nozzle cannot print); recall = share of the letter area that is lit. "
           f"{tol[0]['eye_points_per_word']} eye points per word: design eye, +/-5 and +/-10 deg azimuth, +/-8 deg elevation, 450 / 1000 / 1200 mm. "
           "Growing an opening also widens the letter outline itself, which is counted as false-bright: that is the main reason precision falls with growth.\n")
-        w("| design | openings grown mm | word | precision / recall at the design eye | recall at +/-5 deg | at +/-10 deg | at +/-8 deg elevation | at 450 mm | at 1200 mm | mean recall | mean / min precision |")
-        w("|---|---:|---|---|---:|---:|---:|---:|---:|---:|---|")
+        w("| design | case | word | precision / recall at the design eye | recall at +/-5 deg | at +/-10 deg | at +/-8 deg elevation | at 450 mm | at 1200 mm | mean recall | mean / min precision |")
+        w("|---|---|---|---|---:|---:|---:|---:|---:|---:|---|")
         for t in tol:
             for c_ in t["cases"]:
+                if c_.get("slivers_removed_under_mm"):
+                    case = f"solid < {c_['slivers_removed_under_mm']:g} mm removed ({c_['removed_volume_mm3']:.0f} mm3)"
+                else:
+                    case = f"openings {c_['openings_grown_mm']:+.1f} mm"
                 for word, title in (("front", "VOGLER"), ("side", "JARED")):
                     r = c_[word]
-                    w(f"| {t['design']} ({t['depth_mm']:g} mm, blades {t['blades'][0]} / {t['blades'][1]}) | {c_['openings_grown_mm']:+.1f} | {title} | "
+                    w(f"| {t['design']} ({t['depth_mm']:g} mm, blades {t['blades'][0]} / {t['blades'][1]}) | {case} | {title} | "
                       f"{r['nominal_precision']:.3f} / {r['nominal_recall']:.3f} | {r['recall_az_5']:.3f} | {r['recall_az_10']:.3f} | {r['recall_el_8']:.3f} | "
                       f"{r['recall_450mm']:.3f} | {r['recall_1200mm']:.3f} | {r['mean_recall']:.3f} | {r['mean_precision']:.3f} / {r['min_precision']:.3f} |")
         w("")
