@@ -91,10 +91,28 @@ the acceptance of every opening scales with 1/depth, and the part weighs 146 cm�
 they close the long runs for the wrong viewer and they tie the counters to the
 body, at a cost of about 5 % of the letter area. Precision 0.998 / 0.999,
 recall 0.947 / 0.944, the widest zones of all candidates, one connected solid
-(0.2 mm³ of crumbs), printable on its back without supports. It is the only
-candidate that meets the Stage-05 targets, and it does so at the smallest
-depth. Its look — bold stencil letters crossed by hair lines in a solid black
-bar — is also the most deliberate of the five.
+(0.2 mm³ of crumbs), meant to print on its back without supports (the
+overhang question is discussed in DECISIONS D-11). It is the only candidate
+that meets the Stage-05 targets, and it does so at the smallest depth. Its
+look — bold stencil letters crossed by hair lines in a solid black bar — is
+also the most deliberate of the five.
+
+How C relates to the brief's inverse-visibility formulation: the mandatory
+free space is the union of both words' sight-line channels (every bright ray
+of either word must pass); a dark ray is in conflict when its whole path lies
+inside that free space, so no blocker can be placed without darkening a bright
+ray of the other word. That conflict set is exactly the plain cut's
+false-bright light: 11.4 % / 12.4 % of the letter area at 10 mm when every
+counter is imagined held in place (RESULTS §2), and 29 % of the lit area once
+the loose counters are removed as they would fall out of a print (C0 above). C
+resolves the conflicts by
+relaxing bright rays: the blades are the relaxed ray samples, placed by a
+constructive rule (every clear run shorter than the parallax walk, blades
+along the owner word's sight line, anchored in solid) rather than by a set
+cover or MILP; the residual conflict after blades and relief is 0.2 % / 0.1 %
+of the lit area. The reconstruction is not a voxel solution converted to CAD:
+the same cutter definitions drive the ray model and the CadQuery booleans, and
+the exported solid is checked against the model point by point.
 
 **D — relief only.** Black letters raised on a black bar: in the render the
 letter tops and the face differ by 1 % in luminance (0.0526 against 0.0516,
@@ -119,7 +137,8 @@ C is selected. How sensitive that is:
   (model, RESULTS §5.3).
 - **What would change the choice:** a requirement for a see-through, airy look
   would favour A with baffles; a requirement that the letters contain no hair
-  lines cannot be met at this depth by any candidate (C0 is the proof).
+  lines was not met at this depth by any candidate tried here: without blades
+  (C0) the long runs leak and the counters fall out.
 
 G1 (credible ray-based discrimination with real geometry, no rendering tricks)
 is met by C. The same conclusion is re-measured on the exported release mesh in

@@ -1,0 +1,273 @@
+{
+ "name": "coupon_C2",
+ "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+ "profile": {
+  "printer_technology": "FFF",
+  "bed_shape": "0x0,250x0,250x210,0x210",
+  "nozzle_diameter": "0.4",
+  "filament_diameter": "1.75",
+  "filament_density": "1.24",
+  "layer_height": "0.2",
+  "first_layer_height": "0.2",
+  "perimeters": "3",
+  "top_solid_layers": "5",
+  "bottom_solid_layers": "4",
+  "fill_density": "15%",
+  "fill_pattern": "gyroid",
+  "perimeter_generator": "arachne",
+  "support_material": "0",
+  "skirts": "0",
+  "brim_width": "0",
+  "elefant_foot_compensation": "0.15",
+  "temperature": "215",
+  "first_layer_temperature": "215",
+  "bed_temperature": "60",
+  "first_layer_bed_temperature": "60",
+  "perimeter_speed": "40",
+  "external_perimeter_speed": "25",
+  "small_perimeter_speed": "20",
+  "infill_speed": "60",
+  "solid_infill_speed": "50",
+  "top_solid_infill_speed": "30",
+  "bridge_speed": "30",
+  "travel_speed": "150",
+  "first_layer_speed": "20",
+  "retract_length": "0.8",
+  "retract_speed": "35",
+  "cooling": "1",
+  "fan_always_on": "1",
+  "min_fan_speed": "100",
+  "max_fan_speed": "100",
+  "bridge_fan_speed": "100",
+  "disable_fan_first_layers": "1",
+  "seam_position": "rear",
+  "top_fill_pattern": "monotoniclines",
+  "fill_angle": "0",
+  "avoid_crossing_perimeters": "1",
+  "use_relative_e_distances": "0",
+  "gcode_comments": "0",
+  "start_gcode": "G28\\nG92 E0",
+  "end_gcode": "M104 S0\\nM140 S0"
+ },
+ "run": {
+  "returncode": 0,
+  "command": "/usr/bin/prusa-slicer --export-gcode --load /home/user/Nameplate/output/slim/cache/generic_pla_0.4.ini --center 125.0,105.0 --output /home/user/Nameplate/output/slim/cache/coupon_C2.gcode /home/user/Nameplate/output/slim/stl/coupon_C2_print.stl"
+ },
+ "slicer_messages": "10 => Processing triangulated mesh\n20 => Generating perimeters\n30 => Preparing infill\n45 => Making infill\n65 => Searching support spots\n69 => Alert if supports needed\n89 => Calculating overhanging perimeters\n88 => Generating skirt and brim\n90 => Exporting G-code to /home/user/Nameplate/output/slim/cache/coupon_C2.gcode\nSlicing result exported to /home/user/Nameplate/output/slim/cache/coupon_C2.gcode",
+ "status": "sliced",
+ "audit": {
+  "layers": 130,
+  "layer_heights_checked": [
+   {
+    "z_print_mm": 0.2,
+    "model_area_mm2": 1755.6075,
+    "laid_area_mm2": 1665.125,
+    "thin_feature_area_mm2": 148.84,
+    "missing_mm2": 0.7475,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.005022171459285138,
+    "outline_covered_fraction": 0.9963031651829871
+   },
+   {
+    "z_print_mm": 1.0,
+    "model_area_mm2": 1834.3100000000004,
+    "laid_area_mm2": 1111.7150000000001,
+    "thin_feature_area_mm2": 148.125,
+    "missing_mm2": 0.6025,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.004067510548523207,
+    "outline_covered_fraction": 0.9970704786910753
+   },
+   {
+    "z_print_mm": 2.0,
+    "model_area_mm2": 1867.3600000000004,
+    "laid_area_mm2": 1095.0650000000003,
+    "thin_feature_area_mm2": 152.79500000000002,
+    "missing_mm2": 0.5425000000000001,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.0035505088517294413,
+    "outline_covered_fraction": 0.9973997651400772
+   },
+   {
+    "z_print_mm": 4.0,
+    "model_area_mm2": 1881.2375000000002,
+    "laid_area_mm2": 1109.72,
+    "thin_feature_area_mm2": 132.6875,
+    "missing_mm2": 0.7375,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.005558172397550636,
+    "outline_covered_fraction": 0.9963774789709584
+   },
+   {
+    "z_print_mm": 6.0,
+    "model_area_mm2": 1904.8575,
+    "laid_area_mm2": 1138.3700000000001,
+    "thin_feature_area_mm2": 129.88500000000002,
+    "missing_mm2": 0.5475000000000001,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.004215267351888209,
+    "outline_covered_fraction": 0.9973151235778737
+   },
+   {
+    "z_print_mm": 8.0,
+    "model_area_mm2": 1936.4775000000002,
+    "laid_area_mm2": 1170.0300000000002,
+    "thin_feature_area_mm2": 126.47250000000003,
+    "missing_mm2": 0.385,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.0030441400304414,
+    "outline_covered_fraction": 0.9981180266164807
+   },
+   {
+    "z_print_mm": 9.4,
+    "model_area_mm2": 1957.9750000000001,
+    "laid_area_mm2": 1269.8200000000002,
+    "thin_feature_area_mm2": 121.73250000000002,
+    "missing_mm2": 0.2575,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.002115293779393342,
+    "outline_covered_fraction": 0.9987484963730696
+   },
+   {
+    "z_print_mm": 10.2,
+    "model_area_mm2": 1897.7100000000003,
+    "laid_area_mm2": 1781.9125000000001,
+    "thin_feature_area_mm2": 119.23750000000001,
+    "missing_mm2": 0.135,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.0011321941503302233,
+    "outline_covered_fraction": 0.9993531772174642
+   },
+   {
+    "z_print_mm": 10.4,
+    "model_area_mm2": 1871.6425,
+    "laid_area_mm2": 1754.2675,
+    "thin_feature_area_mm2": 121.2925,
+    "missing_mm2": 0.13250000000000003,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.0010924006018508976,
+    "outline_covered_fraction": 0.999364493153313
+   },
+   {
+    "z_print_mm": 12.4,
+    "model_area_mm2": 344.37750000000005,
+    "laid_area_mm2": 230.08000000000004,
+    "thin_feature_area_mm2": 1.3600000000000003,
+    "missing_mm2": 0.0,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.0,
+    "outline_covered_fraction": 1.0
+   },
+   {
+    "z_print_mm": 25.6,
+    "model_area_mm2": 136.51000000000002,
+    "laid_area_mm2": 139.7375,
+    "thin_feature_area_mm2": 136.51000000000002,
+    "missing_mm2": 0.0,
+    "excess_mm2": 0.0,
+    "missing_fraction_of_thin": 0.0,
+    "outline_covered_fraction": 1.0
+   }
+  ],
+  "extrusion_length_by_type_mm": {
+   "Bridge infill": 2085.8,
+   "External perimeter": 45871.6,
+   "Internal infill": 28848.2,
+   "Overhang perimeter": 14.7,
+   "Perimeter": 77195.4,
+   "Solid infill": 27896.0,
+   "Top solid infill": 2543.1
+  },
+  "support_material_used": false,
+  "slicer_footer": {
+   "filament used [mm]": "6283.85",
+   "filament used [cm3]": "15.11",
+   "filament used [g]": "18.74",
+   "total filament used [g]": "18.74",
+   "estimated printing time (normal mode)": "1h 55m 58s",
+   "estimated first layer printing time (normal mode)": "4m 18s"
+  },
+  "worst_missing_mm2": 0.7475,
+  "worst_excess_mm2": 0.0,
+  "min_outline_covered_fraction": 0.9963031651829871,
+  "definitions": {
+   "missing": "model features narrower than 2.4 mm with no extrusion within 0.2 mm (a dropped thin wall or blade)",
+   "excess": "extrusion more than 0.2 mm outside the model section (plastic in an opening)",
+   "outline_covered_fraction": "share of a 0.3 mm band inside the section outline that has extrusion within tol"
+  },
+  "overhang_perimeter_mm": 14.698000000000008,
+  "external_perimeter_mm": 45871.61935555725
+ },
+ "support_whatif": {
+  "profile_changes": {
+   "support_material": "1",
+   "support_material_auto": "1"
+  },
+  "runs": [
+   {
+    "threshold_deg": 0,
+    "meaning": "PrusaSlicer automatic detection",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 0.8090967508901061,
+     "Support material": 1.8227715286150066
+    },
+    "support_cm3": 2.6318682795051127,
+    "support_cm3_in_plate_layers": 2.3959925565377787,
+    "support_cm3_above_plate": 0.23587572296732948,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   },
+   {
+    "threshold_deg": 45,
+    "meaning": "support where a surface leans more than 45 deg from the build direction",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 1.1516935077641246,
+     "Support material": 2.242689246345942
+    },
+    "support_cm3": 3.394382754110066,
+    "support_cm3_in_plate_layers": 3.158507031142747,
+    "support_cm3_above_plate": 0.23587572296732948,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   },
+   {
+    "threshold_deg": 40,
+    "meaning": "support where a surface leans more than 50 deg from the build direction",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 0.8022021066055327,
+     "Support material": 1.807331759675781
+    },
+    "support_cm3": 2.6095338662813137,
+    "support_cm3_in_plate_layers": 2.3736581433139774,
+    "support_cm3_above_plate": 0.23587572296732948,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   },
+   {
+    "threshold_deg": 35,
+    "meaning": "support where a surface leans more than 55 deg from the build direction",
+    "returncode": 0,
+    "support_cm3_by_type": {
+     "Support material interface": 0.6699214410611427,
+     "Support material": 1.26496123787925
+    },
+    "support_cm3": 1.9348826789403928,
+    "support_cm3_in_plate_layers": 1.7084573325143333,
+    "support_cm3_above_plate": 0.22642534642604573,
+    "support_layer_z_range_mm": [
+     0.2,
+     20.6
+    ]
+   }
+  ]
+ }
+}

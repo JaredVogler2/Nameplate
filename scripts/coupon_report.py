@@ -2,7 +2,7 @@
 """Stage 03 - coupon evidence: ray results on its exported mesh, renders, dimensioned drawing.
 
 Run after  python scripts/build_release.py --coupon
-Writes output/slim/metrics/coupon_C1.json, calibration/slim/*.png
+Writes output/slim/metrics/coupon_<rev>.json, calibration/slim/*.png
 """
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ import numpy as np
 from matplotlib.patches import PathPatch, Polygon as MplPoly, Rectangle
 from matplotlib.path import Path as MPath
 from PIL import Image
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 from nameplate_slim import render as R
 from nameplate_slim import verify
@@ -30,7 +32,9 @@ from nameplate_slim.typography import iter_polygons
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "slim"
 CAL = ROOT / "calibration" / "slim"
-NAME = "coupon_C1"
+from nameplate_slim.config import COUPON_REVISION  # noqa: E402
+
+NAME = f"coupon_{COUPON_REVISION}"
 CAM = dict(width=900, height=720, mm_per_px=0.1)
 EDGE = 1.0  # mm: scored area = front face minus this margin at the ends and the top (edge chamfers are 0.8 mm)
 
@@ -48,6 +52,8 @@ def main():
 
     from nameplate_slim.fins import fins_shape
 
+    # row 4 is a print test aimed at no viewer: its cells (plus 1 mm) are left out of the scored area
+    row4_zone = unary_union(info["ladder"]["row4"]).buffer(1.0)
     refs = {
         "front": (design.layout.front.shape, info["ladder_front"], design.fins_front, design.layout.side.shape, "R"),
         "side": (design.layout.side.shape, info["ladder_side"], design.fins_side, design.layout.front.shape, "A"),
@@ -63,6 +69,7 @@ def main():
                 # the flat front face inside its 0.8 mm edge chamfers (from 45 deg the chamfered far end
                 # shows a sliver of background that is silhouette, not an opening)
                 face = verify.plane_rect(cam, -p.length / 2 + EDGE, p.length / 2 - EDGE, 0.0, p.height - EDGE)
+                face = face * (1.0 - np.clip(verify.project_shape(cam, row4_zone), 0.0, 1.0))
                 c = verify.soft_confusion(seen * face, verify.project_shape(cam, full))
                 cs = verify.soft_confusion(seen * face, verify.project_shape(cam, stencil))
                 lt = verify.project_shape(cam, letter)
@@ -73,12 +80,13 @@ def main():
                     "letter_recall": float(np.minimum(seen, lt).sum() / max(lt.sum(), 1e-9)),
                     "other_word_leak": float((np.minimum(seen, oo) * face).sum() / max((oo * face).sum(), 1e-9)),
                 })
-    # ladder: clear fraction of every slot from the front and from 45 deg
-    for name, cells, expect in (("row1_front_slots", info["ladder_front"][:4], "front"),
-                                ("row3_front_bar_segments", info["ladder_front"][4:], "front"),
-                                ("row2_side_slots", info["ladder_side"], "side")):
+    # ladder: clear fraction of every slot from the front and from 45 deg (rays through the exported mesh)
+    lad = info["ladder"]
+    leans = sorted(info["row4_overhang"]["lean_deg"])
+    for name, cells, expect in (("row1_front_slots", lad["row1"], "front"), ("row3_front_bar_cells", lad["row3"], "front"),
+                                ("row2_side_slots", lad["row2"], "side"), ("row4_overhang_slots", lad["row4"], "neither (print test)")):
         rows = []
-        for cell in cells:
+        for i, cell in enumerate(cells):
             vals = {}
             for view, az in (("front", 0.0), ("side", 45.0)):
                 cam = Camera.looking_at(Eye(az * DEG, el * DEG, 700.0), p.ref, **CAM)
@@ -86,9 +94,28 @@ def main():
                 m = verify.project_shape(cam, cell)
                 vals[view] = float((seen * m).sum() / max(m.sum(), 1e-9))
             b = cell.bounds
-            rows.append({"x0": b[0], "width_on_plate_mm": b[2] - b[0], "clear_from_front": vals["front"], "clear_from_45deg": vals["side"],
-                         "expected_open_from": expect})
+            row = {"x0": b[0], "width_on_plate_mm": b[2] - b[0], "clear_from_front": vals["front"], "clear_from_45deg": vals["side"],
+                   "expected_open_from": expect}
+            tool = [t for t in design.tools if t.glyph.startswith("ladder") and Polygon(t.front).buffer(1e-6).contains(cell.centroid)]
+            if tool:
+                back = Polygon(tool[0].section(p.depth))
+                row["width_at_back_face_mm"] = float(back.bounds[2] - back.bounds[0])
+                row["x0_at_back_face_mm"] = float(back.bounds[0])
+            if name == "row4_overhang_slots":
+                row["lean_from_build_direction_deg"] = leans[i]
+            rows.append(row)
         rep["ladder"][name] = rows
+    # walls between the row-1 slots, front and back face
+    t1 = sorted([t for t in design.tools if t.glyph == "ladder1"], key=lambda t: t.front[:, 0].min())
+    rep["ladder"]["row1_walls"] = [{"front_mm": float(b.front[:, 0].min() - a.front[:, 0].max()),
+                                    "back_mm": float(b.section(p.depth)[:, 0].min() - a.section(p.depth)[:, 0].max())} for a, b in zip(t1[:-1], t1[1:])]
+    rep["row4_layout"] = info["row4_layout"]
+    # exact overhang profile of the coupon in its print orientation, next to the nameplate's
+    import trimesh
+
+    from nameplate_slim.structure import overhang_profile
+
+    rep["overhang_profile_print"] = overhang_profile(trimesh.load(OUT / "stl" / f"{NAME}_print.stl", force="mesh"))
     # pictures: binary ray-cast views and path-traced renders
     ply = R.to_ply(OUT / "stl" / f"{NAME}_design.stl", OUT / "cache" / f"{NAME}.ply")
     for tag, az in (("front_0deg", 0.0), ("right_45deg", 45.0), ("between_22deg", 22.5)):
@@ -103,7 +130,11 @@ def main():
         if v["dist"] == 700.0:
             print(f"{v['letter']} az {v['az']:5.1f}: P {v['precision']:.3f} R {v['recall']:.3f} IoU {v['iou']:.3f} stencil IoU {v['iou_stencil']:.3f} other leak {v['other_word_leak']:.3f}")
     for k, rows in rep["ladder"].items():
-        print(k, [(round(r["width_on_plate_mm"], 2), round(r["clear_from_front"], 2), round(r["clear_from_45deg"], 2)) for r in rows])
+        if k == "row1_walls":
+            print(k, [(round(r["front_mm"], 2), round(r["back_mm"], 2)) for r in rows])
+            continue
+        print(k, [(round(r["width_on_plate_mm"], 2), round(r.get("width_at_back_face_mm", float("nan")), 2), round(r["clear_from_front"], 2), round(r["clear_from_45deg"], 2)) for r in rows])
+    print("overhang profile (mm2 leaning more than):", {k: round(v, 1) for k, v in rep["overhang_profile_print"]["area_mm2_leaning_more_than"].items()})
 
 
 def _patch(ax, shape, **kw):
@@ -135,25 +166,33 @@ def drawing(design, info, path):
 
     front_open = unary_union([__import__("shapely").geometry.Polygon(t.front) for t in design.tools if t.family == "front"])
     side_open = unary_union([__import__("shapely").geometry.Polygon(t.front) for t in design.tools if t.family == "side"])
+    row4_open = unary_union([__import__("shapely").geometry.Polygon(t.front) for t in design.tools if t.glyph == "ladder4"])
+    side_open = side_open.difference(row4_open)
     _patch(ax, side_open, fc="#b9b3ff", ec="#5b50d6", lw=0.5, alpha=0.9)
     _patch(ax, front_open, fc="#ffffff", ec="#1b7f72", lw=0.6, alpha=0.95)
+    _patch(ax, row4_open, fc="#f6c79e", ec="#c0611a", lw=0.6, alpha=0.95)
     ax.text(-13.5, p.z_base + p.cap_front + 1.4, "front view: R", color="#1b7f72", fontsize=8, ha="center")
     ax.text(-4.0, p.z_base - 2.0, "45 deg view: A (violet openings are the oblique cuts as they appear on the front face)", color="#5b50d6", fontsize=7, ha="center")
     _dim(ax, -p.length / 2, p.length / 2, p.height + 3.2, f"{p.length:.1f}")
     _vdim(ax, p.length / 2 + 2.0, 0, p.height, f"{p.height:.1f}")
     _vdim(ax, -p.length / 2 - 4.5, p.z_base, p.z_base + p.cap_front, f"cap {p.cap_front:.0f}")
     _vdim(ax, -p.length / 2 - 8.0, 0, p.z_base, f"{p.z_base:.0f}")
-    # ladder labels
+    # ladder labels (to the right of the part, so that nothing covers the cuts)
+    xr = p.length / 2 + 4.5
     x = info["row1_x"]
     for xi, w in zip(x, ROW1["slots"]):
         ax.text(xi + w / 2, info["rows_z"]["row1"][1] + 0.5, f"{w:g}", fontsize=6, ha="center")
-    ax.text(x[0] - 1.0, sum(info["rows_z"]["row1"]) / 2, "row 1\nstraight slots\nwalls 1.6/1.2/0.8", fontsize=6, ha="right", va="center")
+    ax.text(xr, sum(info["rows_z"]["row1"]) / 2, "row 1: straight slots 1/1.5/2/3/3\nwalls 2.0/1.6/1.2/0.8", fontsize=6, ha="left", va="center")
     for xi, w in zip(info["row2_x"], ROW2["slots_as_seen"]):
-        ax.text(xi + w * info["stretch_at_ladder"] / 2, info["rows_z"]["row2"][1] + 0.5, f"{w:g}*", fontsize=6, ha="center", color="#5b50d6")
-    ax.text(info["row2_x"][0] - 1.0, sum(info["rows_z"]["row2"]) / 2, "row 2\noblique slots\n(* as seen)\nwalls 1.2/0.8*", fontsize=6, ha="right", va="center", color="#5b50d6")
-    ax.text(info["row3_x"][0] - 1.0, sum(info["rows_z"]["row3"]) / 2, "row 3\nblades 0.6 / 0.8", fontsize=6, ha="right", va="center")
-    ax.set_xlim(-p.length / 2 - 12, p.length / 2 + 7); ax.set_ylim(-4, p.height + 7); ax.set_aspect("equal"); ax.axis("off")
-    ax.set_title("Coupon C1 - front face (mm).  White: straight cuts (front view).  Violet: oblique cuts (+45 deg view).", fontsize=9)
+        ax.text(xi + w * info["stretch_at_oblique_row"] / 2, info["rows_z"]["row2"][1] + 0.5, f"{w:g}*", fontsize=6, ha="center", color="#5b50d6")
+    ax.text(xr, sum(info["rows_z"]["row2"]) / 2, "row 2: oblique slots 1/1.5/2.5*\nwalls 1.2/0.8* (* as seen at 45 deg)", fontsize=6, ha="left", va="center", color="#5b50d6")
+    for xi, a in zip(info["row4_x"], sorted(info["row4_overhang"]["lean_deg"])):
+        ax.text(xi + info["row4_overhang"]["slot_width"] / 2, info["rows_z"]["row4"][1] + 0.4, f"{a:g}\u00b0", fontsize=6, ha="center", color="#c0611a")
+    ax.text(xr, sum(info["rows_z"]["row4"]) / 2, "row 4: print test, walls leaning\n50/55/60 deg in the print", fontsize=6, ha="left", va="center", color="#c0611a")
+    ax.text(xr, sum(info["rows_z"]["row3"]) / 2, "row 3: 3 mm cells,\nblades 0.8/1.0/1.2", fontsize=6, ha="left", va="center")
+    ax.set_xlim(-p.length / 2 - 12, p.length / 2 + 30); ax.set_ylim(-4, p.height + 7); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_title(f"Coupon {COUPON_REVISION} - front face (mm).  White: straight cuts (front view).  Violet: oblique cuts (+45 deg view).  "
+                 "Orange: print test.", fontsize=9)
     # side profile
     ax = axes[1]
     prof = [(-p.foot_depth, 0), (p.depth, 0), (p.depth, p.height), (0, p.height), (0, p.foot_h_back), (-p.foot_depth, p.foot_h_front)]

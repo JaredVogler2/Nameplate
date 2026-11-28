@@ -34,18 +34,42 @@ def load_mesh(path: str) -> trimesh.Trimesh:
     return m
 
 
+ORTHO_MIN_DIST = 1.0e5  # mm: eyes at least this far away are treated as orthographic (parallel rays)
+ORTHO_START = 2000.0  # mm: parallel rays start this far in front of the target plane
+
+
 def camera_rays(cam: Camera, ss: int = 2):
-    """Ray origins/directions for every sub-pixel sample; shape (H*ss, W*ss, 3)."""
+    """Ray origins/directions for every sub-pixel sample; shape (H*ss, W*ss, 3).
+
+    For an eye at least ORTHO_MIN_DIST away the rays are cast PARALLEL, from
+    points 2 m in front of the target plane: casting from the far eye itself
+    loses precision in Embree's single-precision arithmetic and produces false
+    hits.  The parallel rays pass through the same target-plane points as the
+    perspective rays of that eye (scale mm_per_px at the target), so they match
+    ``Camera.project`` to within about 0.02 px (the far eye's residual perspective).
+    """
     r, u, f, dist = cam.axes()
-    focal = dist / cam.mm_per_px
     w, h = cam.width * ss, cam.height * ss
     cols = (np.arange(w) + 0.5) / ss
     rows = (np.arange(h) + 0.5) / ss
     cc, rr = np.meshgrid(cols, rows)
+    if dist >= ORTHO_MIN_DIST:
+        pts = (cam.target[None, None, :] + r[None, None, :] * ((cc - cam.width / 2) * cam.mm_per_px)[..., None]
+               - u[None, None, :] * ((rr - cam.height / 2) * cam.mm_per_px)[..., None])
+        o = pts - f[None, None, :] * ORTHO_START
+        return o, np.broadcast_to(f, o.shape)
+    focal = dist / cam.mm_per_px
     d = (f[None, None, :] * focal + r[None, None, :] * (cc - cam.width / 2)[..., None]
          - u[None, None, :] * (rr - cam.height / 2)[..., None])
     d /= np.linalg.norm(d, axis=2, keepdims=True)
     return np.broadcast_to(cam.eye, d.shape), d
+
+
+def projected_area_px(cam: Camera, x0: float, x1: float, z0: float, z1: float, y: float = 0.0) -> float:
+    """Exact image area (px^2) of a front-plane rectangle, inside the frame or not."""
+    q = cam.project(np.array([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], float))
+    xs, ys = q[:, 0], q[:, 1]
+    return float(0.5 * abs(np.dot(xs, np.roll(ys, -1)) - np.dot(ys, np.roll(xs, -1))))
 
 
 def seen_from_mesh(mesh: trimesh.Trimesh, cam: Camera, ss: int = 2, chunk: int = 2_000_000) -> np.ndarray:
@@ -144,6 +168,8 @@ def _score(seen: np.ndarray, cam: Camera, design: Design, word: str) -> dict:
     for i, g in enumerate(word_obj.glyphs):
         gt = project_shape(cam, g.shape)
         glyphs[f"{i}:{g.char}"] = float((np.minimum(seen, gt)).sum() / max(gt.sum(), 1e-9))
+    roi_box = text_roi(design)
+    roi_crop = max(0.0, 1.0 - float(roi.sum()) / max(projected_area_px(cam, *roi_box), 1e-9))
     dark = roi * (1 - tgt)
     t = float((seen * tgt * roi).sum() / max((tgt * roi).sum(), 1e-9))
     l = float((seen * dark).sum() / max(dark.sum(), 1e-9))
@@ -154,4 +180,5 @@ def _score(seen: np.ndarray, cam: Camera, design: Design, word: str) -> dict:
         "glyph_recall": glyphs, "min_glyph_recall": min(glyphs.values()),
         "throughput_in_letters": t, "leak_in_dark": l, "other_word_leak": leak_other,
         "open_fraction_roi": sc["open_fraction"], "contrast": (t - l) / (t + l) if t + l > 0 else 0.0,
+        "roi_cropped_fraction": roi_crop,
     }

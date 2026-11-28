@@ -15,6 +15,7 @@ from importlib import metadata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+from nameplate_slim.config import COUPON_REVISION as COUPON  # noqa: E402
 OUT = ROOT / "output" / "slim"
 
 
@@ -52,7 +53,9 @@ def part(name: str, title: str) -> dict:
         })
     d["print"] = {
         "orientation": "back face on the bed (use the *_print.stl as exported, no rotation)",
-        "supports": "none", "brim": "none needed (large flat first layer)", "colour_changes": "none",
+        "supports": "OFF - the slicer's support generator would put support inside the letter channels, where it cannot be removed; "
+                    "the steepest walls lean 50-60 deg from the build direction (see docs/slim/PRINT_GUIDE.md)",
+        "brim": "none needed (large flat first layer)", "colour_changes": "none",
     }
     if s and s.get("audit"):
         a = s["audit"]
@@ -94,13 +97,18 @@ def main():
     font = ROOT / "assets" / "fonts" / "Archivo-VF.ttf"
     man = {
         "project": "JARED / VOGLER slim monochrome dual-view nameplate",
-        "revision": "JV-S1", "coupon_revision": "C1",
+        "revision": "JV-S1", "coupon_revision": COUPON,
         "status": "PRINT-READY PROVISIONAL (digitally verified; no physical print has been made or tested)",
         "units": "mm",
-        "parts": [part("nameplate_JV-S1", "Nameplate, one piece"), part("coupon_C1", "Full-scale optical / print coupon (print this first)")],
+        "reproducibility": "STL and STEP files are byte-identical on a rebuild from the same source and lock file "
+                           "(the STEP header carries the fixed release date instead of the build time)",
+        "parts": [part("nameplate_JV-S1", "Nameplate, one piece"), part(f"coupon_{COUPON}", "Full-scale optical / print coupon (print this first)")],
         "bill_of_materials": [{"item": "black PLA or PLA+ filament, 1.75 mm", "colour": "black", "note": "the only material; no paint, inserts, hardware or adhesive"}],
-        "font": {"family": "Archivo (variable)", "license": "SIL Open Font License 1.1", "file": entry(font),
-                 "license_text": "assets/fonts/archivo/OFL.txt", "source": "https://github.com/google/fonts/tree/main/ofl/archivo"},
+        "font": {"family": "Archivo (variable)", "version": "2.001", "license": "SIL Open Font License 1.1", "file": entry(font),
+                 "original_file_name": "Archivo[wdth,wght].ttf",
+                 "downloaded_from": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+                 "downloaded_on": "2026-11-27", "upstream_project": "https://github.com/Omnibus-Type/Archivo",
+                 "license_text": "assets/fonts/archivo/OFL.txt", "provenance": "assets/fonts/README.md"},
         "tools": versions(),
         "files": [entry(p) for p in files if p.is_file()],
     }
@@ -114,26 +122,26 @@ def package():
     import zipfile
 
     items = [
-        (OUT / "stl" / "coupon_C1_print.stl", "1_print_this_first_coupon_C1_print.stl"),
+        (OUT / "stl" / f"coupon_{COUPON}_print.stl", f"1_print_this_first_coupon_{COUPON}_print.stl"),
         (OUT / "stl" / "nameplate_JV-S1_print.stl", "2_nameplate_JV-S1_print.stl"),
         (ROOT / "docs" / "slim" / "PRINT_GUIDE.md", "PRINT_GUIDE.md"),
         (ROOT / "docs" / "slim" / "PHYSICAL_TEST.md", "PHYSICAL_TEST.md"),
-        (ROOT / "calibration" / "slim" / "coupon_C1_drawing.png", "coupon_C1_drawing.png"),
+        (ROOT / "calibration" / "slim" / f"coupon_{COUPON}_drawing.png", f"coupon_{COUPON}_drawing.png"),
         (OUT / "renders" / "front_0deg.png", "expected_front_0deg.png"),
         (OUT / "renders" / "right_45deg.png", "expected_right_45deg.png"),
         (OUT / "manifest.json", "manifest.json"),
     ]
-    readme = """JARED / VOGLER nameplate, revision JV-S1 - print package
+    readme = f"""JARED / VOGLER nameplate, revision JV-S1 - print package
 Status: PRINT-READY PROVISIONAL. Digitally verified; nothing has been printed yet.
 
 Material: black PLA or PLA+ only, one extruder. 0.4 mm nozzle, 0.20 mm layers.
 No supports, no brim. Do not rotate and do not scale the STL files: they already
 lie the way they must be printed (back face on the bed).
 
-1_print_this_first_coupon_C1_print.stl   62 x 47 mm on the bed, 26 mm tall
+1_print_this_first_coupon_{COUPON}_print.stl   62 x 47 mm on the bed, 26 mm tall
     The test coupon (about 2 hours). Straight ahead it should read R,
     from 45 degrees to the right A. See PHYSICAL_TEST.md section 1.
-    (In the repository: output/slim/stl/coupon_C1_print.stl)
+    (In the repository: output/slim/stl/coupon_{COUPON}_print.stl)
 
 2_nameplate_JV-S1_print.stl              203.2 x 47 mm on the bed, 26 mm tall
     The nameplate (about 5 hours). Print it only after the coupon worked.
@@ -142,7 +150,7 @@ lie the way they must be printed (back face on the bed).
 
 PRINT_GUIDE.md        slicer settings and orientation
 PHYSICAL_TEST.md      what to check, photograph and report
-coupon_C1_drawing.png dimensions of the coupon
+coupon_{COUPON}_drawing.png dimensions of the coupon
 expected_*.png        what the nameplate should look like (simulated)
 manifest.json         sizes, hashes and tool versions of the released files
 

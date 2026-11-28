@@ -137,3 +137,32 @@ def print_report(stack: Stack, orientation: str = "back_down", overhang_deg: flo
         prev = cur
     bridges.sort(key=lambda b: -b[3])
     return PrintReport(orientation, unsup_vol, islands, over_vol, max_bridge, bridges[:20])
+
+
+# --------------------------------------------------------------------------
+# overhang profile of a mesh (exact, from the triangles)
+# --------------------------------------------------------------------------
+OVERHANG_BINS = (0.0, 30.0, 40.0, 45.0, 50.0, 55.0, 60.0, 70.0, 80.0, 90.0)
+
+
+def overhang_profile(mesh, up=(0.0, 0.0, 1.0), bed_tol: float = 0.02) -> dict:
+    """Downward-facing surface area of a mesh by its lean from the build direction.
+
+    ``up`` is the build direction in the mesh's own frame.  A face counts when
+    its normal points downwards (against ``up``) and it is not on the bed
+    plane.  Lean = 0 for a vertical wall, 90 for a flat ceiling, so the
+    classic "45 degree rule" is the 45-degree bin edge.
+    """
+    up = np.asarray(up, float) / np.linalg.norm(up)
+    n = mesh.face_normals
+    a = mesh.area_faces
+    h = mesh.triangles_center @ up
+    down = (n @ up < -1e-6) & (h > h.min() + bed_tol)
+    lean = np.degrees(np.arcsin(np.clip(-(n[down] @ up), 0.0, 1.0)))
+    hist, _ = np.histogram(lean, bins=OVERHANG_BINS, weights=a[down])
+    return {
+        "build_direction": up.tolist(),
+        "area_mm2_by_lean_deg": {f"{OVERHANG_BINS[i]:g}-{OVERHANG_BINS[i + 1]:g}": float(v) for i, v in enumerate(hist)},
+        "area_mm2_leaning_more_than": {f"{t:g}": float(a[down][lean > t].sum()) for t in (45.0, 50.0, 55.0, 60.0, 70.0)},
+        "downward_facing_area_mm2": float(a[down].sum()),
+    }

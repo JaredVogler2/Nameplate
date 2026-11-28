@@ -152,22 +152,73 @@ def model_agreement(shape: cq.Shape, design: Design, n: int = 800, seed: int = 2
             "note": "model says solid/free (>= %.2f mm from any boundary) vs BRep solid classifier" % margin}
 
 
+def desk_contact_y(shape: cq.Shape, tol: float = 1e-4) -> tuple[float, float]:
+    """Front and back limit (y) of the faces that actually touch the desk (plane z = 0).
+
+    Taken from the finished solid, so chamfers on the bottom edges are included
+    (the 0.4 mm chamfer round the back face moves the rear contact edge forward).
+    """
+    ys = []
+    for f in shape.Faces():
+        bb = f.BoundingBox()
+        if abs(bb.zmin) < tol and abs(bb.zmax) < tol:
+            ys += [bb.ymin, bb.ymax]
+    if not ys:
+        raise ValueError("no face lies on the desk plane z = 0")
+    return float(min(ys)), float(max(ys))
+
+
 def mass_properties(shape: cq.Shape, p) -> dict:
     props = GProp_GProps()
     BRepGProp.VolumeProperties_s(shape.wrapped, props)
     c = props.CentreOfMass()
     com = [c.X(), c.Y(), c.Z()]
-    y_front, y_back = -p.foot_depth, p.depth
+    y_front, y_back = desk_contact_y(shape)
     tip_fwd = float(np.degrees(np.arctan2(com[1] - y_front, com[2])))
     tip_back = float(np.degrees(np.arctan2(y_back - com[1], com[2])))
     vol = float(props.Mass())
     return {
         "centre_of_mass_mm": com,
         "support_polygon_y_mm": [y_front, y_back],
+        "support_polygon_note": "y range of the faces lying on the desk plane, taken from the solid (bottom-edge chamfers included)",
         "tip_angle_forward_deg": tip_fwd,
         "tip_angle_backward_deg": tip_back,
         "mass_solid_g": vol / 1000.0 * PLA_DENSITY,
     }
+
+
+def write_step(shape: cq.Shape, path: Path, name: str, timestamp: str) -> None:
+    """STEP export with CadQuery's settings, but a fixed header and product name.
+
+    CadQuery stamps the current time into the header and OpenCascade numbers
+    the product per process; both are fixed here so that a rebuild of the same
+    geometry writes a byte-identical file.
+    """
+    from OCP.APIHeaderSection import APIHeaderSection_MakeHeader
+    from OCP.Interface import Interface_Static
+    from OCP.StepBasic import StepBasic_Product
+    from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+    from OCP.TCollection import TCollection_HAsciiString
+
+    w = STEPControl_Writer()
+    Interface_Static.SetIVal_s("write.surfacecurve.mode", 1)
+    Interface_Static.SetIVal_s("write.precision.mode", 0)
+    Interface_Static.SetCVal_s("xstep.cascade.unit", "MM")
+    Interface_Static.SetCVal_s("write.step.unit", "MM")
+    w.Transfer(shape.wrapped, STEPControl_AsIs)
+    model = w.Model()
+    for i in range(1, model.NbEntities() + 1):
+        ent = model.Value(i)
+        if ent.IsKind(StepBasic_Product.get_type_descriptor_s()):
+            ent.SetId(TCollection_HAsciiString(name))
+            ent.SetName(TCollection_HAsciiString(name))
+    header = APIHeaderSection_MakeHeader(model)
+    header.SetName(TCollection_HAsciiString(name))
+    header.SetTimeStamp(TCollection_HAsciiString(timestamp))
+    from OCP.IFSelect import IFSelect_ReturnStatus
+
+    if w.Write(str(path)) != IFSelect_ReturnStatus.IFSelect_RetDone:
+        raise RuntimeError(f"STEP export failed: {path}")
 
 
 # --------------------------------------------------------------------------
@@ -204,7 +255,9 @@ def export(shape: cq.Shape, design: Design, out_step: Path, out_stl_print: Path,
     out_step.parent.mkdir(parents=True, exist_ok=True)
     out_stl_print.parent.mkdir(parents=True, exist_ok=True)
     out_stl_design.parent.mkdir(parents=True, exist_ok=True)
-    cq.exporters.export(cq.Workplane(obj=shape), str(out_step))
+    from .config import RELEASE_DATE
+
+    write_step(shape, out_step, out_step.stem, f"{RELEASE_DATE}T00:00:00")
     cq.exporters.export(cq.Workplane(obj=shape), str(out_stl_design), tolerance=STL_LINEAR_TOL, angularTolerance=STL_ANGULAR_TOL)
     m = trimesh.load(out_stl_design, force="mesh")
     mp = to_print_frame(m, design.params.depth)

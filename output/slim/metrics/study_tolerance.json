@@ -2,6 +2,10 @@
  {
   "design": "release",
   "depth_mm": 10.4,
+  "blade_thickness_mm": [
+   1.0,
+   0.9
+  ],
   "blades": [
    22,
    19
@@ -178,11 +182,23 @@
      "min_precision": 0.8658747858380313
     }
    }
-  ]
+  ],
+  "objective": {
+   "J": 0.37444960315486836,
+   "loss": 0.1886164602977255,
+   "loss_front": 0.1419252922908841,
+   "loss_side": 0.23530762830456692,
+   "loose_mm3": 0.0,
+   "volume_cm3": 62.32343390267525
+  }
  },
  {
   "design": "12 mm plate",
   "depth_mm": 12.0,
+  "blade_thickness_mm": [
+   1.0,
+   0.9
+  ],
   "blades": [
    21,
    19
@@ -359,6 +375,116 @@
      "min_precision": 0.8646741386467414
     }
    }
-  ]
+  ],
+  "objective": {
+   "J": 0.44700160684356033,
+   "loss": 0.20651959814356022,
+   "loss_front": 0.15088038319611555,
+   "loss_side": 0.2621588130910048,
+   "loose_mm3": 1.4700017400000003,
+   "volume_cm3": 68.663762099245
+  }
+ },
+ {
+  "design": "blades 1.2 mm",
+  "depth_mm": 10.4,
+  "blade_thickness_mm": [
+   1.2,
+   1.2
+  ],
+  "blades": [
+   22,
+   19
+  ],
+  "eye_points_per_word": 18,
+  "cases": [
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.9980758250095818,
+     "nominal_recall": 0.9366207779910523,
+     "recall_az_5": 0.8844702739007086,
+     "recall_az_10": 0.8103834903531018,
+     "recall_el_8": 0.9142238990571474,
+     "recall_450mm": 0.9243882835237511,
+     "recall_1200mm": 0.9181013759262454,
+     "mean_recall": 0.8661851475325202,
+     "mean_precision": 0.9743526778990428,
+     "min_precision": 0.9396892714675624
+    },
+    "side": {
+     "nominal_precision": 0.9984277680353147,
+     "nominal_recall": 0.9263018694023122,
+     "recall_az_5": 0.8135506622052135,
+     "recall_az_10": 0.6413532629385481,
+     "recall_el_8": 0.8686469374261155,
+     "recall_450mm": 0.8868300306557936,
+     "recall_1200mm": 0.9158909214770883,
+     "mean_recall": 0.7705448360460482,
+     "mean_precision": 0.9465493486800257,
+     "min_precision": 0.8697720271102896
+    }
+   }
+  ],
+  "objective": {
+   "J": 0.38306906426792087,
+   "loss": 0.20069070236315886,
+   "loss_front": 0.1511436562345891,
+   "loss_side": 0.2502377484917286,
+   "loose_mm3": 0.1683809523809524,
+   "volume_cm3": 62.86818344185978
+  }
+ },
+ {
+  "design": "blades 1.6 mm",
+  "depth_mm": 10.4,
+  "blade_thickness_mm": [
+   1.6,
+   1.6
+  ],
+  "blades": [
+   22,
+   19
+  ],
+  "eye_points_per_word": 18,
+  "cases": [
+   {
+    "openings_grown_mm": 0.0,
+    "slivers_removed_under_mm": null,
+    "front": {
+     "nominal_precision": 0.99809322877274,
+     "nominal_recall": 0.9202116922534875,
+     "recall_az_5": 0.8665582759266124,
+     "recall_az_10": 0.7929651228938126,
+     "recall_el_8": 0.8985635168513346,
+     "recall_450mm": 0.9060450469958271,
+     "recall_1200mm": 0.9016262281123496,
+     "mean_recall": 0.8490012596651468,
+     "mean_precision": 0.9743110570382532,
+     "min_precision": 0.9412490309537984
+    },
+    "side": {
+     "nominal_precision": 0.9988266172610777,
+     "nominal_recall": 0.9073674086838045,
+     "recall_az_5": 0.7931375102686891,
+     "recall_az_10": 0.6196517662145105,
+     "recall_el_8": 0.8510469053677694,
+     "recall_450mm": 0.8670460237632491,
+     "recall_1200mm": 0.8956621050311567,
+     "mean_recall": 0.7510522484254677,
+     "mean_precision": 0.9468900273872889,
+     "min_precision": 0.8703088389755191
+    }
+   }
+  ],
+  "objective": {
+   "J": 0.46068639283112783,
+   "loss": 0.21732639283112776,
+   "loss_front": 0.16776135905530457,
+   "loss_side": 0.26689142660695103,
+   "loose_mm3": 0.9062857142857145,
+   "volume_cm3": 63.608920990714296
+  }
  }
 ]

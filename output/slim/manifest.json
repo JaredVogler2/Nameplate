@@ -1,9 +1,10 @@
 {
  "project": "JARED / VOGLER slim monochrome dual-view nameplate",
  "revision": "JV-S1",
- "coupon_revision": "C1",
+ "coupon_revision": "C2",
  "status": "PRINT-READY PROVISIONAL (digitally verified; no physical print has been made or tested)",
  "units": "mm",
+ "reproducibility": "STL and STEP files are byte-identical on a rebuild from the same source and lock file (the STEP header carries the fixed release date instead of the build time)",
  "parts": [
   {
    "name": "nameplate_JV-S1",
@@ -30,7 +31,7 @@
    ],
    "tip_angle_deg": {
     "forward": 44.7,
-    "backward": 23.0
+    "backward": 21.9
    },
    "brep_valid": true,
    "loose_solids_dropped_mm3": [
@@ -59,7 +60,7 @@
    "cutter_pieces": 47,
    "print": {
     "orientation": "back face on the bed (use the *_print.stl as exported, no rotation)",
-    "supports": "none",
+    "supports": "OFF - the slicer's support generator would put support inside the letter channels, where it cannot be removed; the steepest walls lean 50-60 deg from the build direction (see docs/slim/PRINT_GUIDE.md)",
     "brim": "none needed (large flat first layer)",
     "colour_changes": "none"
    },
@@ -76,7 +77,7 @@
    }
   },
   {
-   "name": "coupon_C1",
+   "name": "coupon_C2",
    "title": "Full-scale optical / print coupon (print this first)",
    "quantity": 1,
    "material": "opaque black PLA or PLA+ (single material, single extruder)",
@@ -90,17 +91,17 @@
     "y": 47.0,
     "z_build": 26.0
    },
-   "volume_cm3": 22.74,
-   "mass_if_100pct_solid_g": 28.2,
+   "volume_cm3": 23.37,
+   "mass_if_100pct_solid_g": 29.0,
    "mass_method": "BRep volume x 1.24 g/cm3 (upper bound: the real print has sparse infill)",
    "centre_of_mass_mm": [
-    2.89,
-    3.07,
+    3.59,
+    3.22,
     19.54
    ],
    "tip_angle_deg": {
-    "forward": 43.7,
-    "backward": 20.6
+    "forward": 43.9,
+    "backward": 19.1
    },
    "brep_valid": true,
    "loose_solids_dropped_mm3": [
@@ -108,7 +109,7 @@
     0.013
    ],
    "mesh": {
-    "triangles": 5936,
+    "triangles": 5970,
     "watertight": true,
     "winding_consistent": true,
     "bodies": 1,
@@ -122,10 +123,10 @@
     "front": 4,
     "side": 3
    },
-   "cutter_pieces": 17,
+   "cutter_pieces": 22,
    "print": {
     "orientation": "back face on the bed (use the *_print.stl as exported, no rotation)",
-    "supports": "none",
+    "supports": "OFF - the slicer's support generator would put support inside the letter channels, where it cannot be removed; the steepest walls lean 50-60 deg from the build direction (see docs/slim/PRINT_GUIDE.md)",
     "brim": "none needed (large flat first layer)",
     "colour_changes": "none"
    },
@@ -134,11 +135,11 @@
     "profile": "GENERIC 0.4 mm nozzle, 0.2 mm layers, 3 walls, 15 % gyroid, PLA - not the owner's printer profile",
     "layers": 130,
     "support_material_used": false,
-    "slicer_reported_filament_g": "17.98",
-    "slicer_reported_time": "1h 47m 15s",
-    "worst_dropped_thin_feature_mm2_per_layer": 0.8625,
+    "slicer_reported_filament_g": "18.74",
+    "slicer_reported_time": "1h 55m 58s",
+    "worst_dropped_thin_feature_mm2_per_layer": 0.7475,
     "worst_plastic_in_an_opening_mm2_per_layer": 0.0,
-    "min_outline_covered_fraction": 0.9960345283387547
+    "min_outline_covered_fraction": 0.9963031651829871
    }
   }
  ],
@@ -151,14 +152,19 @@
  ],
  "font": {
   "family": "Archivo (variable)",
+  "version": "2.001",
   "license": "SIL Open Font License 1.1",
   "file": {
    "path": "assets/fonts/Archivo-VF.ttf",
    "bytes": 658596,
    "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
   },
+  "original_file_name": "Archivo[wdth,wght].ttf",
+  "downloaded_from": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+  "downloaded_on": "2026-11-27",
+  "upstream_project": "https://github.com/Omnibus-Type/Archivo",
   "license_text": "assets/fonts/archivo/OFL.txt",
-  "source": "https://github.com/google/fonts/tree/main/ofl/archivo"
+  "provenance": "assets/fonts/README.md"
  },
  "tools": {
   "python": "3.13.18",
@@ -180,19 +186,19 @@
  },
  "files": [
   {
-   "path": "output/slim/step/coupon_C1.step",
-   "bytes": 6053741,
-   "sha256": "c0fd7ed187badc83da58e012d0468fe5963fa2c7f772b312455d686490ac8558"
+   "path": "output/slim/step/coupon_C2.step",
+   "bytes": 6484659,
+   "sha256": "e9520a92e022521de397ee07a2707363ddbf9b5f423f46586d2a6b5479b13a20"
   },
   {
    "path": "output/slim/step/nameplate_JV-S1.step",
-   "bytes": 21805504,
-   "sha256": "ef6b63ca46221e91169956aa54268df92dd372ff152427a4c964b5d73b90ec87"
+   "bytes": 21805454,
+   "sha256": "66396c969b09a57075fe02cfa9ac05f3173610b25b4e1190818115d1db0d98d3"
   },
   {
-   "path": "output/slim/stl/coupon_C1_print.stl",
-   "bytes": 296884,
-   "sha256": "7e6ec2744430e56c913e54291fef8f8712ecf38b118a0b83ae41ca0830d02205"
+   "path": "output/slim/stl/coupon_C2_print.stl",
+   "bytes": 298584,
+   "sha256": "117f59fd4cf6664c281e2444e08860044ff35e18d793b9f2ff47a191663c29e6"
   },
   {
    "path": "output/slim/stl/nameplate_JV-S1_print.stl",
@@ -200,9 +206,9 @@
    "sha256": "2f2d884c37a1a1cad5e268209c8705509d83e88640914b0baf459b1cd23a780d"
   },
   {
-   "path": "output/slim/stl/coupon_C1_design.stl",
-   "bytes": 296884,
-   "sha256": "ed136164056da475abdbbd878455f26cf9df29aa6a8ca4b12995109ab689d2ef"
+   "path": "output/slim/stl/coupon_C2_design.stl",
+   "bytes": 298584,
+   "sha256": "5ef7da8b602eb0a53dc4743403847aa9b42296290d020c73d5a64d491761b81f"
   },
   {
    "path": "output/slim/stl/nameplate_JV-S1_design.stl",
@@ -406,43 +412,43 @@
   },
   {
    "path": "output/slim/renders/verification/az22.5_design_elevation_700mm.png",
-   "bytes": 15752,
-   "sha256": "16470db6b315100a6e0a2b08dabc723e184e53d48bbc3e5c8882cca31f66aa0b"
+   "bytes": 18248,
+   "sha256": "963113f401b2bf1f67c959c413b83cfd3588d537f6f1f7774a146a77e12cd290"
   },
   {
    "path": "output/slim/renders/verification/az90.0_design_elevation_700mm.png",
-   "bytes": 3289,
-   "sha256": "05802771ee5777452b55e9aa6727b21e01bd49fa02ed391fed9b8a0abfc5da94"
+   "bytes": 5552,
+   "sha256": "8e7869bec99d01f7204fd74afda7b269643a06ef41753a361d9f35fb85c2f4d5"
   },
   {
    "path": "output/slim/renders/verification/front_design_eye.png",
-   "bytes": 10997,
-   "sha256": "6749a29e73ee963503b2d4a0868ac4e4a73f55460bd2505bfa0b5c900062650e"
+   "bytes": 12997,
+   "sha256": "bffc450d648b7fbb80cc382958e3b99d5ecbc37faf1ea02a7762951f966ff4f1"
   },
   {
    "path": "output/slim/renders/verification/front_orthographic_design_elevation.png",
-   "bytes": 10939,
-   "sha256": "e5d9c73215645aac7a2bccecc3572a7fbbaffb2e0eee49832207736c1f43d19d"
+   "bytes": 12483,
+   "sha256": "597e1d1b5c49ae0ac45c5b9b4a4332459d8da63cd3c56e2fb2a889b31b264573"
   },
   {
    "path": "output/slim/renders/verification/front_orthographic_el0.png",
-   "bytes": 11153,
-   "sha256": "208cfbefb1130f229b6427b3b3d8a8c5700924a4ca818e5960a0fbbe3323eba6"
+   "bytes": 13293,
+   "sha256": "f9c77c13b3459db368beeb27f66d75d8c4a36881ae61ac065ea150e15a8e992d"
   },
   {
    "path": "output/slim/renders/verification/side_design_eye.png",
-   "bytes": 13045,
-   "sha256": "6143ae1bcf5ef0fd3aa38f6af9c3780bb1633161ff9f2f5bf54e52854edd151b"
+   "bytes": 15785,
+   "sha256": "4c33a75b550771ac5cb12c9ccf2a3f5b017a4834f09c4de633b6047443effa08"
   },
   {
    "path": "output/slim/renders/verification/side_orthographic_design_elevation.png",
-   "bytes": 22824,
-   "sha256": "ad30c810ad105fa74482c30aff5503b5721bcf8a8371fb2ea2d44b6979d8fdee"
+   "bytes": 14549,
+   "sha256": "611e2df6c486710ae832abb65dab1f486b9f517f6491b52cdda491d0d3d3b065"
   },
   {
    "path": "output/slim/renders/verification/side_orthographic_el0.png",
-   "bytes": 11800,
-   "sha256": "db6053675b0023ef2ba2642ae2da4dbbe0c6fdc080fc7cf8776e88e0e2e9517c"
+   "bytes": 11675,
+   "sha256": "55e7f42832330c60c85c0213367167be65b9cfe61cf0f57e8fe8bca2015d9a98"
   },
   {
    "path": "output/slim/renders/stage02/A_two_mask_az00.0.png",
@@ -535,9 +541,9 @@
    "sha256": "b6d8c261040919174ecb44d58c4b992a88c976af9c1fcfa84cd2f66e040c4e89"
   },
   {
-   "path": "output/slim/renders/slicer/coupon_C1_toolpath_audit.png",
-   "bytes": 411252,
-   "sha256": "61712e90841bd02a825ddb74a05782246471c51acd7fb6612664b7d60430d79d"
+   "path": "output/slim/renders/slicer/coupon_C2_toolpath_audit.png",
+   "bytes": 407176,
+   "sha256": "d44d9f566aa84004fee6f0b9c78fcd9a6ef840dab7904838430b0d49a561f03f"
   },
   {
    "path": "output/slim/renders/slicer/nameplate_JV-S1_toolpath_audit.png",
@@ -545,19 +551,19 @@
    "sha256": "10248f03dbdf0291cb80c63d87187938dbec6783a5c852bef61969c69f9eb911"
   },
   {
-   "path": "output/slim/metrics/build_coupon_C1.json",
-   "bytes": 8032,
-   "sha256": "08835db638f2b98449e0a90182d2af2115883651ea0da145b3fc51eb1b27a7d8"
+   "path": "output/slim/metrics/build_coupon_C2.json",
+   "bytes": 10379,
+   "sha256": "f97fbee39cddb7868a0bf750bd9d8cd3ae8cde07e32768c5bfb28e1440348e72"
   },
   {
    "path": "output/slim/metrics/build_nameplate_JV-S1.json",
-   "bytes": 6931,
-   "sha256": "d956a4b4537961fc0958713116c7dfc02900afe5f9bbd79f5bd13b4816f266ac"
+   "bytes": 7087,
+   "sha256": "cbdcbc7d0e21e9355798e0bc95b745bf74a5beab25227fc43646d2dc8f87321b"
   },
   {
-   "path": "output/slim/metrics/coupon_C1.json",
-   "bytes": 10895,
-   "sha256": "81cb66a300112da3e7dd08551778c4ec96dac658ce43f29949e926c0bc617214"
+   "path": "output/slim/metrics/coupon_C2.json",
+   "bytes": 14446,
+   "sha256": "05b44d0c492ddfd6cbfcc39e73924b1de67ddf7b4b4adee67b66971db38f111f"
   },
   {
    "path": "output/slim/metrics/ocr.json",
@@ -585,14 +591,14 @@
    "sha256": "01cd205e8e6978b5e17918e95b58a39bf3145c49e7fcd0cbd0d652b89eebf869"
   },
   {
-   "path": "output/slim/metrics/slicer_coupon_C1.json",
-   "bytes": 6690,
-   "sha256": "0fdcd397c8c5da902dac39fc758a4ebedf5a5ed76a47a619b7562d6287a5670a"
+   "path": "output/slim/metrics/slicer_coupon_C2.json",
+   "bytes": 8817,
+   "sha256": "0dceff4157a100cc4a1b7e5cdc954bbc0021a0eec562f8a3f3a5b66ae56ab2ef"
   },
   {
    "path": "output/slim/metrics/slicer_nameplate_JV-S1.json",
-   "bytes": 6926,
-   "sha256": "ba514d3d757a9b6c426b10c7e6d8278768c7e424b6108cdb7993cb2a1fbfc602"
+   "bytes": 9045,
+   "sha256": "3febb62ade677cf89f6fa59c02f926eb1c05f326674d9e6ffcd06fecd270949e"
   },
   {
    "path": "output/slim/metrics/stage01_acceptance.json",
@@ -626,8 +632,8 @@
   },
   {
    "path": "output/slim/metrics/structure.json",
-   "bytes": 5578,
-   "sha256": "dac4630fe9d10e3e5a18fd17b17218ef98524716835526de7c32f61768ef736c"
+   "bytes": 7023,
+   "sha256": "8b7c00e2b6d3a3c961de2893d74bc41b8cb196600bdd459d672920a616392f8f"
   },
   {
    "path": "output/slim/metrics/study_elevation.json",
@@ -640,9 +646,14 @@
    "sha256": "0963a52a5cad63f6d6d70fda5a508813c12d732ffec373ea95720a4c960ed6fa"
   },
   {
+   "path": "output/slim/metrics/study_overhang.json",
+   "bytes": 6863,
+   "sha256": "55c304c5f981d7accf7a6fa0a340aad49006562eb834e3343c2225de9c4705f9"
+  },
+  {
    "path": "output/slim/metrics/study_tolerance.json",
-   "bytes": 11857,
-   "sha256": "159ae2c1bf52e0ab5da202dfe369db4206a8274d8b67cd6a4b04d614206da468"
+   "bytes": 15110,
+   "sha256": "e7306b401d70fdc7e58cc8c5ddc5f0ac6c9169e1c40907093bcf700d3fcacfe6"
   },
   {
    "path": "output/slim/metrics/turntable_log.json",
@@ -651,53 +662,53 @@
   },
   {
    "path": "output/slim/metrics/verification.json",
-   "bytes": 27187,
-   "sha256": "d2122de5077a6f088486e43e011bd1b72ee89f66b3438d9404c900dec309d709"
+   "bytes": 27467,
+   "sha256": "feeefb8f6c9d0d6cd3fa3afa213d80480bfe73c6aa6247bb3422ba3f20a80de3"
   },
   {
    "path": "output/slim/metrics/verification.csv",
-   "bytes": 64552,
-   "sha256": "4324dc9ae68e659ab89e58787f79d888e86f5e13212a50c8173f9833b6cdebae"
+   "bytes": 67805,
+   "sha256": "b722ab37a8bb8379bb42bba79754d1f4f9b9f3d5eb02d08e89f9bac02832fad9"
   },
   {
    "path": "calibration/slim/README.md",
-   "bytes": 1577,
-   "sha256": "b9087ecb15d61c72a304fa79a299fc6d0cb96e26cc3774b536778fb529ff63ea"
+   "bytes": 1996,
+   "sha256": "09e0ec46a0621019800dfe426b42ed885b2b02e81ac3ed50a23f6bab04d6547b"
   },
   {
-   "path": "calibration/slim/coupon_C1_drawing.png",
-   "bytes": 110441,
-   "sha256": "c9fd635165860ff6208047f6e4f2d0d2668d539b004ec3160abd5d33f4bfa2bc"
+   "path": "calibration/slim/coupon_C2_drawing.png",
+   "bytes": 118709,
+   "sha256": "bd8f45566145a9074d63354f7467434a05cfa287bff720ac2e923a00bedf841e"
   },
   {
-   "path": "calibration/slim/coupon_C1_raycast_between_22deg.png",
+   "path": "calibration/slim/coupon_C2_raycast_between_22deg.png",
    "bytes": 6546,
    "sha256": "13dd5e1a2a8778fa83b6f479bba3a2db541ecc10c489583806571036d6ee27cb"
   },
   {
-   "path": "calibration/slim/coupon_C1_raycast_front_0deg.png",
-   "bytes": 4247,
-   "sha256": "3c48c3c55f75492f8b0b449a9f676a65a8de4b2d07d4060273974eee2d1d3833"
+   "path": "calibration/slim/coupon_C2_raycast_front_0deg.png",
+   "bytes": 4289,
+   "sha256": "51ed4f74e5602282cc69e0cd6138ad984bc1b32fa097d3ab3971b828f59bf075"
   },
   {
-   "path": "calibration/slim/coupon_C1_raycast_right_45deg.png",
-   "bytes": 6779,
-   "sha256": "1e97276b751b847ef8900d45e2bf07f1e467fdd9a803eb776eba89d746926a6c"
+   "path": "calibration/slim/coupon_C2_raycast_right_45deg.png",
+   "bytes": 6789,
+   "sha256": "27c6f16ec670bc5f79ae8de17e1531f3cea4bfc5e27a8245fe0d077f07e5274a"
   },
   {
-   "path": "calibration/slim/coupon_C1_render_between_22deg.png",
-   "bytes": 710457,
-   "sha256": "9d6b472359998a7f1f1cb6e3ec0a650a99991718a2267568d230e102b0be4ce4"
+   "path": "calibration/slim/coupon_C2_render_between_22deg.png",
+   "bytes": 711271,
+   "sha256": "a19ed2d10e067c00973b45139683854856b5bf9879ca32bdbd4676e9c42b6542"
   },
   {
-   "path": "calibration/slim/coupon_C1_render_front_0deg.png",
-   "bytes": 701657,
-   "sha256": "188bf9a3083ef7f98c965ec5c4c8f56e5bb573259fff6faa3f10772dbaa52ee1"
+   "path": "calibration/slim/coupon_C2_render_front_0deg.png",
+   "bytes": 701686,
+   "sha256": "87e62ee89fbb33e6420d18f565bcc5fa6df8385f96c762984c496cda19f85fbe"
   },
   {
-   "path": "calibration/slim/coupon_C1_render_right_45deg.png",
-   "bytes": 716225,
-   "sha256": "cb9b65ffff38c0f3c3e0151ecbc2cc91edf9626a70941a4c9ef496541dd22f1c"
+   "path": "calibration/slim/coupon_C2_render_right_45deg.png",
+   "bytes": 717423,
+   "sha256": "a20fe909e7476dff67ce307956d063475fe20091baf40d727b9c0317ce654e07"
   }
  ]
 }

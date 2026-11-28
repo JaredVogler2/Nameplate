@@ -10,10 +10,10 @@ the owner has printed the coupon and the nameplate and confirmed both views
 
 ## Start here (owner)
 
-1. **Print the coupon first** — `output/slim/stl/coupon_C1_print.stl`
-   (62 × 47 mm on the bed, 26 mm tall; about 1 h 50 min and 18 g with a generic
-   profile). Black PLA or PLA+, 0.4 mm nozzle, 0.2 mm layers, no supports, no
-   brim, do not rotate or scale. Settings: [PRINT_GUIDE.md](PRINT_GUIDE.md).
+1. **Print the coupon first** — `output/slim/stl/coupon_C2_print.stl`
+   (62 × 47 mm on the bed, 26 mm tall; about 2 h and 19 g with a generic
+   profile). Black PLA or PLA+, 0.4 mm nozzle, 0.2 mm layers, **supports off**,
+   no brim, do not rotate or scale. Settings: [PRINT_GUIDE.md](PRINT_GUIDE.md).
 2. Look through it as described in [PHYSICAL_TEST.md](PHYSICAL_TEST.md) §1:
    straight ahead it should read **R**, from 45° to the right **A**.
 3. If the coupon is good, print `output/slim/stl/nameplate_JV-S1_print.stl`
@@ -79,10 +79,11 @@ Volume 62.97 cm³ (78 g if printed solid; the slicer's figure with 15 % infill
 is 53 g). Depth is inside the 24–30 mm target and well under the 38.1 mm
 limit; height is inside 38–50 mm.
 
-Footprint against the earlier deep concept: the owner's concept sheet quotes
-7.49 × 5.89 in (44.1 in²) for the original; this part stands on 8.00 × 1.02 in
-(8.2 in²), about 81 % less. (The original was never built in this repository;
-its figures are quoted, not measured.)
+Footprint against the earlier deep concept: a concept image the owner shared
+during the design session (not stored in this repository) gives
+7.49 × 5.89 in (44.1 in²) for the original deep design; this part stands on
+8.00 × 1.02 in (8.2 in²), about 81 % less. (The original was never built in
+this repository; its figures are quoted from that image, not measured.)
 
 ## 3. Structure, stability, printing (digital)
 
@@ -90,14 +91,25 @@ its figures are quoted, not measured.)
   parts (every counter is tied by blades). Smallest solid cross-section along
   the length 184 mm² (at x = +42 mm), mean 309 mm².
 - Stands on plate and foot: centre of mass 2.6 mm behind the front face and
-  18.4 mm up; it tips forward at 44.7° and backward at 23.0° (uniform density).
-- Printed flat on its back, no supports: channel walls lean up to about 51°
-  from the build direction (10.7 mm³ of material overhangs more steeply than
-  50°), longest in-layer span 8.8 mm, layer islands 0.21 mm³ in total.
+  18.4 mm up; the desk contact runs from the tip of the foot (y = −15.6 mm) to
+  y = 10.0 mm (the back edge is chamfered), so it tips forward at 44.7° and
+  backward at 21.9° (uniform density; about 20–22° with the real infill).
+- Printed flat on its back with **supports off**. The channels run along the
+  build direction; of the downward-facing surface, 2 379 mm² leans 45°–50°
+  from the build direction, 134 mm² 50°–55°, 19 mm² 55°–60° and about 8 mm²
+  more (mostly the 0.4 mm deep identifier pockets). The steepest walls are the
+  overhanging walls of JARED's channels near the left end. Blade segments that
+  resume above a crossing channel bridge up to 8.8 mm. 45°–50° is ordinary for
+  PLA; 50°–60° is the main open printing risk and is what the coupon's overhang
+  rung tests. Supports would not help: PrusaSlicer's support generator, if
+  switched on, puts 7.6 cm³ of support inside the letter channels, where it
+  could never be removed.
 - Slicer check (PrusaSlicer 2.7.2, generic 0.4 mm / 0.2 mm PLA profile, not the
-  owner's printer): 130 layers, no support generated, no plastic placed in any
-  opening on the checked layers, thin features kept (at most 2.5 mm² per layer
-  without plastic out of 135–485 mm²).
+  owner's printer): 130 layers; on the 11 layers audited, no extrusion lies
+  more than 0.2 mm inside any opening and at most 2.5 mm² per layer of thin
+  feature (under 2.4 mm wide) is left without plastic, out of 135–485 mm²; the
+  slicer marks only 36 mm of perimeter, out of 130 m of external perimeter, as
+  printed over air.
 - Fits a 220 × 220 mm bed and larger with ≥ 5 mm margin; does **not** fit
   180 × 180 mm sensibly.
 
@@ -153,25 +165,29 @@ Method, tables, heat maps, references and cross-checks:
 - **Hair lines.** 1 mm blades cross the letters. From the correct view they
   look like fine stencil bridges.
 - **Printing risks not yet tested**: stringing inside the openings, the 0.9–1.0 mm
-  blades, the leaning walls of the oblique channels, elephant foot on the back
-  face. The coupon tests exactly these.
+  blades, the steepest leaning walls of the oblique channels (up to about 60°
+  from the build direction), elephant foot on the back face. The coupon tests
+  all four on the owner's printer — its overhang rung reaches 60°, its blade
+  row brackets 1.0 mm — but on a 62 mm piece, not on the full 203 mm part.
 - Orthographic "0°/45°" views are worse than the real-eye views (IoU 0.82 /
-  0.75 at 0° elevation) because the channels are aimed at a real eye.
+  0.76 at 0° elevation, 0.88 / 0.88 at 15°) because the channels are aimed at
+  a real eye 700 mm away (and, at 0°, the eye is also 15° below the design
+  height).
 
 ## 6. Material and print settings
 
 Opaque black PLA or PLA+, one extruder, 0.4 mm nozzle, 0.20 mm layers (0.16 mm
-also fine), 3 walls, thin-wall handling on (Arachne), 15 % infill, no
-supports, no brim, back face on the bed, 100 % scale. Full table and reasons:
+also fine), 3 walls, thin-wall handling on (Arachne), 15 % infill, supports
+off, no brim, back face on the bed, 100 % scale. Full table and reasons:
 [PRINT_GUIDE.md](PRINT_GUIDE.md). No printer-specific G-code is shipped.
 
 ## 7. Files
 
 | File | What |
 |---|---|
-| `output/slim/stl/coupon_C1_print.stl` | **print first** — coupon, bed orientation |
+| `output/slim/stl/coupon_C2_print.stl` | **print first** — coupon, bed orientation |
 | `output/slim/stl/nameplate_JV-S1_print.stl` | nameplate, bed orientation (slice this) |
-| `output/slim/step/nameplate_JV-S1.step`, `coupon_C1.step` | editable BRep (design frame) |
+| `output/slim/step/nameplate_JV-S1.step`, `coupon_C2.step` | editable BRep (design frame) |
 | `output/slim/stl/*_design.stl` | same solids in the design frame (used for verification) |
 | `output/slim/renders/` | stills, `turntable.mp4`, `turntable.gif`, ray-cast pictures |
 | `output/slim/metrics/` | every number behind the documents (JSON / CSV) |
@@ -184,7 +200,44 @@ Rebuild everything: `sh scripts/build_all.sh` (see [PRINT_GUIDE.md](PRINT_GUIDE.
 
 ## 8. Independent audit
 
-In progress: a second agent, which did not write any of this, is auditing the release (independent ray casting on the exported mesh, mesh and stability checks, every number in the documents against the metric files, clean-environment reproduction, brief compliance). Its findings and the resulting fixes will be listed here.
+A second agent that wrote none of this audited the release read-only against
+the brief on 2026-11-28 (Stage 08), with its own code. What it confirmed:
+
+- Its own ray casting of the exported STL from both design eyes shows
+  **VOGLER** straight ahead and **JARED** from 45°, upright, left to right,
+  not mirrored, as bright openings; neither word is readable from the other's
+  eye. Tesseract read "VOGLER", and "JARED" once the receding text line was
+  levelled. With its own reference masks (FreeType), its scores — VOGLER IoU
+  0.942, JARED 0.938 — and its view zones agree with the reported ones within
+  about 0.01 and 1°; no light passes round the frame or under the plate.
+- One watertight solid; the print STL is an exact rigid rotation of the design
+  STL; the STEP solids are valid with the same volumes; centre of mass and
+  dimensions as reported; the 52 tests pass in a clean environment; STLs
+  rebuild byte-identically; renders use one black material and no tricks.
+- Verdict: **PRINT-READY PROVISIONAL is justified; nothing blocks printing the
+  coupon.**
+
+Its findings and what was done about them:
+
+| # | Severity | Finding | Done |
+|---|---|---|---|
+| B1 | major | "The slicer confirms no supports are needed" was circular: supports were switched off in the slicer profile. With automatic supports on, PrusaSlicer puts 7.6 cm³ of support into the channels. | Claim withdrawn. Exact overhang profile from the triangles and a support what-if run added; "supports off" made explicit everywhere; coupon row 4 tests 50° / 55° / 60° overhangs (D-11, D-19) |
+| B2 | minor | Backward tipping angle taken about y = 10.4 mm; the chamfered back edge ends the desk contact at 10.0 mm. | Contact now taken from the solid: 21.9° (coupon C2: 19.1°) |
+| B3 | minor | Coupon ladder had the letters' eye-box relief (slots wider at the back), no 2.0 mm wall rung, nothing as steep as the nameplate's steepest walls. | Coupon C2: prismatic ladder, 2.0 mm wall, 0.8 / 1.0 / 1.2 mm blades, overhang rung ([COUPON.md](COUPON.md)) |
+| B4 | minor | Blades thinner than the brief's 1.2 mm local-detail figure, not declared. | Declared as a deviation with the measured cost of 1.2 and 1.6 mm blades (D-18) |
+| B5 | minor | Orthographic references cast from an eye 10⁶ mm away in single precision gave false hits. | Parallel rays; JARED orthographic IoU at 15° now 0.881 (was 0.852), at 0° 0.757 (was 0.748) |
+| B6 | minor | Up to 5.6 % of JARED's letter area fell outside the camera frame at 25°–30° elevation. | Larger frame; cropped share recorded for every view — none is cropped now (largest 0.00 %); JARED from 30° above scores up to 0.02 lower once its whole letter area counts |
+| B7 | minor | D-17 said the 10.4 mm plate was "equal or better in every case". | Reworded with the numbers: lower loss, equal within about 0.01 |
+| B8 | minor | "No plastic in any opening" did not say it was a 0.2 mm tolerance on 11 of 130 layers. | Stated wherever the check is quoted |
+| B9 | minor | Eye-point count 255 in STATUS, 267 in RESULTS. | Corrected |
+| B10 | minor | Transition zone given as 20°–35° in one place, 20°–33° elsewhere. | 20°–33° throughout |
+| B11 | minor | Font provenance pointed at a moving branch. | Version 2.001, original file name, download date and SHA-256 recorded ([`assets/fonts/README.md`](../../assets/fonts/README.md)) |
+| B12 | note | The footprint comparison cited a concept sheet that is not in the repository. | Attributed to the concept image the owner shared; marked as quoted, not measured |
+| B13 | note | "C0 is the proof" overclaimed; how C relates to the brief's inverse-visibility formulation was not stated. | Reworded; conflict rate and ray relaxation stated ([CANDIDATES.md](CANDIDATES.md)) |
+| B14 | note | Render camera aims 4.5 mm low; the turntable keeps the room fixed to the camera. | Stated in VALIDATION §5 and in the code |
+| B15 | note | "The foot sets the backward tipping angle"; the print sketch drew the foot inset. | Corrected (D-14, PRINT_GUIDE §2) |
+| B16 | note | The release was merged while this section still said "in progress". | This section; the fixes went into a follow-up pull request |
+| B17 | note | STEP not byte-reproducible (time stamp); leftover parameter defaults; "smallest opening ≥ 2.5 mm"; upright printing only assessed in words; lock file without hashes. | STEP header fixed (rebuilds byte-identical); defaults documented as neutral test values; narrowest letter opening 4.6 mm stated; upright quantified (1 924 mm² of near-flat ceilings); hashes not added — exact versions are pinned |
 
 ## 9. Gates
 

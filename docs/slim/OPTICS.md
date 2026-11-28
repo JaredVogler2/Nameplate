@@ -213,7 +213,7 @@ at 38.1 mm ([RESULTS.md](RESULTS.md) §2, last column). Another reason to stay t
 | Optical plate depth | 10.4 mm | chosen (D-03) |
 | Sideways walk between the two views | 0.94–1.06 mm per mm depth → 9.8–11.0 mm across the plate | closed form |
 | Longest clear run allowed | 9.3 mm (VOGLER), 9.4 mm on plate (JARED) | closed form × 0.95 |
-| Blade thickness | 1.0 mm / 0.9 mm (1.15–1.4 mm wide in a print layer for the oblique ones) | chosen; printable = two 0.45 mm lines (assumed until the coupon is printed) |
+| Blade thickness | 1.0 mm / 0.9 mm (1.15–1.4 mm wide in a print layer for the oblique ones) | chosen, below the brief's 1.2 mm local-detail figure — a deliberate deviation (DECISIONS D-18); printable as two 0.45 mm lines (assumed until the coupon is printed; coupon row 3 tests 0.8 / 1.0 / 1.2 mm) |
 | Thinnest letter stroke | 6.6 mm (VOGLER), 5.3 mm as seen = 7.2 mm on plate (JARED) | from the font |
 | Lateral resolution | not sampled: the letter outline itself is cut; limited by the 0.4 mm nozzle | — |
 | Open (bright) area | VOGLER letters 40 % of their bounding band; JARED 42 % | from the font |
@@ -294,9 +294,12 @@ and VOGLER leaks (precision 0.875). Beyond the score:
   on the plate, and the lighter weight keeps them (7.2–7.9 mm) inside the
   9.4 mm budget so that no blade has to split a stem.
 
-Licence and provenance: Archivo, SIL Open Font License 1.1,
-`assets/fonts/Archivo-VF.ttf` with `assets/fonts/archivo/OFL.txt`, from
-<https://github.com/google/fonts/tree/main/ofl/archivo>. The comparison faces
+Licence and provenance: Archivo version 2.001 (© 2020 The Archivo Project
+Authors), SIL Open Font License 1.1, committed as `assets/fonts/Archivo-VF.ttf`
+with `assets/fonts/archivo/OFL.txt`; original file `Archivo[wdth,wght].ttf`,
+downloaded on 2026-11-27 from the google/fonts repository (`ofl/archivo/`),
+SHA-256 `0e094a7d…b05053` — full record in
+[`assets/fonts/README.md`](../../assets/fonts/README.md). The comparison faces
 are downloaded on demand by `scripts/fetch_fonts.py` into a git-ignored folder
 and are not redistributed. No proprietary font is used.
 
@@ -309,7 +312,7 @@ or any marking: the letters are holes.
 
 ## 5. Limits that follow from the optics (stated, not hidden)
 
-- Two **zones**, not two pictures for every angle. Between about 20° and 35°
+- Two **zones**, not two pictures for every angle. Between about 20° and 33°
   both words are partly visible.
 - The letters show whatever is behind and below the plate. At 15° elevation the
   sight lines through the letters land on the desk roughly 40–160 mm behind the

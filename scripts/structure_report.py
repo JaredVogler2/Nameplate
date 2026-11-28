@@ -17,12 +17,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import trimesh
 
 from nameplate_slim.config import RELEASE
 from nameplate_slim.design import build_design
 from nameplate_slim.evaluate import simulate
 from nameplate_slim.optimize import thin_volume
-from nameplate_slim.structure import components, print_report
+from nameplate_slim.structure import components, overhang_profile, print_report
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output" / "slim"
@@ -95,6 +96,12 @@ def main():
                              "overhang_volume_mm3": r.overhang_volume, "longest_bridge_mm": r.max_bridge,
                              "worst_bridges": [{"y": b[0], "x": b[1], "z": b[2], "span_mm": b[3]} for b in r.bridges[:5]]} for o, r in pr.items()},
         "print_orientation": "flat on the back face (design -Y is up); footprint %.1f x %.1f mm, height %.1f mm" % (p.length, p.height, p.depth + p.foot_depth),
+        # exact, from the exported triangles: downward-facing area by lean from the build direction
+        "overhang_profile": {
+            "back face down (release)": overhang_profile(trimesh.load(OUT / "stl" / f"{NAME}_print.stl", force="mesh")),
+            "upright, as it stands": overhang_profile(trimesh.load(OUT / "stl" / f"{NAME}_design.stl", force="mesh"), up=(0.0, 0.0, 1.0)),
+            "front face down": "not possible: the foot stands 15.6 mm proud of the front face",
+        },
         "bed_fit": {k: bed_fit(p.length, p.height, v) for k, v in BEDS.items()},
         "overhang_angles_deg": {
             "side_channel_walls_from_vertical_in_print": [float(np.degrees(np.arctan(v))) for v in (p.parallax()["tan_side"].min(), p.parallax()["tan_side"].max())],
@@ -147,6 +154,8 @@ def main():
     print("section area min", rep["section_area_along_length_mm2"], "| voxel loose", rep["voxel_model"]["loose_fragments"])
     for o, r in rep["printability"].items():
         print(o, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items() if k != "worst_bridges"})
+    for o, r in rep["overhang_profile"].items():
+        print("overhang", o, r if isinstance(r, str) else {k: round(v, 1) for k, v in r["area_mm2_leaning_more_than"].items()})
     for k, v in rep["bed_fit"].items():
         print("bed", k, v)
 

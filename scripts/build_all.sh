@@ -14,13 +14,15 @@ python -m pytest -q tests/test_release.py             # checks on the exported f
 python scripts/verify_release.py                      # ray verification on the exported mesh
 python scripts/coupon_report.py                       # coupon rays, renders, drawing
 python scripts/slice_check.py nameplate_JV-S1         # PrusaSlicer + toolpath audit (skipped with a note if not installed)
-python scripts/slice_check.py coupon_C1
+python scripts/slice_check.py coupon_C2
 python scripts/structure_report.py                    # connectivity, sections, stability, printability
 python scripts/fetch_fonts.py || true                 # comparison fonts for the Stage-01 table (needs network; optional)
 python scripts/stage01_optics.py                      # feasibility numbers and figures
 python scripts/stage02_candidates.py                  # candidate mechanisms: CAD, rays, renders
 python scripts/study_global.py                        # depth x letter widths, design elevation, trade-off figure
-python scripts/study_tolerance.py                     # viewer position and wall error
+python scripts/study_tolerance.py                     # viewer position, wall error, thicker blades
+python scripts/study_overhang.py                      # overhang fall-back: less azimuth relief for JARED
+python scripts/study_overhang.py --exact              # ... and its exact overhang profile from a CAD build of the variant
 python scripts/render_release.py stills               # path-traced stills
 python scripts/render_contrast.py                     # letter / face luminance in the background renders
 python scripts/render_release.py turntable            # GIF + MP4
