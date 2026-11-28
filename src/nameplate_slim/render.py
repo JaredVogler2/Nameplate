@@ -1,7 +1,8 @@
 """Physically based renders of the exported geometry (Mitsuba 3 path tracer).
 
 Rules that these renders follow (Stage 05):
-* ONE material for the whole printed part: opaque black rough plastic.
+* ONE material for the whole printed part: opaque black rough plastic
+  (MATERIALS["pla_black"]; the other entries are only for the material study).
 * Ordinary surroundings only: a neutral desk, a plain wall behind it, a ceiling
   light panel and a dim uniform room ambient.  No emissive geometry near the
   part, no hidden light, no backdrop that belongs to the part, no overlays.
@@ -30,6 +31,26 @@ BACKGROUNDS = {
 }
 
 
+# One material for the whole part.  "pla_black" is the release material used for
+# every published render.  The other two exist only for the material comparison
+# (scripts/material_study.py): they are ASSUMED optical stand-ins, not measured
+# filament data -- black PETG is modelled as the same dark plastic with a
+# glossier, higher-index surface; white PLA+ as a bright diffuse plastic WITHOUT
+# its translucency (light glowing through thin white walls is not simulated,
+# which flatters it).
+MATERIALS = {
+    "pla_black": {"label": "matte black PLA / PLA+ (release)", "bsdf": {
+        "type": "roughplastic", "distribution": "ggx", "alpha": 0.28, "int_ior": 1.46,
+        "diffuse_reflectance": {"type": "rgb", "value": [0.022, 0.022, 0.023]}, "nonlinear": True}},
+    "petg_black": {"label": "glossy black PETG (assumed: smoother, higher-index surface)", "bsdf": {
+        "type": "roughplastic", "distribution": "ggx", "alpha": 0.06, "int_ior": 1.57,
+        "diffuse_reflectance": {"type": "rgb", "value": [0.02, 0.02, 0.021]}, "nonlinear": True}},
+    "pla_white": {"label": "white PLA+ (opaque stand-in, translucency not modelled)", "bsdf": {
+        "type": "roughplastic", "distribution": "ggx", "alpha": 0.3, "int_ior": 1.46,
+        "diffuse_reflectance": {"type": "rgb", "value": [0.80, 0.80, 0.78]}, "nonlinear": True}},
+}
+
+
 @dataclass(frozen=True)
 class Shot:
     az: float = 0.0  # deg, viewer azimuth relative to the part (+ = to the part's right)
@@ -43,6 +64,7 @@ class Shot:
     background: str = "off_white"
     wall_dist: float = 650.0  # mm from the part to the wall behind it
     material: str = "pla_black"
+    light: str = "room"  # "room": ceiling panel + ambient (all release renders); "room+window": plus a window behind the viewer
     seed: int = 0
 
     def with_(self, **kw) -> "Shot":
@@ -80,20 +102,13 @@ def scene_dict(mesh_ply: str | Path, shot: Shot) -> dict:
     tgt = np.array(shot.look_at, float)
     cam = tgt + shot.dist * np.array([0.0, -np.cos(el), np.sin(el)])
     part_xf = T().rotate([0, 0, 1], -shot.az)
-    black = {
-        "type": "roughplastic",
-        "distribution": "ggx",
-        "alpha": 0.28,
-        "int_ior": 1.46,
-        "diffuse_reflectance": {"type": "rgb", "value": [0.022, 0.022, 0.023]},
-        "nonlinear": True,
-    }
+    part_bsdf = dict(MATERIALS[shot.material]["bsdf"])
 
     def diffuse(v):
         return {"type": "diffuse", "reflectance": {"type": "rgb", "value": [v, v * 0.985, v * 0.96]}}
 
     room = 2600.0
-    return {
+    d = {
         "type": "scene",
         "integrator": {"type": "path", "max_depth": 8},
         "sensor": {
@@ -104,7 +119,7 @@ def scene_dict(mesh_ply: str | Path, shot: Shot) -> dict:
             "film": {"type": "hdrfilm", "width": shot.width, "height": shot.height, "rfilter": {"type": "gaussian"}},
             "sampler": {"type": "independent", "sample_count": shot.spp, "seed": shot.seed},
         },
-        "part": {"type": "ply", "filename": str(mesh_ply), "to_world": part_xf, "face_normals": True, "bsdf": black},
+        "part": {"type": "ply", "filename": str(mesh_ply), "to_world": part_xf, "face_normals": True, "bsdf": part_bsdf},
         "desk": {"type": "rectangle", "to_world": T().translate([0, 200, 0]).scale([room, room, 1]), "bsdf": diffuse(desk_r)},
         "wall_back": {"type": "rectangle",
                       "to_world": T().translate([0, shot.wall_dist, room / 2]).rotate([1, 0, 0], 90).scale([room, room / 2, 1]),
@@ -116,6 +131,13 @@ def scene_dict(mesh_ply: str | Path, shot: Shot) -> dict:
         # dim uniform room ambient (light bounced from the rest of the room)
         "ambient": {"type": "constant", "radiance": {"type": "rgb", "value": [0.55, 0.56, 0.58]}},
     }
+    if shot.light == "room+window":
+        # a window-sized light 1.2 m behind the viewer, lighting the FRONT face (material study only)
+        back = cam + 1200.0 * (cam - tgt) / np.linalg.norm(cam - tgt)
+        d["window_behind_viewer"] = {"type": "rectangle",
+                                     "to_world": T().look_at(origin=back.tolist(), target=tgt.tolist(), up=[0, 0, 1]).scale([600, 450, 1]),
+                                     "emitter": {"type": "area", "radiance": {"type": "rgb", "value": [6.0, 6.0, 6.0]}}}
+    return d
 
 
 def render(mesh_ply: str | Path, shot: Shot) -> np.ndarray:

@@ -33,9 +33,13 @@ in the reports.
 
 ### Start here
 
+**Filament:** opaque black PLA or PLA+, matte if possible. White PLA+ and black
+PETG are not the design material; see
+[PRINT_GUIDE §1a](docs/slim/PRINT_GUIDE.md).
+
 1. **[docs/slim/FINAL_REPORT.md](docs/slim/FINAL_REPORT.md)** — what it is, dimensions, performance, limits.
 2. **Print the coupon first:** `output/slim/stl/coupon_C2_print.stl` — [calibration/slim/README.md](calibration/slim/README.md).
-3. [docs/slim/PRINT_GUIDE.md](docs/slim/PRINT_GUIDE.md) — orientation and slicer settings.
+3. [docs/slim/PRINT_GUIDE.md](docs/slim/PRINT_GUIDE.md) — filament, orientation, slicer settings, and ElegooSlicer settings for the Centauri Carbon 2 (§4).
 4. [docs/slim/PHYSICAL_TEST.md](docs/slim/PHYSICAL_TEST.md) — what to check and photograph.
 5. Then `output/slim/stl/nameplate_JV-S1_print.stl`.
 
