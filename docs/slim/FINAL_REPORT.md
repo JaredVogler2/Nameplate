@@ -10,11 +10,10 @@ the owner has printed the coupon and the nameplate and confirmed both views
 
 ## Start here (owner)
 
-**Filament first.** The nameplate needs opaque black PLA or PLA+, matte if
-possible. Your spools, white PLA+ and black Rapid PETG, are not that: white
-washes the letters out, and black PETG is glossier and outside the brief.
-Buy a black PLA+ spool; until then a white coupon is a useful print test, but
-not an optical one. Details: [PRINT_GUIDE.md](PRINT_GUIDE.md) §1a.
+**Filament.** Your ELEGOO Matte PLA, Matte Black, is the design material:
+opaque, black and matte. Print both parts in it; its settings are in
+[PRINT_GUIDE.md](PRINT_GUIDE.md) §1a. The white PLA+ and black PETG are not
+needed.
 
 1. **Print the coupon first** — `output/slim/stl/coupon_C2_print.stl`
    (62 × 47 mm on the bed, 26 mm tall; about 2 h and 19 g with a generic
@@ -170,7 +169,10 @@ Method, tables, heat maps, references and cross-checks:
   about 40 % less (18× instead of 30× brighter than the face), and the face
   mirrors the room. White PLA+ brings that down to about 2×. Real white PLA
   also lets light through thin walls, which the simulation leaves out
-  (RESULTS §10.1).
+  (RESULTS §10.1). The owner's ELEGOO Matte PLA, Matte Black, is the design
+  material. Matte PLA is reported to bond layers less well than plain PLA; the
+  part carries only its own weight, and the coupon will show whether that
+  matters.
 - **Two zones, not two signs.** Each word reads from its zone; in between both
   are partly lit. This cannot be removed in a 10 mm deep one-material part.
 - **JARED is the more delicate word**: narrower zone, more sensitive to eye
@@ -194,7 +196,7 @@ also fine), 3 walls, thin-wall handling on (Arachne), 15 % infill, supports
 off, no brim, back face on the bed, 100 % scale. Full table and reasons:
 [PRINT_GUIDE.md](PRINT_GUIDE.md). No printer-specific G-code is shipped. For
 the owner's ELEGOO Centauri Carbon 2, PRINT_GUIDE §4 gives the ElegooSlicer
-settings and §1a what the white PLA+ and black PETG on hand would do.
+settings and §1a the settings for the owner's ELEGOO Matte PLA, Matte Black.
 
 ## 7. Files
 

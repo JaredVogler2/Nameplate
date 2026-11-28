@@ -147,7 +147,7 @@
   {
    "item": "black PLA or PLA+ filament, 1.75 mm",
    "colour": "black",
-   "note": "the only material; no paint, inserts, hardware or adhesive"
+   "note": "the only material; no paint, inserts, hardware or adhesive; owner's spool: ELEGOO Matte PLA, Matte Black, 1 kg"
   }
  ],
  "font": {
@@ -722,8 +722,8 @@
   },
   {
    "path": "calibration/slim/README.md",
-   "bytes": 2160,
-   "sha256": "787ddf7f218bb14317277713edc79ccd1e0937866a4c837c26c9580887ea4245"
+   "bytes": 2151,
+   "sha256": "cd8112cad636a8ce90e789bee367fa9a390db5068e3198b9c90accc6425b74d7"
   },
   {
    "path": "calibration/slim/coupon_C2_drawing.png",

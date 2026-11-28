@@ -9,31 +9,19 @@ what to send back, and what each kind of failure means for the design.
 - Printer: **ELEGOO Centauri Carbon 2 Combo** (CoreXY, 256 × 256 × 256 mm,
   0.4 mm nozzle, CANVAS four-spool unit). Both parts fit with room to spare;
   ElegooSlicer settings in [PRINT_GUIDE.md](PRINT_GUIDE.md) §4.
-- Spools: ELEGOO PLA+ **white** and ELEGOO Rapid PETG **black**. Neither is the
-  design material (opaque black PLA or PLA+); what each would do is in
-  PRINT_GUIDE §1a.
-- Still useful later: the black PLA / PLA+ you buy, the temperatures that work
-  for it, and your ElegooSlicer version.
-
-What that means for the coupon:
-
-- **A white PLA+ coupon is a print test only.** §1.1 works the same: slots,
-  blades, walls, the overhang rung, size, back face. Pigment changes flow and
-  cooling a little, so treat the result as a preview. Looked through, its
-  letters will be faint and the other letter may glow through the thin white
-  walls. That comes from the white plastic, not the design. Skip §1.2 for it.
-- **The optical test (§1.2) needs a black coupon**, printed in the spool you
-  will use for the nameplate.
-- If you decide on the black PETG for the nameplate (PRINT_GUIDE §1a), print
-  the coupon in PETG first, with the PETG settings in PRINT_GUIDE §4.
+- Filament: **ELEGOO Matte PLA, Matte Black**, the design material. Print the
+  coupon and the nameplate in it; its settings are in PRINT_GUIDE §1a. The
+  white PLA+ and black PETG you also have are not needed.
+- Useful to note when you report: the nozzle and bed temperatures that worked,
+  and your ElegooSlicer version.
 
 ## 1. Print the coupon first
 
 File: `output/slim/stl/coupon_C2_print.stl` (62 × 47 mm on the bed, 26 mm tall,
 about 1 h 56 min and 19 g with the generic profile — slicer figures, not a
 promise for your machine). Settings: [PRINT_GUIDE.md](PRINT_GUIDE.md) §3, and §4
-for your Centauri Carbon 2. Use the settings and orientation you will use for
-the nameplate, and for the optical test also the same filament (§0).
+for your Centauri Carbon 2. Use the filament, settings and orientation you will
+use for the nameplate.
 
 Drawing: `calibration/slim/coupon_C2_drawing.png`. Expected appearance:
 `calibration/slim/coupon_C2_render_front_0deg.png`, `..._right_45deg.png`.
@@ -88,8 +76,7 @@ If possible ask someone who has not seen the design what the two views say.
 | Letters read but thin blades missing / broken | wall too thin for this printer | blades 1.0 → 1.2 mm (`fin_t_front`, `fin_t_side`); costs about 1 % of the letter area (estimate: 41 blades × 0.2 mm) |
 | Narrow slots closed (≤ 1.5 mm) but letters fine | over-extrusion / elephant foot | no design change; lower flow or add elephant-foot compensation. The narrowest letter opening is 4.6 mm across |
 | Strings across openings | retraction / temperature | tune retraction; brief hot-air pass. No design change |
-| White coupon: letters faint, the other letter glows through the walls | white plastic is bright and lets light through thin walls (PRINT_GUIDE §1a) | none; judge only §1.1 on a white print and repeat §1.2 in black |
-| PETG coupon: strings in the openings, or row 4 rough already at 50°–55° | PETG oozes more and is printed with less fan than PLA | more fan, slightly cooler nozzle, tune retraction; if it stays bad, print the nameplate in black PLA+ |
+| The coupon splits along a layer line when handled, or the foot feels weak | weak layer bonding (reported for matte PLA) or damp filament | print 5–10 °C hotter and a little slower; dry the spool. No design change |
 | Leaning walls of the oblique cuts droop, or row 4 is rough already at 55° | overhangs of 50°–60° from the build direction (the nameplate has about 150 mm² of them, near the left end of JARED) | more cooling, slower outer wall; if still bad: a revision with less azimuth relief on JARED's overhanging walls (`box_az_side` from (−5, +5) to (−5, 0)) halves the wall area steeper than 50° and leaves about 3 mm² steeper than 55°, at a cost of about 0.01 in JARED's optical loss (RESULTS §5.4) |
 | The other letter shows as bright patches at the correct angle | walls thinner than CAD (under-extrusion), or viewed from much higher/lower | measure slot widths; if the print is true to size: lower `kappa_*` from 0.95 to 0.85 (more blades, less leak) |
 | Letters only read from a very narrow spot | expected to a degree (see FINAL_REPORT §4, view zones); worse than the model if walls are rough or openings are narrowed by over-extrusion | check walls and flow; the plate is already at the thin end of the usable range (below about 9.5 mm the other word starts to leak) |

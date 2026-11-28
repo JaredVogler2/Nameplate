@@ -29,21 +29,17 @@ printed. Physical gates wait for the owner.
 
 ## Open items (owner)
 
-1. **Get a spool of opaque black PLA or PLA+** (matte if possible). The spools
-   on hand, white PLA+ and black Rapid PETG, are not the design material
-   (PRINT_GUIDE §1a, RESULTS §10.1). Printing the nameplate in the black PETG
-   is your call: it is outside the brief, its letters stand out about 40 %
-   less from the face in the simulation (18× instead of 30× brighter), and it
-   strings and droops more easily. Tell me if you choose it.
-2. Print `output/slim/stl/coupon_C2_print.stl` and report as described in
-   PHYSICAL_TEST.md §1 (photos at 0° and 45°, ladder results, sizes). A white
-   PLA+ coupon can be printed now as a print test only; the optical test needs
-   black (PHYSICAL_TEST §0).
-3. Say what the real desk and wall behind the nameplate look like (light, dark,
+Filament: ELEGOO Matte PLA, Matte Black, bought 2026-11-28 — the design
+material (PRINT_GUIDE §1a).
+
+1. Print `output/slim/stl/coupon_C2_print.stl` in the matte black and report
+   as described in PHYSICAL_TEST.md §1 (photos at 0° and 45°, ladder results,
+   sizes).
+2. Say what the real desk and wall behind the nameplate look like (light, dark,
    cluttered). The letters show exactly that.
-4. Confirm that **overall length** 203.2 mm with a **letter span** of 196.0 mm
+3. Confirm that **overall length** 203.2 mm with a **letter span** of 196.0 mm
    is what is wanted (the alternative, 203.2 mm of letters, needs a longer part).
-5. Confirm the usual viewing height. The design eye is 15° above the plate
+4. Confirm the usual viewing height. The design eye is 15° above the plate
    (about 180 mm above it at 700 mm); a lower position favours `el_nom = 10`.
 
 ## Open items (design, none blocking the coupon)
@@ -60,6 +56,9 @@ printed. Physical gates wait for the owner.
   less azimuth relief on JARED's overhanging walls, measured in CAD: half the wall area steeper than 50°, about 3 mm² steeper than 55° (DECISIONS D-19).
 - Lighting: one ordinary room set-up, plus a window behind the viewer for the
   filament comparison; nothing else was simulated.
+- Matte PLA's layer bonding, reported weaker than plain PLA's, is untested
+  here; the part carries only its own weight, and the coupon shows whether it
+  matters.
 
 ## Revision log
 
@@ -71,6 +70,7 @@ printed. Physical gates wait for the owner.
 | **coupon C2** | 2026-11-28 | same letters; prismatic ladder with a 2.0 mm wall rung, 0.8 / 1.0 / 1.2 mm blades and an overhang rung at 50 / 55 / 60° | released; not printed |
 | JV-S1 (audit fixes) | 2026-11-28 | same geometry (STL byte-identical); STEP now byte-reproducible; tip angles from the real desk contact; documents corrected | released as PRINT-READY PROVISIONAL |
 | JV-S1 (owner's equipment) | 2026-11-28 | printer and spools known: ElegooSlicer settings for the Centauri Carbon 2 (PRINT_GUIDE §4); filament comparison black PLA / black PETG / white PLA+ (RESULTS §10.1, DECISIONS D-20) | no geometry change; STL files unchanged |
+| JV-S1 (filament) | 2026-11-28 | owner bought ELEGOO Matte PLA, Matte Black, the design material; its settings added (PRINT_GUIDE §1a, §4) | no geometry change |
 
 ## What would change the status
 

@@ -103,7 +103,7 @@ def main():
         "reproducibility": "STL and STEP files are byte-identical on a rebuild from the same source and lock file "
                            "(the STEP header carries the fixed release date instead of the build time)",
         "parts": [part("nameplate_JV-S1", "Nameplate, one piece"), part(f"coupon_{COUPON}", "Full-scale optical / print coupon (print this first)")],
-        "bill_of_materials": [{"item": "black PLA or PLA+ filament, 1.75 mm", "colour": "black", "note": "the only material; no paint, inserts, hardware or adhesive"}],
+        "bill_of_materials": [{"item": "black PLA or PLA+ filament, 1.75 mm", "colour": "black", "note": "the only material; no paint, inserts, hardware or adhesive; owner's spool: ELEGOO Matte PLA, Matte Black, 1 kg"}],
         "font": {"family": "Archivo (variable)", "version": "2.001", "license": "SIL Open Font License 1.1", "file": entry(font),
                  "original_file_name": "Archivo[wdth,wght].ttf",
                  "downloaded_from": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
@@ -135,8 +135,8 @@ def package():
 Status: PRINT-READY PROVISIONAL. Digitally verified; nothing has been printed yet.
 
 Material: opaque black PLA or PLA+ only, one extruder. 0.4 mm nozzle, 0.20 mm
-layers. White PLA+ is fine for a print test of the coupon, not for the optics;
-black PETG is outside the brief (PRINT_GUIDE.md section 1a).
+layers. The owner's ELEGOO Matte PLA, Matte Black, is the design material;
+its settings are in PRINT_GUIDE.md section 1a.
 Printer: settings for the ELEGOO Centauri Carbon 2 in ElegooSlicer are in
 PRINT_GUIDE.md section 4; any printer with a 220 x 220 mm bed works.
 No supports, no brim. Do not rotate and do not scale the STL files: they already
